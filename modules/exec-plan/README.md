@@ -4,7 +4,7 @@
 > self-contained design documents that guide implementation of features and system
 > changes.
 
-**Version:** `0.14.0`
+**Version:** `0.15.0`
 
 ## Overview
 
@@ -34,6 +34,12 @@ in a `docs/friction-log/` OKF bundle governed by `coordination.frictionLog` from
 `mori://shinzui/okf-profiles`, through the bundled `record-friction.ts` script, and
 triages the entries at completion. `FRICTION.md` is the shared contract, and the
 master-plan skill follows it for child plans.
+
+Since `0.15.0`, with `intentions.enabled`, closing out a plan completes its intention in
+Rei with `rei intention complete --at`, dated to the author date of the commit that
+records the completed plan, and reads the completion back. An intention inherited from a
+MasterPlan, or shared with another plan that is still open, stays open; so does one with
+active child intentions. A failed or unavailable `rei` never blocks the close-out.
 
 ## Checkout links and adoption
 
@@ -70,7 +76,7 @@ Repeating it repairs deleted or wrongly targeted links without changing shared s
 | Name | Type | Default | Required | Validation | Description |
 |------|------|---------|----------|------------|-------------|
 | `skill.name` | `text` | `exec-plan` | yes | `[a-z][a-z0-9-]*` | Name of the skill directory |
-| `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an `Intention:` trailer to commits |
+| `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, adds an `Intention:` trailer to commits, and completes the intention in Rei at plan close-out |
 
 ## Prompts
 
@@ -201,6 +207,10 @@ No migration is declared for `0.13.0` → `0.14.0`. The friction-log bundle is c
 on first use by `record-friction.ts`, so existing repositories gain it the first time an
 implementation records friction. Re-run the module to install `FRICTION.md` and the
 script, and add the bundle to `mori.dhall` when it appears, as `FRICTION.md` describes.
+
+No migration is declared for `0.14.0` → `0.15.0`. Intention completion applies to plans
+closed after the update; it does not revisit plans that were completed earlier. Re-run
+the module to install the updated intention section.
 
 ## Removal
 

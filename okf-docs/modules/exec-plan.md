@@ -17,14 +17,14 @@ seihouMigrationEdges:
 - anchor: migration-0_2e_7_2e_0-0_2e_8_2e_0
   from: 0.7.0
   to: 0.8.0
-version: 0.14.0
+version: 0.15.0
 ---
 
 # exec-plan
 
 Claude skill for creating and managing execution plans (ExecPlans)
 
-**Version:** 0.14.0
+**Version:** 0.15.0
 
 ## When to use
 
@@ -58,7 +58,7 @@ Review the planned files and commands in the preview. Applying the plan writes t
 ## Variables
 
 - `skill.name` — text, required, default `exec-plan`, matching `[a-z][a-z0-9-]*`. Name of the skill directory
-- `intentions.enabled` — boolean, optional, default `false`. Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an Intention: trailer to commits
+- `intentions.enabled` — boolean, optional, default `false`. Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, adds an Intention: trailer to commits, and completes the intention in Rei at plan close-out
 
 ## Exports
 

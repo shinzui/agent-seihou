@@ -4,7 +4,7 @@
 > documents that decompose large initiatives into multiple ExecPlans with dependencies
 > and integration points.
 
-**Version:** `0.14.0`
+**Version:** `0.15.0`
 
 ## Overview
 
@@ -35,6 +35,13 @@ naming the child plan, and triaged when the child completes. The MasterPlan's Su
 Discoveries records friction with the same surface recurring across children, by `FRIC-N`
 handle, and its retrospective cites only recurring or initiative-level friction. The shared
 contract is the dependency's `FRICTION.md`.
+
+Since `0.15.0`, with `intentions.enabled`, closing out a MasterPlan completes its intention
+in Rei with `rei intention complete --at`, dated to the author date of the commit that
+records the completed MasterPlan, after catching up any child plan's own intention that
+was left open. Child plans that inherited the MasterPlan's intention leave it for this
+step. Each completion is read back, and a failed or unavailable `rei` never blocks the
+close-out.
 
 ## Checkout links and adoption
 
@@ -72,7 +79,7 @@ Repeating it repairs deleted or wrongly targeted links without changing shared s
 |------|------|---------|----------|------------|-------------|
 | `mp.skill.name` | `text` | `master-plan` | yes | `[a-z][a-z0-9-]*` | Name of the master-plan skill directory |
 | `exec-plan.skill.name` | `text` | `exec-plan` | yes | `[a-z][a-z0-9-]*` | Name of the exec-plan skill directory (for cross-references in templates) |
-| `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an `Intention:` trailer to commits |
+| `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, adds an `Intention:` trailer to commits, and completes the intention in Rei at plan close-out |
 
 ## Prompts
 
@@ -157,6 +164,10 @@ For `0.9.0` → `0.10.0`, re-run `master-plan` together with its `exec-plan` dep
 to install the helper and guide alongside the updated scripts. Existing plans need
 no migration. New initializer invocations must supply identity; an unknown model
 also requires `--allow-unknown --unknown-reason "<why discovery failed>"`.
+
+No migration is declared for `0.14.0` → `0.15.0`. Intention completion applies to
+MasterPlans closed after the update. Re-run `master-plan` together with its `exec-plan`
+dependency to install the updated intention sections.
 
 ## Removal
 

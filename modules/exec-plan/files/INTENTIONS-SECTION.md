@@ -38,3 +38,42 @@ Intention: INTENT-42
 ```
 
 Existing plan frontmatter takes precedence over the general instruction to ask at the start of create or implement work. Ask at most once per session and only after the mandatory preflight proves that no active plan provides an Intention ID. Do not ask again on subsequent commits within the same session. If the user skips or declines, proceed without the trailer.
+
+### Completing the Intention at Close-out
+
+Rei, not the plan, is where the user sees what is finished. When a session completes an ExecPlan, complete its intention in Rei as part of the close-out, dated to the work rather than to the moment Rei hears about it. The plan's completion is the decision; do not ask before completing.
+
+Close out after step 10 of Mode: implement, or whenever a session marks a plan complete: every Progress milestone is checked, Outcomes & Retrospective is written, the ADR distillation pass is done, and the commit that records the completed plan has been made. Then:
+
+1. **Read the Intention ID** from the plan's frontmatter `intention` field. With no ID, there is nothing to complete.
+
+2. **Leave a shared intention open.** Skip completion, and say why in the summary, when either holds:
+    - The plan has a `master_plan` and its intention equals the MasterPlan's `intention` (the inherited case). The MasterPlan's close-out completes it.
+    - Another ExecPlan carries the same intention and still has an unchecked Progress item:
+
+        ```bash
+        grep -lE "^intention: \"?<IntentionId>\"?$" docs/plans/*.md | xargs grep -l '^- \[ \]'
+        ```
+
+3. **Check the intention's state.** Run `rei intention show <IntentionId> --json`. When `.intention.status` is `completed` or `abandoned`, report that and stop. When `.children` lists any child with status `active`, Rei refuses the completion: name those children in the summary and stop; do not complete, defer or abandon them.
+
+4. **Date the completion** to the author date of the commit that records the completed plan, verbatim with its offset:
+
+    ```bash
+    AT=$(git log -1 --format=%aI -- <plan-path>)
+    rei intention complete <IntentionId> --at "$AT" --json
+    ```
+
+    Do not pass `--actor`. Do not use the current time or a date-only form.
+
+5. **Read the completion back.** The exit status is not the success signal:
+
+    ```bash
+    rei intention show <IntentionId> --json | jq -r '"\(.intention.status) \(.intention.completedAt)"'
+    ```
+
+    It passes when the status is `completed` and `completedAt` is the same instant as `$AT` in UTC, to the second (Rei drops fractional seconds).
+
+6. **Report the result** in the session summary: completed at `$AT`, skipped with the reason, or failed with Rei's error. When the `rei` CLI is unavailable or the call fails, the plan is still complete: do not undo or block the close-out, and give the user the exact `rei intention complete` command to run.
+
+This changes nothing in the repository, so it needs no commit.
