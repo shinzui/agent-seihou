@@ -4,7 +4,7 @@
 > self-contained design documents that guide implementation of features and system
 > changes.
 
-**Version:** `0.15.0`
+**Version:** `0.16.0`
 
 ## Overview
 
@@ -35,7 +35,8 @@ in a `docs/friction-log/` OKF bundle governed by `coordination.frictionLog` from
 triages the entries at completion. `FRICTION.md` is the shared contract, and the
 master-plan skill follows it for child plans.
 
-Since `0.15.0`, with `intentions.enabled`, closing out a plan completes its intention in
+With `intentions.rei` (off by default; `0.15.0` did this for every `intentions.enabled`
+project), closing out a plan completes its intention in
 Rei with `rei intention complete --at`, dated to the author date of the commit that
 records the completed plan, and reads the completion back. An intention inherited from a
 MasterPlan, or shared with another plan that is still open, stays open; so does one with
@@ -76,13 +77,15 @@ Repeating it repairs deleted or wrongly targeted links without changing shared s
 | Name | Type | Default | Required | Validation | Description |
 |------|------|---------|----------|------------|-------------|
 | `skill.name` | `text` | `exec-plan` | yes | `[a-z][a-z0-9-]*` | Name of the skill directory |
-| `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, adds an `Intention:` trailer to commits, and completes the intention in Rei at plan close-out |
+| `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an `Intention:` trailer to commits |
+| `intentions.rei` | `bool` | `false` | no | — | Complete the plan's intention in Rei at close-out — needs `intentions.enabled` and the `rei` CLI; leave off when you do not use Rei |
 
 ## Prompts
 
 The following values are asked interactively (unless supplied via `--var`):
 
 - **`intentions.enabled`** — Enable intention tracking for commits?
+- **`intentions.rei`** — Complete intentions in Rei at plan close-out? (asked when `Eq intentions.enabled true`)
 
 ## Dependencies
 
@@ -111,8 +114,9 @@ When run, this module writes:
 - `agents/skills/{{skill.name}}/PROVENANCE.md` — strategy: `copy`
 - `agents/skills/{{skill.name}}/FRICTION.md` — strategy: `copy`
 - `agents/skills/{{skill.name}}/record-friction.ts` — strategy: `copy`
-- `agents/skills/{{skill.name}}/SKILL.md` — strategy: `copy`
+- `agents/skills/{{skill.name}}/SKILL.md` — strategy: `template`
   - Applied when: `Eq intentions.enabled true`
+  - The Rei close-out part is included only when `intentions.rei` is `true`
   - Patch mode: `append-section`
 
 `dest` may contain `{{var}}` placeholders; they are resolved at run time. The
@@ -211,6 +215,12 @@ script, and add the bundle to `mori.dhall` when it appears, as `FRICTION.md` des
 No migration is declared for `0.14.0` → `0.15.0`. Intention completion applies to plans
 closed after the update; it does not revisit plans that were completed earlier. Re-run
 the module to install the updated intention section.
+
+No migration is declared for `0.15.0` → `0.16.0`. `0.15.0` tied the Rei close-out to
+`intentions.enabled`, which put `rei` commands in the skill for projects that do not use
+Rei. It is now a separate opt-in, `intentions.rei`, and updating removes those
+instructions unless it is set. To keep the close-out, re-run with
+`seihou run exec-plan --var intentions.enabled=true --var intentions.rei=true`.
 
 ## Removal
 

@@ -17,14 +17,14 @@ seihouMigrationEdges:
 - anchor: migration-0_2e_7_2e_0-0_2e_8_2e_0
   from: 0.7.0
   to: 0.8.0
-version: 0.15.0
+version: 0.16.0
 ---
 
 # exec-plan
 
 Claude skill for creating and managing execution plans (ExecPlans)
 
-**Version:** 0.15.0
+**Version:** 0.16.0
 
 ## When to use
 
@@ -58,7 +58,8 @@ Review the planned files and commands in the preview. Applying the plan writes t
 ## Variables
 
 - `skill.name` — text, required, default `exec-plan`, matching `[a-z][a-z0-9-]*`. Name of the skill directory
-- `intentions.enabled` — boolean, optional, default `false`. Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, adds an Intention: trailer to commits, and completes the intention in Rei at plan close-out
+- `intentions.enabled` — boolean, optional, default `false`. Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an Intention: trailer to commits
+- `intentions.rei` — boolean, optional, default `false`. Complete the plan's intention in Rei at close-out — needs intentions.enabled and the rei CLI; leave off when you do not use Rei
 
 ## Exports
 
@@ -67,6 +68,7 @@ Review the planned files and commands in the preview. Applying the plan writes t
 ## Prompts
 
 - `intentions.enabled` — `Enable intention tracking for commits?`
+- `intentions.rei` — `Complete intentions in Rei at plan close-out? (requires the rei CLI)` — when `Eq intentions.enabled true`
 
 ## Generation steps
 
@@ -79,7 +81,7 @@ Review the planned files and commands in the preview. Applying the plan writes t
 - `Copy` `PROVENANCE.md` → `agents/skills/{{skill.name}}/PROVENANCE.md` — Managed: owned and reconciled by Seihou updates
 - `Copy` `FRICTION.md` → `agents/skills/{{skill.name}}/FRICTION.md` — Managed: owned and reconciled by Seihou updates
 - `Copy` `record-friction.ts` → `agents/skills/{{skill.name}}/record-friction.ts` — Managed: owned and reconciled by Seihou updates
-- `Copy` `INTENTIONS-SECTION.md` → `agents/skills/{{skill.name}}/SKILL.md` (appends a marked section to a file another module owns) — when `Eq intentions.enabled true` — Managed: owned and reconciled by Seihou updates
+- `Template` `INTENTIONS-SECTION.md` → `agents/skills/{{skill.name}}/SKILL.md` (appends a marked section to a file another module owns) — when `Eq intentions.enabled true` — Managed: owned and reconciled by Seihou updates
 - `Symlink` `agents/skills/{{skill.name}}` → `.claude/skills/{{skill.name}}` — Checkout: portable symlink restored by `seihou sync` in fresh clones and worktrees
 - `Symlink` `agents/skills/{{skill.name}}` → `.codex/skills/{{skill.name}}` — Checkout: portable symlink restored by `seihou sync` in fresh clones and worktrees
 - `Symlink` `agents/skills/{{skill.name}}` → `.agents/skills/{{skill.name}}` — Checkout: portable symlink restored by `seihou sync` in fresh clones and worktrees

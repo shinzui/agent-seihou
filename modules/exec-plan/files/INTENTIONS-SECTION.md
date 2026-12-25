@@ -38,12 +38,15 @@ Intention: INTENT-42
 ```
 
 Existing plan frontmatter takes precedence over the general instruction to ask at the start of create or implement work. Ask at most once per session and only after the mandatory preflight proves that no active plan provides an Intention ID. Do not ask again on subsequent commits within the same session. If the user skips or declines, proceed without the trailer.
+{{#if Eq intentions.rei true}}
 
 ### Completing the Intention at Close-out
 
 Rei, not the plan, is where the user sees what is finished. When a session completes an ExecPlan, complete its intention in Rei as part of the close-out, dated to the work rather than to the moment Rei hears about it. The plan's completion is the decision; do not ask before completing.
 
-Close out after step 10 of Mode: implement, or whenever a session marks a plan complete: every Progress milestone is checked, Outcomes & Retrospective is written, the ADR distillation pass is done, and the commit that records the completed plan has been made. Then:
+Close out after step 10 of Mode: implement, or whenever a session marks a plan complete: every Progress milestone is checked, Outcomes & Retrospective is written, the ADR distillation pass is done, and the commit that records the completed plan has been made.
+
+First run `command -v rei`. If it finds nothing, this machine does not have Rei: skip the rest of this section, note in the summary that the intention was not completed in Rei, and treat the ExecPlan as complete. Never install `rei` or ask the user to. Otherwise:
 
 1. **Read the Intention ID** from the plan's frontmatter `intention` field. With no ID, there is nothing to complete.
 
@@ -74,6 +77,7 @@ Close out after step 10 of Mode: implement, or whenever a session marks a plan c
 
     It passes when the status is `completed` and `completedAt` is the same instant as `$AT` in UTC, to the second (Rei drops fractional seconds).
 
-6. **Report the result** in the session summary: completed at `$AT`, skipped with the reason, or failed with Rei's error. When the `rei` CLI is unavailable or the call fails, the plan is still complete: do not undo or block the close-out, and give the user the exact `rei intention complete` command to run.
+6. **Report the result** in the session summary: completed at `$AT`, skipped with the reason, or failed with Rei's error. When the call fails, the plan is still complete: do not undo or block the close-out, and give the user the exact `rei intention complete` command to run.
 
 This changes nothing in the repository, so it needs no commit.
+{{/if}}

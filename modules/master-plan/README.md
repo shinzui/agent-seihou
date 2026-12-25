@@ -4,7 +4,7 @@
 > documents that decompose large initiatives into multiple ExecPlans with dependencies
 > and integration points.
 
-**Version:** `0.15.0`
+**Version:** `0.16.0`
 
 ## Overview
 
@@ -36,7 +36,8 @@ Discoveries records friction with the same surface recurring across children, by
 handle, and its retrospective cites only recurring or initiative-level friction. The shared
 contract is the dependency's `FRICTION.md`.
 
-Since `0.15.0`, with `intentions.enabled`, closing out a MasterPlan completes its intention
+With `intentions.rei` (off by default; `0.15.0` did this for every `intentions.enabled`
+project), closing out a MasterPlan completes its intention
 in Rei with `rei intention complete --at`, dated to the author date of the commit that
 records the completed MasterPlan, after catching up any child plan's own intention that
 was left open. Child plans that inherited the MasterPlan's intention leave it for this
@@ -79,13 +80,15 @@ Repeating it repairs deleted or wrongly targeted links without changing shared s
 |------|------|---------|----------|------------|-------------|
 | `mp.skill.name` | `text` | `master-plan` | yes | `[a-z][a-z0-9-]*` | Name of the master-plan skill directory |
 | `exec-plan.skill.name` | `text` | `exec-plan` | yes | `[a-z][a-z0-9-]*` | Name of the exec-plan skill directory (for cross-references in templates) |
-| `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, adds an `Intention:` trailer to commits, and completes the intention in Rei at plan close-out |
+| `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an `Intention:` trailer to commits |
+| `intentions.rei` | `bool` | `false` | no | — | Complete the plan's intention in Rei at close-out — needs `intentions.enabled` and the `rei` CLI; leave off when you do not use Rei |
 
 ## Prompts
 
 The following values are asked interactively (unless supplied via `--var`):
 
 - **`intentions.enabled`** — Enable intention tracking for commits?
+- **`intentions.rei`** — Complete intentions in Rei at plan close-out? (asked when `Eq intentions.enabled true`)
 
 ## Dependencies
 
@@ -111,8 +114,9 @@ When run, this module writes:
 - `agents/skills/{{mp.skill.name}}/SKILL.md` — strategy: `template`
 - `agents/skills/{{mp.skill.name}}/MASTERPLAN.md` — strategy: `template`
 - `agents/skills/{{mp.skill.name}}/init-masterplan.ts` — strategy: `template`
-- `agents/skills/{{mp.skill.name}}/SKILL.md` — strategy: `copy`
+- `agents/skills/{{mp.skill.name}}/SKILL.md` — strategy: `template`
   - Applied when: `Eq intentions.enabled true`
+  - The Rei close-out part is included only when `intentions.rei` is `true`
   - Patch mode: `append-section`
 
 `dest` may contain `{{var}}` placeholders; they are resolved at run time. The
@@ -168,6 +172,12 @@ also requires `--allow-unknown --unknown-reason "<why discovery failed>"`.
 No migration is declared for `0.14.0` → `0.15.0`. Intention completion applies to
 MasterPlans closed after the update. Re-run `master-plan` together with its `exec-plan`
 dependency to install the updated intention sections.
+
+No migration is declared for `0.15.0` → `0.16.0`. `0.15.0` tied the Rei close-out to
+`intentions.enabled`, which put `rei` commands in the skill for projects that do not use
+Rei. It is now a separate opt-in, `intentions.rei`, and updating removes those
+instructions unless it is set. To keep the close-out, re-run with
+`seihou run master-plan --var intentions.enabled=true --var intentions.rei=true`.
 
 ## Removal
 

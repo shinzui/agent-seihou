@@ -57,9 +57,9 @@ inspect `git status --short`. Preserve existing work. Confirm the root has
 `seihou-registry.dhall` and `mori.dhall`. Check that
 `mori schema migrate --help` offers `--adopt-seihou-catalog`.
 
-1. Run `seihou registry validate`. Find the generated documentation directory.
-   Use `okf-docs` for first adoption. For an existing catalog, inspect its
-   `documentationBundle` and resolve that name through `okfBundles`. Keep curated
+1. Run `seihou registry validate`. Read `mori.dhall` to find the generated
+   documentation directory. Use `okf-docs` when no generated bundle is declared.
+   For an existing catalog, resolve `documentationBundle` through `okfBundles`. Keep curated
    bundles and existing names. If the catalog binds a curated bundle, keep that
    binding and regenerate the separate generated bundle only where the project
    already has one.
@@ -74,21 +74,23 @@ inspect `git status --short`. Preserve existing work. Confirm the root has
    `okf validate okf-docs --profile okf-docs/profile.dhall --strict --profile-enforce`
    using the matching paths.
 3. For first adoption, run
-   `mori schema migrate --adopt-seihou-catalog --dry-run`. Check the candidate
-   declares `seihouCatalog` and binds the intended bundle. Apply it with
+   `mori schema migrate --adopt-seihou-catalog --dry-run`. Check that the candidate
+   declares `seihouCatalog` and review the bundle binding. Apply it with
    `mori schema migrate --adopt-seihou-catalog --apply`. This applies ordinary
    manifest migrations and updates its schema pin as part of adoption.
    For an already declared catalog, use `mori schema migrate --apply` for
-   ordinary manifest migrations. If an existing catalog is unbound, reuse a
-   verified generated bundle declaration or add one without duplicating its
-   name or path. Use `mori show --json` to check the resulting manifest.
+   ordinary manifest migrations. The adoption command looks for `okf-docs`.
+   If the catalog is still unbound, use the name of the verified generated
+   bundle in `okfBundles`. Add a declaration only when needed, keeping its
+   actual path and profile.
 4. Review legacy template overrides against the registry entries and artifact
    declarations. Fix stale versions or paths when the source confirms them.
    Preserve intentional metadata. If adoption carried a stale version into a
    typed override, let the typed feature inherit the registry version and align
    the legacy template with the authoritative declaration. Inspect the diff,
    then run `mori validate` and `git diff --check`.
-5. Refresh the project in its configured local PostgreSQL registry with
+5. Use `mori show --json` to get the project namespace and name. Refresh
+   the project in its configured local PostgreSQL registry with
    `mori register --local`. Use the checkout's documented registry wrapper if
    it selects a different connection. Run
    `mori registry show NAMESPACE/NAME --full --json` against that same registry.

@@ -4,7 +4,7 @@ let S =
 
 in  S.Module::{
     , name = "master-plan"
-    , version = Some "0.15.0"
+    , version = Some "0.16.0"
     , description = Some
         "Claude skill for creating and managing master plans (MasterPlans) — coordination documents that decompose large initiatives into multiple ExecPlans with dependencies and integration points."
     , vars =
@@ -30,7 +30,15 @@ in  S.Module::{
         , type = "bool"
         , default = Some "false"
         , description = Some
-            "Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, adds an Intention: trailer to commits, and completes the intention in Rei at plan close-out"
+            "Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an Intention: trailer to commits"
+        , required = False
+        }
+      , S.VarDecl::{
+        , name = "intentions.rei"
+        , type = "bool"
+        , default = Some "false"
+        , description = Some
+            "Complete the plan's intention in Rei at close-out — needs intentions.enabled and the rei CLI; leave off when you do not use Rei"
         , required = False
         }
       ]
@@ -39,6 +47,11 @@ in  S.Module::{
       [ S.Prompt::{
         , var = "intentions.enabled"
         , text = "Enable intention tracking for commits?"
+        }
+      , S.Prompt::{
+        , var = "intentions.rei"
+        , text = "Complete intentions in Rei at plan close-out? (requires the rei CLI)"
+        , when = Some "Eq intentions.enabled true"
         }
       ]
     , steps =
@@ -58,7 +71,7 @@ in  S.Module::{
         , dest = "agents/skills/{{mp.skill.name}}/init-masterplan.ts"
         }
       , S.Step::{
-        , strategy = "copy"
+        , strategy = "template"
         , src = "INTENTIONS-SECTION.md"
         , dest = "agents/skills/{{mp.skill.name}}/SKILL.md"
         , when = Some "Eq intentions.enabled true"
