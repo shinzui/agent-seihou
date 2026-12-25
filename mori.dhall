@@ -4,6 +4,7 @@ let Schema =
 
 in  Schema.Project::{
     , project = Schema.ProjectIdentity::{
+      , stableId = Some "project_01m9gwxxe7ehcazyg2s71d8fnw"
       , name = "agent-seihou"
       , namespace = "shinzui"
       , type = Schema.PackageType.Other "SeihouRegistry"
