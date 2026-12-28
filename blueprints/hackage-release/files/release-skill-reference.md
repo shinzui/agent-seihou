@@ -95,6 +95,7 @@ Increment the version:
   - **Other Changes** (docs, refactoring, etc.)
   - Only include categories that have entries.
 - Also update the root `CHANGELOG.md` (create it if it does not exist).
+- The root `CHANGELOG.md` section becomes the release's permanent notes in Mori (step 8). It must be final before tagging and must hold no secret, private address or customer detail. Its **Breaking Changes** heading marks the release as breaking there.
 
 Show the user ALL changes (version bumps, dependency bounds, changelog entries) for review before committing.
 
@@ -159,6 +160,16 @@ EOF
 - Include the Hackage links table so each package is easily discoverable.
 - Report the GitHub release URL when done.
 
+### 8. Record the release in Mori
+
+After the GitHub release is published:
+
+1. Run `./scripts/record-release.sh --show v<version>` and check the notes and metadata. It writes nothing.
+2. Run `./scripts/record-release.sh v<version>`. It records the release with its root `CHANGELOG.md` section as notes, plus the commit, tag and comparison link.
+3. Confirm it with `mori registry release show shinzui/shibuya <version>`.
+
+If this step fails, the release is already out. Fix the cause and run the same command again; it is safe to repeat. Do not tag or upload again.
+
 ## Important
 
 - Always ask the user to confirm the version bump and changelogs before committing.
@@ -168,3 +179,4 @@ EOF
 - If a Hackage upload fails for a package, do NOT continue uploading subsequent packages that depend on it.
 - Run `nix fmt` before committing to ensure proper formatting.
 - The commit and tag should only be created AFTER user approval of all changes.
+- Record the release in Mori last. Mori keeps recorded releases and notes permanently.

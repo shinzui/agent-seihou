@@ -4,7 +4,7 @@
 > following PVP. An agent inspects the repo and writes a tailored skill — rather than a
 > static one — then wires it into both `.claude/skills` and `.agents/skills`.
 
-**Version:** `0.1.0`
+**Version:** `0.2.0`
 
 **Kind:** Blueprint (agent-driven — run with `seihou agent run`, not `seihou run`)
 
@@ -16,6 +16,9 @@ dependency order, the publishable-vs-internal split, changelog and git-tag conve
 nix/cabal check gates, and GitHub-release usage — then writes a skill whose concrete
 details match that repo. It is for maintainers who want a repeatable, PVP-correct
 Hackage release workflow without hand-maintaining a static skill.
+
+If the project is registered with Mori, the skill also records each release there. See
+[Mori releases](#mori-releases).
 
 ## Variables
 
@@ -46,9 +49,24 @@ before writing `agents/skills/<skill.name>/SKILL.md`. The generated skill is tai
 the repo and covers: determining changes since the last tag, computing the PVP bump,
 updating cabal versions / internal dependency bounds / changelogs, running the project's
 format + build + test + check gates, committing/tagging/pushing, publishing to Hackage in
-dependency order, and creating GitHub releases. Finally the agent runs `link-skill` to
-symlink the skill into both `.claude/skills` and `.agents/skills`, verifies the links
-resolve, and offers to commit.
+dependency order, creating GitHub releases, and recording the release in Mori. The agent
+runs `link-skill` to symlink the skill into both `.claude/skills` and `.agents/skills`,
+sets up Mori recording if you want it, verifies the links resolve, and offers to commit.
+
+## Mori releases
+
+This part applies only to projects with a `mori.dhall`. The agent asks whether to record
+releases in Mori and whether to backfill the ones already tagged. Recorded releases and
+notes are permanent.
+
+`scripts/record-release.sh` does the recording. It comes from the `adopt-releases` blueprint
+in `mori://shinzui/mori`. If the project lacks the script, the agent installs that blueprint
+and follows its instructions in the same session. The generated skill then ends with one of:
+
+- **Record:** run `./scripts/record-release.sh TAG` after the GitHub release.
+- **Check:** confirm the record, when an automation already records pushed tags.
+
+To add Mori recording to a release skill you already have, run `adopt-releases` on its own.
 
 ## Usage
 
@@ -73,7 +91,7 @@ seihou agent --debug run hackage-release --no-baseline
 
 ## Tags
 
-`haskell`, `hackage`, `release`, `skill`, `claude`, `agents`
+`haskell`, `hackage`, `release`, `skill`, `claude`, `agents`, `mori`
 
 ## See Also
 
