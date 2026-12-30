@@ -17,14 +17,14 @@ seihouMigrationEdges:
 - anchor: migration-0_2e_7_2e_0-0_2e_8_2e_0
   from: 0.7.0
   to: 0.8.0
-version: 0.16.0
+version: 0.17.0
 ---
 
 # exec-plan
 
 Claude skill for creating and managing execution plans (ExecPlans)
 
-**Version:** 0.16.0
+**Version:** 0.17.0
 
 ## When to use
 

@@ -15,14 +15,14 @@ seihouMigrationEdges:
 - anchor: migration-0_2e_1_2e_0-0_2e_2_2e_0
   from: 0.1.0
   to: 0.2.0
-version: 0.16.0
+version: 0.17.0
 ---
 
 # master-plan
 
 Claude skill for creating and managing master plans (MasterPlans) — coordination documents that decompose large initiatives into multiple ExecPlans
 
-**Version:** 0.16.0
+**Version:** 0.17.0
 
 ## When to use
 

@@ -4,7 +4,7 @@
 > documents that decompose large initiatives into multiple ExecPlans with dependencies
 > and integration points.
 
-**Version:** `0.16.0`
+**Version:** `0.17.0`
 
 ## Overview
 
@@ -35,6 +35,17 @@ naming the child plan, and triaged when the child completes. The MasterPlan's Su
 Discoveries records friction with the same surface recurring across children, by `FRIC-N`
 handle, and its retrospective cites only recurring or initiative-level friction. The shared
 contract is the dependency's `FRICTION.md`.
+
+Since `0.17.0`, the skill is written for current long-horizon models. A request to
+implement a MasterPlan covers the whole initiative, so the skill carries it through every
+child ExecPlan in dependency order, every integration gate, and the close-out in one run.
+Completing a child plan is a registry update, not a stopping point, and a blocked child
+does not block other ready work. Splitting, merging, or reordering children proceeds
+without a pause when every acceptance obligation survives. The skill pauses only when the
+work needs the user: the reasons the exec-plan skill lists, a change to the initiative's
+scope such as dropping a child's work, or no work that can proceed. `MASTERPLAN.md` now
+requires a MasterPlan to be executable without supervision, with its cross-plan decisions
+settled while planning.
 
 With `intentions.rei` (off by default; `0.15.0` did this for every `intentions.enabled`
 project), closing out a MasterPlan completes its intention
@@ -178,6 +189,12 @@ No migration is declared for `0.15.0` → `0.16.0`. `0.15.0` tied the Rei close-
 Rei. It is now a separate opt-in, `intentions.rei`, and updating removes those
 instructions unless it is set. To keep the close-out, re-run with
 `seihou run master-plan --var intentions.enabled=true --var intentions.rei=true`.
+
+No migration is declared for `0.16.0` → `0.17.0`. The change is to the skill's
+instructions and the MasterPlan skeleton's guidance; existing MasterPlans, child plans,
+and scripts keep working unchanged. Update `master-plan` together with its `exec-plan`
+dependency, because the MasterPlan skill extends the exec-plan skill's rules for carrying
+a plan through.
 
 ## Removal
 

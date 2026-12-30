@@ -4,7 +4,7 @@
 > self-contained design documents that guide implementation of features and system
 > changes.
 
-**Version:** `0.16.0`
+**Version:** `0.17.0`
 
 ## Overview
 
@@ -34,6 +34,17 @@ in a `docs/friction-log/` OKF bundle governed by `coordination.frictionLog` from
 `mori://shinzui/okf-profiles`, through the bundled `record-friction.ts` script, and
 triages the entries at completion. `FRICTION.md` is the shared contract, and the
 master-plan skill follows it for child plans.
+
+Since `0.17.0`, the skill is written for current long-horizon models. A request to
+implement a plan covers the whole plan, so the skill carries it from the first milestone
+through the close-out in one run. A milestone boundary, a commit, a passing check, a plan
+update, or a long session is not a reason to stop, and ordinary obstacles are worked
+through. The skill pauses only when the work needs the user: a material deviation from the
+plan, an open decision that changes what the user gets, a destructive step the plan does
+not call for, something only the user can supply, or a point the plan marks for the user.
+`PLANS.md` now requires a plan to be executable without supervision, with its decisions
+settled while planning, and is written for a capable reader with no context instead of a
+novice, so plans define project-specific terms and not standard engineering vocabulary.
 
 With `intentions.rei` (off by default; `0.15.0` did this for every `intentions.enabled`
 project), closing out a plan completes its intention in
@@ -221,6 +232,13 @@ No migration is declared for `0.15.0` → `0.16.0`. `0.15.0` tied the Rei close-
 Rei. It is now a separate opt-in, `intentions.rei`, and updating removes those
 instructions unless it is set. To keep the close-out, re-run with
 `seihou run exec-plan --var intentions.enabled=true --var intentions.rei=true`.
+
+No migration is declared for `0.16.0` → `0.17.0`. The change is to the skill's
+instructions and the plan skeleton's guidance; existing plans, frontmatter, and scripts
+keep working unchanged. Update the module to install the refreshed `SKILL.md`,
+`PLANS.md`, `init-plan.ts`, and intention section. Plans created earlier do not carry the
+skeleton's new sentence about implementing without stopping between milestones; the skill
+applies that rule to them all the same.
 
 ## Removal
 
