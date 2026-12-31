@@ -93,14 +93,14 @@ The registry build derives the item from the file, so write none. Add a title an
 
 ## 10. Write its header
 
-The first lines of the component file, which travel with it into every consumer:
+Directly below the imports, so that it travels with the file into every consumer. The tool that installs a component drops a comment above the first import.
 
 ```tsx
-// From shadcn aria-nova "switch", fetched 2026-01-31 with shadcn 4.24.1.
+// Origin: shadcn aria-nova "switch", fetched 2026-01-31 with shadcn 4.24.1.
 // Corrections: cn-import, transition-all, dark-utilities, switch-label-in-track.
 ```
 
-Add a few words on any correction that only this system needs. A component written by hand says so and names what it is built on.
+Add a few words on any correction that only this system needs. A component written by hand has an `// Origin:` line too, which says so and names what it is built on.
 
 ## 11. Verify
 
@@ -116,7 +116,7 @@ Run each row, and put this table in your report with a result in every row.
 | `grep -noE -e '-\[[^]]*\][ "]' <file>` | Only sizes, named transitions and exact allowances |
 | `grep -nE -e 'transition-all' -e 'dark:' -e 'from "cn"' <file>` | Empty: the general corrections were applied |
 | `grep -nE 'from "\.' <file>` | Empty: the registry can derive the item |
-| `head -3 <file>` | The header names the origin, the date and every correction |
+| `grep -n -A4 '// Origin:' <file>` | The header stands below the imports and names the origin, the date and every correction |
 | `grep -n 'export const' packages/ui/src/examples/<name>.examples.tsx` | PascalCase states, and at least one that begins with `Stress` |
 | `grep -n '<name>' packages/ui/src/components/index.ts packages/ui/src/examples/pending.json` | Exported, and not pending |
 | `git diff --stat -- packages/ui/src/styles` | Empty: no stylesheet changed |

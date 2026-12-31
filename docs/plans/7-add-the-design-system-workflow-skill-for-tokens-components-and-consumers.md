@@ -45,18 +45,20 @@ To see it working, generate a scratch design system from the scaffolding modules
 
 ## Progress
 
-- [ ] Milestone 1: the facts this skill states about the scaffolding modules are verified against those modules as built and recorded in this plan, and `modules/design-system-skills` generates the linked skill `design-system` with placeholder bodies, is registered with the design skill tests as a draft procedure skill, and is listed in `seihou-registry.dhall`.
-- [ ] Milestone 2: `CONTRACT.md` and the tokens mode are written, and their statements about paths, names and scripts match the verified facts.
-- [ ] Milestone 3: the component mode and `CORRECTIONS.md` are written, with all six cited friction handles present, which `tests/design-system-skills.content.test.ts` asserts, and a definition of done whose every row can be checked by a search or a command.
-- [ ] Milestone 4: the release and consume modes are written, and the skill passes the design skill lint without its draft flag.
-- [ ] Milestone 5: the four trials in Validation and Acceptance pass in scratch projects generated from the scaffolding modules through disposable local Seihou registries.
-- [ ] Milestone 6: the module is published in `mori.dhall`, `README.md` and the regenerated `okf-docs/` bundle, and the publication checks pass.
+- [x] Milestone 1: the facts this skill states about the scaffolding modules are verified against those modules as built and recorded in this plan, and `modules/design-system-skills` generates the linked skill `design-system` with placeholder bodies, is registered with the design skill tests as a draft procedure skill, and is listed in `seihou-registry.dhall`.
+- [x] Milestone 2: `CONTRACT.md` and the tokens mode are written, and their statements about paths, names and scripts match the verified facts.
+- [x] Milestone 3: the component mode and `CORRECTIONS.md` are written, with all six cited friction handles present, which `tests/design-system-skills.content.test.ts` asserts, and a definition of done whose every row can be checked by a search or a command.
+- [x] Milestone 4: the release and consume modes are written, and the skill passes the design skill lint without its draft flag.
+- [x] Milestone 5: the four trials in Validation and Acceptance pass in scratch projects generated from the scaffolding modules through disposable local Seihou registries.
+- [x] Milestone 6: the module is published in `mori.dhall`, `README.md` and the regenerated `okf-docs/` bundle, and the publication checks pass.
 
 
 ## Surprises & Discoveries
 
 - Verified facts, 2026-12-30, from the five modules as built and from a design system generated from them. They match this plan except here. The role of an author is recognized by `scripts/registry/`, because the documentation application can be turned off. The prefix is written in `tokens/tokens.config.json`. A pairing may also name its schemes with the key `themes`. The token toolchain's own tests are in `packages/tokens/test/toolchain/`. The consumer's default and only supported origin is a local checkout; the record defines the kind `github` and the script refuses it. The synchronization also refuses an origin whose packages are not installed or that is not at `origin.ref`. Until the first `tokens:release`, `release.json` holds no contents and nothing is checked. The starter's lightness steps are closer together at the light end than this plan's numbers for a ramp, so the skill tells the agent to take the lightness of each step from the ramps the project has.
 - A stock component needs three corrections that this plan did not know: the import of `cn`, the missing `lucide-react`, and the `dark:` color utilities, which stand in most stock files and paint combinations nobody measured. Nothing in the gate reports the last one. `CORRECTIONS.md` has them with the others.
+- The first trial of a synchronization showed that a comment above the first import of a component does not reach the consumer: shadcn 4.24.1 drops it while it installs the file, although the published item holds it. A comment below the imports survives. The header therefore stands below the imports, and begins with the fixed words `// Origin:` so that a search finds it.
+- The first component trial found three more weaknesses of the stock classes with the starter tokens, now in `CORRECTIONS.md`: a focus ring at half strength, a `primary` fill as the only sign of a selected control on a dark page, and a hover class that wins over a selected one, because shadcn's state variants add no specificity. It also found that shadcn's stylesheet 4.24.1 no longer matches `data-active="false"`, so the sidebar entry says so.
 - `seihou run` treats the first module it is given as the primary one, so the command in Concrete Steps reports the cycle `design-tokens -> ui-registry`. Name `ui-registry` first: `seihou run ui-registry -m design-tokens -m design-lint -m ui-package -m design-system-skills`.
 
 
@@ -109,7 +111,21 @@ To see it working, generate a scratch design system from the scaffolding modules
 
 ## Outcomes & Retrospective
 
-(To be filled during and after implementation.)
+Completed on 2026-12-30. The module `design-system-skills` 0.1.0 is in the registry of this repository, and its skill `design-system` carries the four workflows this plan set out.
+
+The trials ran as non-interactive sessions of `claude -p` in projects generated from clones of both registries, each trial in its own copy. All passed the commands in Validation and Acceptance.
+
+- Trial one added the role `editing` on rung two of the ladder, with eleven pairings. The gate rejected its first step in the dark scheme and the session moved to the next one.
+- Trial two could not use the lightest gray that was asked for. The session added one step between two others and reported the ratios. The toolchain, the pairings and the thresholds were untouched.
+- Trial three added a Switch with its label outside the track, eight examples and a behavior test. `registry:check` installed it over the network. This run did not walk the definition of done row by row, so the text now asks for the table in the report.
+- Trial four left the Badge as it was and printed a request addressed to the location in the record. A second session then brought the Switch over with `--add switch`.
+- A fifth trial, not in the plan, asked for a Checkbox after `CORRECTIONS.md` had grown. The session applied the new entries by name.
+
+The position of the header comment changed after the fifth trial. It was proven by a synchronization run by hand, and no session has written a header in the new position yet. No session could look at its component in a browser, because starting one needed a permission the trials did not grant.
+
+The most useful result is the list of corrections. The plan started with six from friction logs, and generating a real system and letting a session work in it more than doubled them. Most of the additions are things no check reports.
+
+The rule about a component's origin and the maintained list is now [ADR 4](../adr/4-record-a-components-origin-and-corrections-in-its-own-file.md). No friction entry was recorded in this repository: the defects belong to shadcn and are in the list.
 
 
 ## Context and Orientation
