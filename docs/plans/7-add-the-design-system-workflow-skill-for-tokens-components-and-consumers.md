@@ -16,6 +16,11 @@ provenance:
       at: 2026-12-31T01:20:11Z
       mode: "update"
       note: "Pre-implementation review applied: scratch justfile before EP-11, fixture badge and page for the trials, mori handles kept under the lint exemption, description within 400 characters, registration in Milestone 1"
+    - model: "claude-opus-5-6"
+      harness: "claude-code"
+      at: 2026-12-31T03:37:39Z
+      mode: "implement"
+      note: "Implementing EP-9: module design-system-skills"
 ---
 
 # Add the design-system workflow skill for tokens, components and consumers

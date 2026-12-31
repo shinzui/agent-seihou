@@ -31,6 +31,7 @@ Every artifact below is published by the `agent-seihou` registry and documented 
 - [design-motion](/modules/design-motion.md)
 - [design-review](/modules/design-review.md)
 - [design-direction](/modules/design-direction.md)
+- [design-system-skills](/modules/design-system-skills.md)
 
 ## Recipes
 

@@ -86,6 +86,13 @@ in  Schema.Project::{
           , description = Some
               "Agent skills that establish design direction: product and design context files, surface briefs, and variant exploration."
           }
+        , Schema.SeihouArtifact::{
+          , kind = Schema.SeihouArtifactKind.Module
+          , name = "design-system-skills"
+          , sourcePath = "modules/design-system-skills"
+          , description = Some
+              "Agent skill for changing and consuming a design system: tokens, components, releases and consumer sync."
+          }
         ]
       }
     , okfBundles =
@@ -213,6 +220,15 @@ in  Schema.Project::{
         , modulePath = "modules/design-direction"
         , tags = [ "claude", "agents", "skill", "design" ]
         , dependencies = [ "design-skills" ]
+        }
+      , Schema.SeihouTemplate::{
+        , name = "design-system-skills"
+        , version = Some "0.1.0"
+        , description = Some
+            "Agent skill for changing and consuming a design system: tokens, components, releases and consumer sync."
+        , modulePath = "modules/design-system-skills"
+        , tags = [ "claude", "agents", "skill", "design" ]
+        , dependencies = [ "agent-gitignore", "design-skills" ]
         }
       ]
     }
