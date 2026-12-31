@@ -43,8 +43,9 @@ A request can need two modes. Run them one after the other, and say so.
 ## Rules in every mode
 
 - **Scan before asking.** A question the repository answers wastes the user's attention.
+- **Ask at most three questions in one reply**, the ones whose answers change most. Put the others under Open questions in the file, and only say that they are there.
 - **Never ask for a visual value.** Derive it from the system, or name the decision that is missing.
-- **Give every statement a source**: a file, or an answer. Leave out what has none.
+- **Give every statement a source**: a file, or an answer. Leave out what has none. Name the sources in the reply, so that the file stays readable.
 - **Never overwrite an existing context file silently.** Show what will change first.
 - **Say plainly what was not established.** An open question is a result.
 - **When no one can answer**, write what the sources support, and list the rest as open questions.

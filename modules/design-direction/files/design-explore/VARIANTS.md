@@ -16,13 +16,14 @@ Describe a variant that needs a new token or component in words, and do not buil
 
 ## Set up
 
-1. Make Git ignore the exploration in this checkout only. This changes no tracked file. Find the local ignore file with the command, because its path differs in a linked worktree:
+1. Make Git ignore the exploration in this checkout only, before you create any file. This changes no tracked file. The first command prints the path of the local ignore file, which differs in a linked worktree. Append the line there, unless the file already has it:
 
    ```bash
-   exclude="$(git rev-parse --git-path info/exclude)"
-   mkdir -p "$(dirname "$exclude")"
-   grep -qxF '**/__explore__/' "$exclude" 2>/dev/null || echo '**/__explore__/' >> "$exclude"
+   git rev-parse --git-path info/exclude
+   echo '**/__explore__/' >> <the path it printed>
    ```
+
+   When you are not allowed to write there, go on, and give the user that command with the path filled in at the top of your report. Until they run it, `git add .` would stage the exploration.
 
 2. Create `__explore__/<slug>/` inside the `src` directory of the application or package that owns the surface. It holds three files:
    - `variants.tsx` exports each variant by name;

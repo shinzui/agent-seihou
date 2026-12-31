@@ -67,6 +67,12 @@
     , description = Some "Agent skills that review interface work with evidence and stress-test components and routes"
     , tags = [ "claude", "agents", "skill", "design" ]
     }
+  , { name = "design-direction"
+    , version = Some "0.1.0"
+    , path = "modules/design-direction"
+    , description = Some "Agent skills that establish design direction: product and design context files, surface briefs, and variant exploration"
+    , tags = [ "claude", "agents", "skill", "design" ]
+    }
   ]
 , recipes =
   [ { name = "haskell-cli-app-with-agents"

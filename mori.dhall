@@ -79,6 +79,13 @@ in  Schema.Project::{
           , description = Some
               "Agent skills that review interface work with evidence and stress-test components and routes."
           }
+        , Schema.SeihouArtifact::{
+          , kind = Schema.SeihouArtifactKind.Module
+          , name = "design-direction"
+          , sourcePath = "modules/design-direction"
+          , description = Some
+              "Agent skills that establish design direction: product and design context files, surface briefs, and variant exploration."
+          }
         ]
       }
     , okfBundles =
@@ -197,6 +204,15 @@ in  Schema.Project::{
         , modulePath = "modules/design-review"
         , tags = [ "claude", "agents", "skill", "design" ]
         , dependencies = [ "agent-gitignore", "design-skills" ]
+        }
+      , Schema.SeihouTemplate::{
+        , name = "design-direction"
+        , version = Some "0.1.0"
+        , description = Some
+            "Agent skills that establish design direction: product and design context files, surface briefs, and variant exploration."
+        , modulePath = "modules/design-direction"
+        , tags = [ "claude", "agents", "skill", "design" ]
+        , dependencies = [ "design-skills" ]
         }
       ]
     }

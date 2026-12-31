@@ -12,7 +12,7 @@ Read the README, the package manifests, the routes or pages, any specification o
 
 ## 2. Ask only what the scan left open
 
-At most three questions in a round, and at most two rounds. Ask a question only when its answer changes what gets built:
+At most three questions in a round, and at most two rounds. A long list gets no answers, so choose the three that matter most and leave the rest in the file. Ask a question only when its answer changes what gets built:
 
 - Who uses this, and how often?
 - In what setting, and on what device?

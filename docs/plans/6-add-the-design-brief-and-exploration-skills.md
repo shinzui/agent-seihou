@@ -47,16 +47,25 @@ To see it working, apply the module in a scratch project and start a new agent s
 
 ## Progress
 
-- [ ] Milestone 1: `modules/design-direction` generates the linked skills `design-brief` and `design-explore` with placeholder bodies and a finished attribution file, pulls in `design-skills` as a dependency, is registered with both skills as drafts in `tests/support/design-skills.ts`, and the shared generation test passes for it after failing first.
-- [ ] Milestone 2: `design-brief` carries its four modes (init, brief, document, learn), its draft flag is removed, and the design skill lint passes for it in full.
-- [ ] Milestone 3: `design-explore` carries the variants procedure, the fixed picker and the research procedure, is marked user-invoked, its draft flag is removed, and the picker has been run and built in a scratch Vite project.
-- [ ] Milestone 4: the six trials in Validation and Acceptance pass in a disposable project, and any wording they forced is recorded under Surprises & Discoveries.
-- [ ] Milestone 5: the module is published in `seihou-registry.dhall`, `mori.dhall`, `README.md` and the regenerated `okf-docs/` bundle, and the publication checks pass.
+- [x] Milestone 1: `modules/design-direction` generates the linked skills `design-brief` and `design-explore` with placeholder bodies and a finished attribution file, pulls in `design-skills` as a dependency, is registered with both skills as drafts in `tests/support/design-skills.ts`, and the shared generation test passes for it after failing first.
+- [x] Milestone 2: `design-brief` carries its four modes (init, brief, document, learn), its draft flag is removed, and the design skill lint passes for it in full.
+- [x] Milestone 3: `design-explore` carries the variants procedure, the fixed picker and the research procedure, is marked user-invoked, its draft flag is removed, and the picker has been run and built in a scratch Vite project.
+- [x] Milestone 4: the six trials in Validation and Acceptance pass in a disposable project, and any wording they forced is recorded under Surprises & Discoveries.
+- [x] Milestone 5: the module is published in `seihou-registry.dhall`, `mori.dhall`, `README.md` and the regenerated `okf-docs/` bundle, and the publication checks pass.
 
 
 ## Surprises & Discoveries
 
-(None yet.)
+The trials forced these changes of wording.
+
+- Init asked five questions in one reply, because the session could not interview and listed every open point. All modes now ask at most three in one reply and leave the others in the file. Sources are named in the reply and no longer inside `PRODUCT.md`.
+- The ignore step was one compound shell command with a variable, which a harness cannot check before it runs. It is now two plain commands. The harness used here also refuses any write under `.git` without a person's approval, whatever the form, so `VARIANTS.md` tells the agent to put the command for the user at the top of its report.
+- "Remember these" was taken as approval to write. `LEARN.md` now says that it only starts the mode.
+- Learn had no place for a rule that a shared skill already states, which is the case for the plan's own example, `transition-all`. It is now the first step: write nothing and name the file.
+- "True of any project on this stack" was too easy to claim, and the quiet cancel button was sent upstream. The step now asks for a rule that follows from the platform, from accessibility or from the stack, or for the user's word that it goes for every project. A choice of look stays in the project.
+- Two sessions kept the rules in the agent's private memory. `LEARN.md` now says that this replaces none of the places.
+
+The picker toggles: pressing the current variant again shows the original, and the narrow select has an entry for it. The plan named no way back to the original. The picker also ignores a key that another handler has already used, so the arrow keys of a tab list or a menu keep working.
 
 
 ## Decision Log
@@ -116,7 +125,16 @@ To see it working, apply the module in a scratch project and start a new agent s
 
 ## Outcomes & Retrospective
 
-(To be filled during and after implementation.)
+Completed on 2026-12-30. The module `design-direction` 0.1.0 generates the two skills. The content test, the lint, the generation test (which failed for this module before it existed) and the publication checks pass. The picker proof passed with `react` 19.3.1, `vite` 8.4.6, `vitest` 5.1.2 and `jsdom` 31.3.0: two tests, a successful production build, and no bar in the built script. The bar was also looked at in Chromium at 900 and 400 pixels, in both color schemes.
+
+All six trials pass, each in a fresh project with `claude -p`. Init and learn passed on a rerun after a correction. Two points differ from the trials as written.
+
+- Trial 3 ran against a real token package from `mori://shinzui/seihou-modules`, module `design-tokens`, because EP-5 was complete. The hand-written rule survived the refresh.
+- Trial 5 ran with two second rules. `transition-all` is already in `FLOOR.md`, so the right result is to say so, with a proposal to name the Tailwind class there too. A second conversation used a rule that no shared skill states, about the count of a filtered list, and it was proposed to `mori://shinzui/agent-seihou`.
+
+In trial 6 the session could not write the ignore line itself. The command it printed was run by hand, as its report asks the user to do. After that, `git status --short` listed only the route, and `keep` left only the promoted change. The variants were not seen in a browser, and the report said so.
+
+No ADR was needed: the format rules belong to `CONTEXT.md`, which [ADR 2](../adr/2-share-design-skill-protocol-files-through-the-design-skill.md) covers. No friction entry was recorded.
 
 
 ## Context and Orientation
