@@ -9,7 +9,7 @@ Open the token reference, `packages/tokens/generated/TOKENS.md`, and take the fi
 1. **Use an existing role.** A selected row is `accent`. A quiet panel is `muted` or `surface`.
 2. **Add a role that points at an existing palette step**, when the job is new and the color is not.
 3. **Add a palette step or a ramp**, when the color itself is new.
-4. **Add a domain semantic**, when a product concept needs one consistent look. It names an existing tone.
+4. **Add a domain semantic**, when a product concept needs one consistent look. It names an existing tone and adds no color. When a request says "domain role" or "domain color" and no tone fits, it asks for a role: take rung 2 or 3.
 
 For a length, a duration, a shadow or a layer, use a step its family already has before adding one. Name the rung you took in the report, and say why the one before it did not fit.
 
@@ -76,7 +76,7 @@ The dark scheme is not the light one reversed. Point its roles at other steps, c
 
 ## Domain semantics
 
-A domain file maps a product concept to a tone, an emphasis and an icon, and its name is listed under `sources.domain` in `tokens/tokens.config.json`. The package exports the result as `domain`. When a concept seems to need a color that no tone has, the question is whether the system lacks a tone.
+A domain file maps a product concept to a tone, an emphasis and an icon, and its name is listed under `sources.domain` in `tokens/tokens.config.json`. The package exports the result as `domain`; an adopted system may export it under a name of its own, so read `packages/tokens/generated/tokens.ts`. When a concept seems to need a color that no tone has, the question is whether the system lacks a tone.
 
 ## Values that are not colors
 

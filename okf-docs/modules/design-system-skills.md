@@ -13,14 +13,14 @@ status: stable
 generated:
   by: seihou-okf-extension/0.16.0.2
 seihouMigrationEdges: []
-version: 0.1.0
+version: 0.1.1
 ---
 
 # design-system-skills
 
 Agent skill for changing and consuming a design system: tokens, components, releases and consumer sync
 
-**Version:** 0.1.0
+**Version:** 0.1.1
 
 ## When to use
 

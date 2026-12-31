@@ -223,7 +223,7 @@ in  Schema.Project::{
         }
       , Schema.SeihouTemplate::{
         , name = "design-system-skills"
-        , version = Some "0.1.0"
+        , version = Some "0.1.1"
         , description = Some
             "Agent skill for changing and consuming a design system: tokens, components, releases and consumer sync."
         , modulePath = "modules/design-system-skills"

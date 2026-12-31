@@ -21,7 +21,7 @@ let link =
 
 in  S.Module::{
     , name = "design-system-skills"
-    , version = Some "0.1.0"
+    , version = Some "0.1.1"
     , description = Some
         "Agent skill for changing and consuming a design system built on design tokens, React Aria Components and the shadcn React Aria base: add or change tokens, add components with the known upstream corrections, release, and sync a consuming application."
     , steps =

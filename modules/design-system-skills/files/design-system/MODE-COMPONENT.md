@@ -108,7 +108,7 @@ Add the export line to `packages/ui/src/components/index.ts`, run `bunx oxfmt --
 
 ## Definition of done
 
-Run each row, and put this table in your report with a result in every row.
+Run each row for every component you added or changed, and put this table in your report with a result in every row. A component that was there before and that you did not touch is out of scope: name what you notice in it, and do not repair it unasked.
 
 | Search or command | What it proves |
 | --- | --- |

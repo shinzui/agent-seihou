@@ -74,7 +74,7 @@
     , tags = [ "claude", "agents", "skill", "design" ]
     }
   , { name = "design-system-skills"
-    , version = Some "0.1.0"
+    , version = Some "0.1.1"
     , path = "modules/design-system-skills"
     , description = Some "Agent skill for changing and consuming a design system: tokens, components, releases and consumer sync"
     , tags = [ "claude", "agents", "skill", "design" ]
