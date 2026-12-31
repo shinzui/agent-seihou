@@ -8,6 +8,7 @@ This file covers how to use the colors a project has. Building a palette, a role
 - Use a role only for its job. A separator color is not a text color, and a border role and a separator role are different roles.
 - One color has one meaning, and a status color keeps its meaning. A destructive red is not a decoration.
 - Text on a colored surface uses that surface's paired foreground role (`bg-primary` with `text-primary-foreground`).
+- A tone used as text on the page or a card takes its text role where the system has one (`text-primary-text`, not `text-primary`). The fill color is chosen to carry text, not to be text, and no lint rule catches the mix-up.
 - Secondary text on a tinted surface uses that tone's own subdued role, never a neutral gray.
 - When a request asks for a lighter or quieter text color, the answer is the muted foreground role (`text-muted-foreground`). If that is already in use, no lighter role exists: say so, and name `design-system` as the way to add one.
 - Lower emphasis with a role, never with opacity. Opacity lowers contrast by an amount nobody measured, and it changes with the background.
