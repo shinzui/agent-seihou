@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shift</title>
+    <style>
+      body { margin: 0; }
+      #content { height: 200px; background: #ddd; }
+      #late { height: 40px; }
+    </style>
+  </head>
+  <body>
+    <div id="content">The content of the page</div>
+    <script>
+      addEventListener("load", () => {
+        setTimeout(() => {
+          const late = document.createElement("div")
+          late.id = "late"
+          late.textContent = "A banner that arrived late"
+          document.body.prepend(late)
+        }, 300)
+      })
+    </script>
+  </body>
+</html>

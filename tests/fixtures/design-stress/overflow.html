@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overflow</title>
+    <style>
+      body { margin: 0; }
+      #wide { width: 600px; height: 40px; background: #ddd; }
+      #label { width: 100px; overflow: hidden; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="wide"></div>
+    <div id="label">A label that is much longer than its box allows</div>
+  </body>
+</html>

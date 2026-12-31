@@ -66,4 +66,13 @@ export const designSkillModules: DesignSkillModule[] = [
     attribution: "design-motion/ATTRIBUTION.md",
     skills: [{ name: "design-motion", kind: "domain" }],
   },
+  {
+    module: "design-review",
+    requires: ["agent-gitignore", "design-skills"],
+    attribution: "design-review/ATTRIBUTION.md",
+    skills: [
+      { name: "design-review", kind: "procedure" },
+      { name: "design-stress", kind: "procedure" },
+    ],
+  },
 ];

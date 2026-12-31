@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Container</title>
+    <style>
+      body { margin: 0; }
+      #panel { width: calc(100vw - 200px); container-type: inline-size; }
+      #child { height: 40px; background: #ddd; }
+      @container (min-width: 500px) {
+        #child { min-width: 710px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="panel"><div id="child"></div></div>
+  </body>
+</html>

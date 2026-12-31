@@ -16,6 +16,11 @@ provenance:
       at: 2026-12-31T01:20:11Z
       mode: "update"
       note: "Pre-implementation review applied: nine shared report areas with no conformance area, Stress-prefixed example states, preview host contract, procedure-skill registration, non-interactive staging"
+    - model: "claude-opus-5-6"
+      harness: "claude-code"
+      at: 2026-12-31T02:12:01Z
+      mode: "implement"
+      note: "Implementing EP-3: module design-review"
 ---
 
 # Add the design review and stress-testing skills

@@ -1,0 +1,58 @@
+// The stress regression test. It sweeps each target's widths and records its layout shifts.
+// After copying it into the project, point the "./stress" import at the design-stress skill.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
+import { dirname, join, resolve } from "node:path"
+
+import { expect, test } from "@playwright/test"
+
+import { recordShifts, renderReport, sweep } from "./stress"
+
+type Target = { name: string; path: string }
+
+// The permanent list. A path is on the configuration's base address, or a full address.
+// A component on a preview host: { name: "button", path: "/dev/design?component=button" }
+const listed: Target[] = []
+
+const targets: Target[] = process.env.DESIGN_STRESS_TARGETS
+  ? (JSON.parse(process.env.DESIGN_STRESS_TARGETS) as Target[])
+  : listed
+
+function skillDirectory(): string {
+  if (process.env.DESIGN_STRESS_DIR) return resolve(process.env.DESIGN_STRESS_DIR)
+  for (let from = process.cwd(); ; from = dirname(from)) {
+    const candidate = join(from, "agents/skills/design-stress")
+    if (existsSync(join(candidate, "measure.js"))) return candidate
+    if (from === dirname(from)) break
+  }
+  throw new Error("measure.js was not found. Set DESIGN_STRESS_DIR to the design-stress skill.")
+}
+
+const measureSource = readFileSync(join(skillDirectory(), "measure.js"), "utf8")
+
+async function keep(name: string, report: unknown) {
+  const body = JSON.stringify(report, null, 2)
+  await test.info().attach(name, { body, contentType: "application/json" })
+  const directory = process.env.DESIGN_STRESS_REPORT_DIR
+  if (!directory) return
+  mkdirSync(directory, { recursive: true })
+  writeFileSync(join(directory, `${name}.json`), `${body}\n`)
+}
+
+for (const target of targets) {
+  test(`${target.name} fits every width`, async ({ page }) => {
+    test.setTimeout(120_000)
+    await page.goto(target.path)
+    const report = await sweep(page, { measureSource })
+    await keep(target.name, report)
+    expect(report.failures, renderReport(report)).toEqual([])
+  })
+
+  test(`${target.name} holds still while it loads`, async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "Only Chromium reports layout shifts.")
+    await page.goto(target.path)
+    await page.evaluate(measureSource)
+    const report = await recordShifts(page)
+    await keep(`${target.name}-shifts`, report)
+    expect(report.exceeded, JSON.stringify(report.entries, null, 2)).toBe(false)
+  })
+}
