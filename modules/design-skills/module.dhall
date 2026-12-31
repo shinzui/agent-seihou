@@ -41,9 +41,19 @@ in  S.Module::{
           ]
         # links "design"
         # [ file "design-craft" "SKILL.md"
+          , file "design-craft" "typography.md"
+          , file "design-craft" "color.md"
+          , file "design-craft" "layout.md"
+          , file "design-craft" "surfaces.md"
+          , file "design-craft" "writing.md"
           ]
         # links "design-craft"
         # [ file "design-a11y" "SKILL.md"
+          , file "design-a11y" "focus-and-keyboard.md"
+          , file "design-a11y" "forms.md"
+          , file "design-a11y" "pointer-and-targets.md"
+          , file "design-a11y" "announcements-and-time.md"
+          , file "design-a11y" "zoom-and-motion.md"
           ]
         # links "design-a11y"
     , dependencies = [ S.Dependency::{ module = "agent-gitignore" } ]

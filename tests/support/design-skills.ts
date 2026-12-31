@@ -56,8 +56,8 @@ export const designSkillModules: DesignSkillModule[] = [
     attribution: "design/ATTRIBUTION.md",
     skills: [
       { name: "design", kind: "entry" },
-      { name: "design-craft", kind: "domain", draft: true },
-      { name: "design-a11y", kind: "domain", draft: true },
+      { name: "design-craft", kind: "domain" },
+      { name: "design-a11y", kind: "domain" },
     ],
   },
 ];

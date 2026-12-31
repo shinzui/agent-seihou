@@ -48,8 +48,8 @@ You can see it working in three ways. The generation test creates a scratch proj
 ## Progress
 
 - [x] Milestone 1 (2026-12-30): the module `design-skills` generates three linked skills, the entry skill and the five protocol files carry their content, the authoring guide exists, and both the skill lint and the generation test pass. `validate-module --lint` is clean, the lint file has 30 passing tests including 25 mutations, the generation test has 4, and removing the draft flags made the first lint test fail.
-- [ ] Milestone 2: `design-craft` carries its five reference files and passes the lint without the draft flag.
-- [ ] Milestone 3: `design-a11y` carries its five reference files and passes the lint without the draft flag.
+- [x] Milestone 2 (2026-12-30): `design-craft` carries its five reference files and passes the lint without the draft flag.
+- [x] Milestone 3 (2026-12-30): `design-a11y` carries its five reference files and passes the lint without the draft flag.
 - [ ] Milestone 4: the six trials in Validation and Acceptance pass against the planted-defect fixture.
 - [ ] Milestone 5: the module is published in the registry, the Mori manifest, the README and the generated documentation, and the decision record is written.
 
