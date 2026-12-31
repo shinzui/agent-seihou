@@ -65,6 +65,13 @@ in  Schema.Project::{
           , description = Some
               "Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules."
           }
+        , Schema.SeihouArtifact::{
+          , kind = Schema.SeihouArtifactKind.Module
+          , name = "design-motion"
+          , sourcePath = "modules/design-motion"
+          , description = Some
+              "Agent skill for interface motion on React Aria Components: decides whether a change should animate, and builds or reviews the motion with CSS, state attributes and motion tokens."
+          }
         ]
       }
     , okfBundles =
@@ -165,6 +172,15 @@ in  Schema.Project::{
         , modulePath = "modules/design-skills"
         , tags = [ "claude", "agents", "skill", "design" ]
         , dependencies = [ "agent-gitignore" ]
+        }
+      , Schema.SeihouTemplate::{
+        , name = "design-motion"
+        , version = Some "0.1.0"
+        , description = Some
+            "Agent skill for interface motion on React Aria Components: decides whether a change should animate, and builds or reviews the motion with CSS, state attributes and motion tokens."
+        , modulePath = "modules/design-motion"
+        , tags = [ "claude", "agents", "skill", "design" ]
+        , dependencies = [ "design-skills" ]
         }
       ]
     }

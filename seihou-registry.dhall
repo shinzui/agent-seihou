@@ -55,6 +55,12 @@
     , description = Some "Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules"
     , tags = [ "claude", "agents", "skill", "design" ]
     }
+  , { name = "design-motion"
+    , version = Some "0.1.0"
+    , path = "modules/design-motion"
+    , description = Some "Agent skill for interface motion on React Aria Components: decides whether a change should animate, and builds or reviews the motion with CSS, state attributes and motion tokens"
+    , tags = [ "claude", "agents", "skill", "design" ]
+    }
   ]
 , recipes =
   [ { name = "haskell-cli-app-with-agents"

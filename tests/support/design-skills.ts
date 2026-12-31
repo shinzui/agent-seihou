@@ -60,4 +60,10 @@ export const designSkillModules: DesignSkillModule[] = [
       { name: "design-a11y", kind: "domain" },
     ],
   },
+  {
+    module: "design-motion",
+    requires: ["agent-gitignore", "design-skills"],
+    attribution: "design-motion/ATTRIBUTION.md",
+    skills: [{ name: "design-motion", kind: "domain" }],
+  },
 ];

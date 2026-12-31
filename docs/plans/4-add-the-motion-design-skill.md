@@ -16,6 +16,11 @@ provenance:
       at: 2026-12-31T01:20:11Z
       mode: "update"
       note: "Pre-implementation review applied: sources under files/design-motion/, content split into nine files within budget, draft domain-skill registration, content test in place of a generation test, base.css reduced-motion split"
+    - model: "claude-opus-5-6"
+      harness: "claude-code"
+      at: 2026-12-31T02:05:03Z
+      mode: "implement"
+      note: "Implementing EP-2: module design-motion"
 ---
 
 # Add the motion design skill
@@ -40,17 +45,18 @@ You can see it working in three ways. Running `seihou run design-motion` in an e
 
 ## Progress
 
-- [ ] Milestone 1: the module `design-motion` generates a linked skill of nine files with placeholder bodies and a finished attribution file, depends on `design-skills`, is registered as a draft in `tests/support/design-skills.ts`, and the shared generation test passes for it after failing first.
-- [ ] Milestone 2: `SKILL.md` carries the calibration, the gate, the routing and its closing check table within 6,000 bytes; `VALUES.md` carries the tokens, the curves and the element table; `RULES.md` carries the tool ladder, the property rules, the reduced-motion rule and the never-ship table; and `tests/design-motion.content.test.ts` passes.
-- [ ] Milestone 3: `ENTER-EXIT.md`, `CHOREOGRAPHY.md`, `GESTURES.md` and `PERFORMANCE.md` are written, each with its closing check table, and every React Aria Components claim in them has been checked against the local checkout.
-- [ ] Milestone 4: `REVIEW.md`, the module README and the review fixture are written, the draft flag is removed, and the design skill lint passes in full with every file inside its byte budget.
-- [ ] Milestone 5: three behavior trials and one review trial pass in a disposable project, with evidence recorded in Outcomes & Retrospective.
-- [ ] Milestone 6: the module is in `seihou-registry.dhall`, `README.md`, `mori.dhall` and `okf-docs/`, and the catalog checks pass.
+- [x] Milestone 1 (2026-12-30): the module `design-motion` generates a linked skill of nine files with placeholder bodies and a finished attribution file, depends on `design-skills`, is registered as a draft in `tests/support/design-skills.ts`, and the shared generation test passes for it after failing first. The generation test failed with four errors before the module existed and passed after.
+- [x] Milestone 2 (2026-12-30): `SKILL.md` carries the calibration, the gate, the routing and its closing check table within 6,000 bytes; `VALUES.md` carries the tokens, the curves and the element table; `RULES.md` carries the tool ladder, the property rules, the reduced-motion rule and the never-ship table; and `tests/design-motion.content.test.ts` passes.
+- [x] Milestone 3 (2026-12-30): `ENTER-EXIT.md`, `CHOREOGRAPHY.md`, `GESTURES.md` and `PERFORMANCE.md` are written, each with its closing check table, and every React Aria Components claim in them has been checked against the local checkout. The RAC recheck on 2026-12-30 against 1.23.0 found every claim as written.
+- [x] Milestone 4 (2026-12-30): `REVIEW.md`, the module README and the review fixture are written, the draft flag is removed, and the design skill lint passes in full with every file inside its byte budget. `SKILL.md` has 4,717 bytes, the largest reference file 6,358, and the eight files 34,434 together.
+- [x] Milestone 5 (2026-12-30): three behavior trials and one review trial pass in a disposable project, with evidence recorded in Outcomes & Retrospective. All four passed on the first run, and the review trial named ten of ten defects.
+- [x] Milestone 6 (2026-12-30): the module is in `seihou-registry.dhall`, `README.md`, `mori.dhall` and `okf-docs/`, and the catalog checks pass.
 
 
 ## Surprises & Discoveries
 
-(None yet.)
+- RAC waits only for animations in the `running` state on the document timeline (`packages/react-aria/src/utils/animation.ts`), so a scroll-driven animation on an overlay does not hold its unmount. The skill makes no claim that this contradicts.
+- The stock sheet moves 2.5rem and fades, for 200 milliseconds with `ease-in-out`. The element table asks for the full size of the sheet on the sheet curve. That is a difference for the component workflow to settle when a design system adopts the sheet; it is not a correction to this skill.
 
 
 ## Decision Log
@@ -122,7 +128,14 @@ You can see it working in three ways. Running `seihou run design-motion` in an e
 
 ## Outcomes & Retrospective
 
-(To be filled during and after implementation.)
+Completed on 2026-12-30. `seihou run design-motion` installs one skill of nine files, and four fresh agent sessions, run as `claude -p` in separate disposable projects, did what Purpose promised.
+
+- Asked for "a nice opening animation" on the command palette, the session answered "My recommendation is not to add an opening animation", because the palette opens with a shortcut and is used constantly.
+- Asked for a popover, it wrote transitions on `data-entering` and `data-exiting` with `--demo-duration-base`, `--demo-duration-fast` and `--demo-ease-out`, the origin from `--trigger-anchor-point`, and scale and translate inside the reduced-motion condition.
+- Asked about a 600ms sidebar, it answered "Collapse in 200ms and expand in 320ms, both with your sheet curve", by token name.
+- Asked to review the fixture, it named all ten seeded defects with lines, in the format of `REPORT.md`, and ended with Block.
+
+No skill text changed because of a trial. The recipes have not been checked in a browser; the plan leaves that to the component package and the Kasane migration. No friction was recorded, and no new ADR was needed, because ADR 2 already covers how the module shares files.
 
 
 ## Context and Orientation
