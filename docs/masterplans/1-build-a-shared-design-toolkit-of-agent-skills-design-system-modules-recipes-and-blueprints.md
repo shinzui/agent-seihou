@@ -398,7 +398,7 @@ Not shown, and left open:
 
 - `adopt-design-system` and `design-content-site` have run only against fixtures and not with a model. The first real adoption should use `adopt.rehearsal-only`.
 - The generated applications and sites were tried in Chromium on macOS. Only the token build was also proven in Firefox and WebKit, and nothing was run on Linux. Screen readers, forced colors and 200% zoom were not tried by hand.
-- Seihou refuses a module's own `.seihou/` files in a plan with a seed (FRIC-25 in `mori://shinzui/seihou-modules`). It is worked around, stays logged, and needs a bug report in `mori://shinzui/seihou`.
+- Seihou refuses a module's own `.seihou/` files in a plan with a seed (FRIC-25 in `mori://shinzui/seihou-modules`). It is worked around, and reported as `mori://shinzui/seihou/okf/bug-reports/concepts/BUG-8`.
 
 `design-system-skills` 0.1.1 closes the three wording gaps listed under Surprises & Discoveries. Follow-up initiatives named in the vision are unchanged: React Native, an Astryx adapter, and the migration of the other applications.
 
