@@ -16,6 +16,11 @@ provenance:
       at: 2026-12-31T01:20:11Z
       mode: "update"
       note: "Pre-implementation review applied: lint takes module and owned-value lists and resolves protocol links across modules; trials run in a fresh project; zero-context staging; protocol files aligned with the MasterPlan"
+    - model: "claude-opus-5-6"
+      harness: "claude-code"
+      at: 2026-12-31T01:53:39Z
+      mode: "implement"
+      note: "Implementing EP-1: module design-skills, lint, generation test and trials"
 ---
 
 # Add the design skill foundation with the core craft and accessibility skills
@@ -42,7 +47,7 @@ You can see it working in three ways. The generation test creates a scratch proj
 
 ## Progress
 
-- [ ] Milestone 1: the module `design-skills` generates three linked skills, the entry skill and the five protocol files carry their content, the authoring guide exists, and both the skill lint and the generation test pass.
+- [x] Milestone 1 (2026-12-30): the module `design-skills` generates three linked skills, the entry skill and the five protocol files carry their content, the authoring guide exists, and both the skill lint and the generation test pass. `validate-module --lint` is clean, the lint file has 30 passing tests including 25 mutations, the generation test has 4, and removing the draft flags made the first lint test fail.
 - [ ] Milestone 2: `design-craft` carries its five reference files and passes the lint without the draft flag.
 - [ ] Milestone 3: `design-a11y` carries its five reference files and passes the lint without the draft flag.
 - [ ] Milestone 4: the six trials in Validation and Acceptance pass against the planted-defect fixture.
@@ -122,6 +127,10 @@ You can see it working in three ways. The generation test creates a scratch proj
 
 - Decision: `STACK.md` describes both forms of color scheme, names the managed `base.css` and what it already supplies, and names the utility forms for duration, easing and layer tokens.
   Rationale: The skill text is identical in every project, and a project may use either form of color scheme. An agent that does not know `base.css` handles text wrapping, the focus ring and reduced motion would add them again in each component. The token reference lists tokens and not utilities, so the skills must name the utility forms themselves.
+  Date: 2026-12-30
+
+- Decision: A feature of limited availability that is a single declaration other browsers drop without harm needs no `@supports` wrapper.
+  Rationale: The Baseline lookup put `text-wrap: pretty` and `overscroll-behavior` in the limited tier, and the craft rules and `base.css` ask for both everywhere. Wrapping a declaration that an older browser already ignores adds noise and changes nothing.
   Date: 2026-12-30
 
 
