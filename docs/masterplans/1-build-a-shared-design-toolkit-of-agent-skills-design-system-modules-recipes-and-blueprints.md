@@ -105,7 +105,7 @@ The three reference skill collections are outside Mori and are cited by upstream
 | 7 | ui-package module | mori://shinzui/seihou-modules/plans/18-add-a-ui-package-module-for-react-aria-components-on-the-shadcn-aria-base | EP-5, EP-6 | None | Complete |
 | 8 | ui-registry and ui-consumer modules | mori://shinzui/seihou-modules/plans/19-add-registry-distribution-and-consumer-sync-modules-for-design-system-components | EP-7 | None | Complete |
 | 9 | Design-system workflow skill | docs/plans/7-add-the-design-system-workflow-skill-for-tokens-components-and-consumers.md | EP-1, EP-5, EP-6, EP-7, EP-8 | EP-3 | Complete |
-| 10 | Migrate Kasane onto the shared modules | mori://shinzui/kasane/plans/10-migrate-kasane-onto-the-shared-design-system-modules | EP-1, EP-5, EP-6, EP-7, EP-8, EP-9 | EP-3 | In Progress |
+| 10 | Migrate Kasane onto the shared modules | mori://shinzui/kasane/plans/10-migrate-kasane-onto-the-shared-design-system-modules | EP-1, EP-5, EP-6, EP-7, EP-8, EP-9 | EP-3 | Complete |
 | 11 | ui-workspace and tanstack-start-app modules, design-system and web-app recipes | mori://shinzui/seihou-modules/plans/20-add-ui-workspace-and-tanstack-start-app-modules-with-design-system-and-web-app-recipes | EP-1, EP-2, EP-3, EP-4, EP-5, EP-6, EP-7, EP-8, EP-9 | EP-10 | Complete |
 | 12 | Content-site recipes | mori://shinzui/seihou-modules/plans/21-add-content-site-recipes-for-landing-pages-personal-sites-and-themed-docs-sites | EP-11 | None | Complete |
 | 13 | Blueprints that bootstrap and adopt a design system | mori://shinzui/seihou-modules/plans/22-add-blueprints-that-bootstrap-and-adopt-a-design-system | EP-11, EP-12 | EP-10 | Complete |
@@ -281,16 +281,16 @@ In seihou-modules: the engine-neutral token contract and its naming rules; the r
 
 ## Progress
 
-EP-1 is complete since 2026-12-30: the module `design-skills` 0.1.0 is in the registry of this repository and its trials pass. EP-2 is complete since the same day, as the module `design-motion` 0.1.0. EP-5 is complete since the same day, as the module `design-tokens` 0.1.0 in `mori://shinzui/seihou-modules`. EP-3 is complete, as the module `design-review` 0.1.0. EP-4 is complete, as the module `design-direction` 0.1.0. EP-6 is complete, as the module `design-lint` 0.1.0. EP-7 is complete, as the module `ui-package` 0.1.0. EP-8 is complete, as the modules `ui-registry` 0.1.0 and `ui-consumer` 0.1.0. EP-9 is complete, as the module `design-system-skills` 0.1.0. EP-11 is complete, as the modules `ui-workspace` and `tanstack-start-app` and the recipes `design-system`, `web-app` and `web-app-consumer`, all 0.1.0. EP-10 has reached its publication step: the whole migration of Kasane is rehearsed and tagged `migration-rehearsed` in a clone, and its last milestone waits for the push of `mori://shinzui/seihou-modules`. EP-12 is complete, as the recipes `landing-page` and `personal-site` 0.1.0 and `fumadocs` 0.8.0. EP-13 is complete, as the blueprints `bootstrap-design-system`, `adopt-design-system` and `design-content-site` 0.1.0. Every plan but EP-10 is complete, and EP-10 waits for one thing: the push of seihou-modules at `134fd81` or later. All thirteen child plans are drafted and registered, and their shared names, paths and ownership were reconciled against this document on 2026-12-30. A review before implementation, on the same day, then checked every child against this document, the two specifications and the three working trees; the Decision Log records what it settled, and this document and all thirteen children were corrected to match.
+EP-1 is complete since 2026-12-30: the module `design-skills` 0.1.0 is in the registry of this repository and its trials pass. EP-2 is complete since the same day, as the module `design-motion` 0.1.0. EP-5 is complete since the same day, as the module `design-tokens` 0.1.0 in `mori://shinzui/seihou-modules`. EP-3 is complete, as the module `design-review` 0.1.0. EP-4 is complete, as the module `design-direction` 0.1.0. EP-6 is complete, as the module `design-lint` 0.1.0. EP-7 is complete, as the module `ui-package` 0.1.0. EP-8 is complete, as the modules `ui-registry` 0.1.0 and `ui-consumer` 0.1.0. EP-9 is complete, as the module `design-system-skills` 0.1.0. EP-11 is complete, as the modules `ui-workspace` and `tanstack-start-app` and the recipes `design-system`, `web-app` and `web-app-consumer`, all 0.1.0. EP-10 is complete since 2026-12-31: Kasane runs on the shared modules, in nine commits that equal the rehearsed ones. EP-12 is complete, as the recipes `landing-page` and `personal-site` 0.1.0 and `fumadocs` 0.8.0. EP-13 is complete, as the blueprints `bootstrap-design-system`, `adopt-design-system` and `design-content-site` 0.1.0. All thirteen plans are complete, and all four gates are met. All thirteen child plans are drafted and registered, and their shared names, paths and ownership were reconciled against this document on 2026-12-30. A review before implementation, on the same day, then checked every child against this document, the two specifications and the three working trees; the Decision Log records what it settled, and this document and all thirteen children were corrected to match.
 
 Four gates belong to the initiative and to no single child.
 
-- [ ] Kasane proof: Kasane's `just check`, `registry:build` and `registry:check` pass on the shared modules, and the generated stylesheet is equivalent to the one before migration. EP-10 carries the evidence.
+- [x] Kasane proof (2026-12-31; `mori://shinzui/kasane/plans/10-migrate-kasane-onto-the-shared-design-system-modules`, Outcomes): Kasane's `just check`, `registry:build` and `registry:check` pass on the shared modules, and the generated stylesheet is equivalent to the one before migration. EP-10 carries the evidence.
 - [x] Fresh bootstrap proof (2026-12-30; `docs/evidence/design-blueprints/fresh-bootstrap-proof.md` in `mori://shinzui/seihou-modules`, artifact-level URI pending; the checker, and `just check` in both projects, were run again before this box was checked): from an empty directory, a design system is created, a token and a component are added with the `design-system` skill, the registry is built, and a consumer application created from a recipe installs it and passes `just check`. EP-13 carries the evidence.
 - [x] (2026-12-30) Update proof: a project generated from a recipe, with one local edit to a seed and one to a managed file, receives a newer module release through `seihou update` with both edits intact. EP-11 carries the evidence: `scripts/test-design-recipes.py` in `mori://shinzui/seihou-modules` updates `tanstack-start-app` and `design-skills` from 0.1.0 to 0.1.1.
-- [ ] Published-source check: once both Seihou registries are on GitHub, `seihou run web-app` with no substituted sources creates a project that passes `just check`. EP-10's last milestone runs it after the push and records it here.
+- [x] Published-source check (2026-12-31; seihou-modules at `134fd81`, this repository at `284bc53`; `just check` passed with 198 tests, and every origin in the project's manifest is one of the two GitHub addresses): once both Seihou registries are on GitHub, `seihou run web-app` with no substituted sources creates a project that passes `just check`. EP-10's last milestone runs it after the push and records it here.
 
-One user action is pending and is described under Integration Points, publication: pushing both Seihou registries to GitHub. This repository was pushed up to `0fbe777` on 2026-12-30, which holds all five skill modules; seihou-modules was not. It is asked for once, after everything that does not need it is done.
+The one user action, the push of both Seihou registries, was approved and made on 2026-12-31.
 
 
 ## Surprises & Discoveries
@@ -383,7 +383,26 @@ One user action is pending and is described under Integration Points, publicatio
 
 ## Outcomes & Retrospective
 
-(To be filled during and after implementation.)
+Completed on 2026-12-31. The four things the vision promises exist and were each shown working.
+
+- **One command creates the design layer.** The recipes `design-system`, `web-app`, `web-app-consumer`, `landing-page` and `personal-site` generate projects that pass their own gate, and `web-app` did so from GitHub with nothing substituted. `fumadocs` 0.8.0 themes a documentation site from the same tokens.
+- **An agent changes a design system the same way every time.** In the fresh bootstrap proof a session was given one sentence, and added a role and a component through the `design-system` skill.
+- **An agent has rules for this stack.** Nine skills in five modules, each tried in sessions that had nothing but the installed files.
+- **An improvement reaches every project.** The update proof kept a local edit in a seed and one in a managed file.
+
+Kasane is the evidence that the modules fit a system they were not generated for: its stylesheets are equal, its 27 registry items keep their names and contents, and its own build, version, registry and boundary scripts are gone.
+
+What worked was rehearsing in a clone whose commits carry their commands. When a module changed after the rehearsal, the nine commits were replayed in 72 seconds, and the real application was the same loop. The trials with fresh sessions found what reading did not: a header that the installer dropped, stock classes too faint to see, and a reserved role name.
+
+Not shown, and left open:
+
+- `adopt-design-system` and `design-content-site` have run only against fixtures and not with a model. The first real adoption should use `adopt.rehearsal-only`.
+- The generated applications and sites were tried in Chromium on macOS. Only the token build was also proven in Firefox and WebKit, and nothing was run on Linux. Screen readers, forced colors and 200% zoom were not tried by hand.
+- Seihou refuses a module's own `.seihou/` files in a plan with a seed (FRIC-25 in `mori://shinzui/seihou-modules`). It is worked around, stays logged, and needs a bug report in `mori://shinzui/seihou`.
+
+`design-system-skills` 0.1.1 closes the three wording gaps listed under Surprises & Discoveries. Follow-up initiatives named in the vision are unchanged: React Native, an Astryx adapter, and the migration of the other applications.
+
+ADR distillation: the durable decisions are in ADRs 2, 3 and 4 of this repository, ADRs 12 to 18 of `mori://shinzui/seihou-modules` and ADR 0010 of `mori://shinzui/kasane`. The pass at the end added none.
 
 
 Revision note, 2026-12-30: A review before implementation checked this document and its thirteen child plans against the two specifications, the installed Seihou and the three working trees, and this revision applies what it found. Integration Points now states in full what several children had each guessed at: the form the lint requires of a skill module, the report areas and their order, the member order of a recipe, the owner of `design.tokens-package` and of the import boundary rule, the examples and preview contracts, and the shape of a pairing record. The `light-dark()` proof now covers a production Vite build, EP-1 is a hard dependency of EP-10, and a fourth gate checks a recipe run from GitHub. The one request to the user is made after EP-13, so that a single push covers the initiative. Every child plan was corrected to match, and the Decision Log gives the reasons.
