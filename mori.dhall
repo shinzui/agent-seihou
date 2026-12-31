@@ -72,6 +72,13 @@ in  Schema.Project::{
           , description = Some
               "Agent skill for interface motion on React Aria Components: decides whether a change should animate, and builds or reviews the motion with CSS, state attributes and motion tokens."
           }
+        , Schema.SeihouArtifact::{
+          , kind = Schema.SeihouArtifactKind.Module
+          , name = "design-review"
+          , sourcePath = "modules/design-review"
+          , description = Some
+              "Agent skills that review interface work with evidence and stress-test components and routes."
+          }
         ]
       }
     , okfBundles =
@@ -181,6 +188,15 @@ in  Schema.Project::{
         , modulePath = "modules/design-motion"
         , tags = [ "claude", "agents", "skill", "design" ]
         , dependencies = [ "design-skills" ]
+        }
+      , Schema.SeihouTemplate::{
+        , name = "design-review"
+        , version = Some "0.1.0"
+        , description = Some
+            "Agent skills that review interface work with evidence and stress-test components and routes."
+        , modulePath = "modules/design-review"
+        , tags = [ "claude", "agents", "skill", "design" ]
+        , dependencies = [ "agent-gitignore", "design-skills" ]
         }
       ]
     }

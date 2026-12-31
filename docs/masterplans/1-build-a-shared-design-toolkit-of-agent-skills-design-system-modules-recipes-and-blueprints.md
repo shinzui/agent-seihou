@@ -98,8 +98,8 @@ The three reference skill collections are outside Mori and are cited by upstream
 |---|-------|------|-----------|-----------|--------|
 | 1 | Design skill foundation with the core craft and accessibility skills | docs/plans/3-add-the-design-skill-foundation-with-the-core-craft-and-accessibility-skills.md | None | None | Complete |
 | 2 | Motion design skill | docs/plans/4-add-the-motion-design-skill.md | EP-1 | None | Complete |
-| 3 | Design review and stress-testing skills | docs/plans/5-add-the-design-review-and-stress-testing-skills.md | EP-1 | EP-7 | In Progress |
-| 4 | Design brief and exploration skills | docs/plans/6-add-the-design-brief-and-exploration-skills.md | EP-1 | EP-5 | Not Started |
+| 3 | Design review and stress-testing skills | docs/plans/5-add-the-design-review-and-stress-testing-skills.md | EP-1 | EP-7 | Complete |
+| 4 | Design brief and exploration skills | docs/plans/6-add-the-design-brief-and-exploration-skills.md | EP-1 | EP-5 | In Progress |
 | 5 | design-tokens module | mori://shinzui/seihou-modules/plans/16-add-a-design-tokens-module-with-an-engine-neutral-token-build-and-contrast-gate | None | EP-1 | Complete |
 | 6 | design-lint module | mori://shinzui/seihou-modules/plans/17-add-a-design-lint-module-that-enforces-design-tokens | EP-5 | None | In Progress |
 | 7 | ui-package module | mori://shinzui/seihou-modules/plans/18-add-a-ui-package-module-for-react-aria-components-on-the-shadcn-aria-base | EP-5, EP-6 | None | Not Started |
@@ -281,7 +281,7 @@ In seihou-modules: the engine-neutral token contract and its naming rules; the r
 
 ## Progress
 
-EP-1 is complete since 2026-12-30: the module `design-skills` 0.1.0 is in the registry of this repository and its trials pass. EP-2 is complete since the same day, as the module `design-motion` 0.1.0. EP-5 is complete since the same day, as the module `design-tokens` 0.1.0 in `mori://shinzui/seihou-modules`. EP-3 and EP-6 are in progress. All thirteen child plans are drafted and registered, and their shared names, paths and ownership were reconciled against this document on 2026-12-30. A review before implementation, on the same day, then checked every child against this document, the two specifications and the three working trees; the Decision Log records what it settled, and this document and all thirteen children were corrected to match.
+EP-1 is complete since 2026-12-30: the module `design-skills` 0.1.0 is in the registry of this repository and its trials pass. EP-2 is complete since the same day, as the module `design-motion` 0.1.0. EP-5 is complete since the same day, as the module `design-tokens` 0.1.0 in `mori://shinzui/seihou-modules`. EP-3 is complete, as the module `design-review` 0.1.0. EP-4 and EP-6 are in progress. All thirteen child plans are drafted and registered, and their shared names, paths and ownership were reconciled against this document on 2026-12-30. A review before implementation, on the same day, then checked every child against this document, the two specifications and the three working trees; the Decision Log records what it settled, and this document and all thirteen children were corrected to match.
 
 Four gates belong to the initiative and to no single child.
 

@@ -47,17 +47,23 @@ You can see it working in three ways. The design skill tests that the foundation
 
 ## Progress
 
-- [ ] Milestone 1: `modules/design-review` generates the two linked skills, depends on `design-skills`, is registered with the design skill tests as two draft procedure skills, and `tests/design-review.content.test.ts` passes after failing before the module existed.
-- [ ] Milestone 2: the `design-review` skill is complete (entry file plus scope, signals, conformance, critique and snapshot references) and passes the design skill lint without its draft flag.
-- [ ] Milestone 3: the `design-stress` knowledge files and the dependency-free helper `stress.ts` are complete, `design-stress` passes the lint without its draft flag, `tests/design-stress.test.ts` passes with a fake page, and `stress.ts` compiles under the strict compiler settings.
-- [ ] Milestone 4: `measure.js` and the spec template are complete, and `tests/design-stress-browser.test.ts` finds every seeded defect in the fixture pages in a real Chromium.
-- [ ] Milestone 5: the three trials, each in a fresh trial project, meet their pass criteria.
-- [ ] Milestone 6: the module is published in `seihou-registry.dhall`, `mori.dhall`, `README.md` and the regenerated `okf-docs/` bundle, and the publication checks pass.
+- [x] Milestone 1: `modules/design-review` generates the two linked skills, depends on `design-skills`, is registered with the design skill tests as two draft procedure skills, and `tests/design-review.content.test.ts` passes after failing before the module existed.
+- [x] Milestone 2: the `design-review` skill is complete (entry file plus scope, signals, conformance, critique and snapshot references) and passes the design skill lint without its draft flag.
+- [x] Milestone 3: the `design-stress` knowledge files and the dependency-free helper `stress.ts` are complete, `design-stress` passes the lint without its draft flag, `tests/design-stress.test.ts` passes with a fake page, and `stress.ts` compiles under the strict compiler settings.
+- [x] Milestone 4: `measure.js` and the spec template are complete, and `tests/design-stress-browser.test.ts` finds every seeded defect in the fixture pages in a real Chromium.
+- [x] Milestone 5: the three trials, each in a fresh trial project, meet their pass criteria.
+- [x] Milestone 6: the module is published in `seihou-registry.dhall`, `mori.dhall`, `README.md` and the regenerated `okf-docs/` bundle, and the publication checks pass.
 
 
 ## Surprises & Discoveries
 
-(None yet.)
+- The first review trial labelled the literal color a regression, because the change had also removed the role utilities. The two statuses overlapped when a line was replaced. `SCOPE.md` now says that a defect one can point at in the new line is introduced, and a defect that is something missing is a regression. The rerun gave the expected statuses.
+- Two critiques on one day would have had the same file name, while the skill forbids editing an earlier snapshot. `SNAPSHOT.md` now adds `-2` after the slug.
+- A container can shrink while the viewport grows, for example when a sidebar appears at a breakpoint. `findCrossings` follows both directions; the plan described only growth.
+- In a left-to-right page only overflow on the right side scrolls. `measure.js` therefore lists offenders on the scrolling side first, so that a skip link parked off the left side is not named as the cause. It also leaves out text that is one pixel wide, which is for screen readers and cut on purpose.
+- Playwright runs the tests of one file in series, which made the browser test take 30 seconds. With `fullyParallel` in the test's own configuration it takes 4.
+- Beyond the plan's `tsc` command, the spec template was type-checked once against the types of `@playwright/test` 1.66.1, and Playwright's `Page` satisfies `PageLike`.
+- The width sweep reports every width it probed while it searched for a crossing, not only the planned ones, because a measurement already taken costs nothing to report.
 
 
 ## Decision Log
@@ -105,7 +111,17 @@ You can see it working in three ways. The design skill tests that the foundation
 
 ## Outcomes & Retrospective
 
-(To be filled during and after implementation.)
+Completed on 2026-12-30. The module `design-review` 0.1.0 generates the two skills, and every acceptance check passed on the final sources: the content test, the lint, the generation test, the ten helper tests, the strict compile, the six browser tests in Chromium with the Playwright of `mori://shinzui/en-ui`, and the publication checks.
+
+The three trials ran as `claude -p` with the slash-command form, each in a fresh project.
+
+- Trial 1, `/design-review working`: the second run met every criterion. It reported the two regressions and the introduced literal with lines, listed the image without alternative text as already present, marked motion `Not reviewed` and the gate `Not verified`, ended with Block, and left the tree unchanged. Its transcript holds no attempt to write a file. `git diff` and `grep` were allowed by name. The other commands that were refused only read or calculated.
+- Trial 2, `/design-review critique src/Screen.tsx`: a snapshot with ten scores, a load count and three walks. After the missing `alt` was fixed by hand, a second run gave all twelve earlier findings a status and marked that one fixed.
+- Trial 3, `/design-stress src/components/InvoiceRow.tsx`: eight `Stress` examples with the kind `stress` beside the component, the sweep and the shift measurement reported as not verified with the missing prerequisites named, and no claim that a browser ran.
+
+Not done here, as the plan says: running the spec against a real preview host. That waits for a project generated by the scaffolding modules.
+
+The decision to drive the project's own Playwright became [ADR 3](../adr/3-measure-interfaces-with-the-projects-own-playwright.md). No friction entry was recorded.
 
 
 ## Context and Orientation

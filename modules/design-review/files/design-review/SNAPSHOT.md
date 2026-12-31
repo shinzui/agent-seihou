@@ -1,6 +1,6 @@
 # The snapshot file
 
-A snapshot is the one file a review may write in the project. Its path is `docs/design/reviews/<date>-<slug>.md`, as [CONTEXT.md](../design/CONTEXT.md) states: the date as year, month and day, and a slug that names the target. Use the same slug every time the same target is reviewed.
+A snapshot is the one file a review may write in the project. Its path is `docs/design/reviews/<date>-<slug>.md`, as [CONTEXT.md](../design/CONTEXT.md) states: the date as year, month and day, and a slug that names the target. Use the same slug every time the same target is reviewed. When that file already exists today, add `-2`, then `-3`, after the slug.
 
 ## Layout
 

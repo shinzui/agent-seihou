@@ -61,6 +61,12 @@
     , description = Some "Agent skill for interface motion on React Aria Components: decides whether a change should animate, and builds or reviews the motion with CSS, state attributes and motion tokens"
     , tags = [ "claude", "agents", "skill", "design" ]
     }
+  , { name = "design-review"
+    , version = Some "0.1.0"
+    , path = "modules/design-review"
+    , description = Some "Agent skills that review interface work with evidence and stress-test components and routes"
+    , tags = [ "claude", "agents", "skill", "design" ]
+    }
   ]
 , recipes =
   [ { name = "haskell-cli-app-with-agents"

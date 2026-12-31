@@ -51,8 +51,8 @@ Read at most five consumers: route and entry files first, then the files that im
 
 ## The status of a finding
 
-- **Introduced**: the change added the defect on a new line.
-- **Regression**: a line the change removed or altered made something stop working.
+- **Introduced**: the defect is something the change added, and you can point at it in the new line. A literal color is introduced, also when it replaced a role.
+- **Regression**: the defect is something now missing. The change took away a name, a focus style or a state that worked.
 - **Already present**: the defect exists at the base. Confirm it with `git blame` or by reading the base version. Never assume it.
 
 ## The intent

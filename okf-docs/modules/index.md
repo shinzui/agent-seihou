@@ -4,6 +4,7 @@
 - [claude-gitignore](claude-gitignore.md) - Ensure .claude/ and CLAUDE.local.md are in .gitignore
 - [claude-skill-link](claude-skill-link.md) - Declare a manifest-owned checkout link from claude/skills/ into .claude/skills/
 - [design-motion](design-motion.md) - Agent skill for interface motion on React Aria Components: decides whether a change should animate, and builds or reviews the motion with CSS, state attributes and motion tokens
+- [design-review](design-review.md) - Agent skills that review interface work with evidence and stress-test components and routes
 - [design-skills](design-skills.md) - Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules
 - [exec-plan](exec-plan.md) - Claude skill for creating and managing execution plans (ExecPlans)
 - [link-skill](link-skill.md) - Declare manifest-owned checkout links from agents/skills/ into .claude/skills/, .codex/skills/ and .agents/skills/
