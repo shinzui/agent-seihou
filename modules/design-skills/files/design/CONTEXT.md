@@ -8,7 +8,7 @@ A project records its design decisions in a few files. This file defines what ea
 | --- | --- | --- |
 | `PRODUCT.md` | Product truth, no visual decisions | A product or voice question |
 | `DESIGN.md` | Durable visual decisions, in prose | A visual question |
-| `docs/design/briefs/<slug>.md` | The kind and direction of one surface | That surface's strategy |
+| `docs/design/briefs/<slug>.md`, or the surface's directory in a `designs` bundle | The kind and direction of one surface | That surface's strategy |
 | `docs/design/reviews/<date>-<slug>.md` | The findings of one review | Nothing; it is a record |
 
 Read a file whole when it is short. Otherwise read its headings, then the section the task needs.
@@ -70,7 +70,24 @@ The direction contract is about 150 words in six short blocks. Each block is a d
 - States: how loading, empty and error look.
 - Avoid: what this surface must not do.
 
-This file owns the shape of a brief. The `design-brief` skill owns the procedure for writing one.
+This file owns the shape of this brief. The `design-brief` skill owns the procedure for writing one.
+
+## A `designs` bundle
+
+Some projects keep design work in an Open Knowledge Format bundle. It is a directory, normally `docs/designs/`, whose `profile.dhall` names `coordination.designs` or `coordination.designsFor` of `mori://shinzui/okf-profiles`. In such a project the bundle takes the place of `docs/design/briefs/`. Never write both.
+
+Each surface has a directory with up to three linked documents. An earlier one wins on its own question.
+
+| Document | Settles | In the short brief |
+| --- | --- | --- |
+| `brief.md` | Why, for whom, in which states and scenarios | Surface, Audience and job, Constraints, Content and states, Out of scope |
+| `breadboard.md` | What a person can read or do, where, and how the places connect | Nothing |
+| `design.md` | How it looks | Kind and Direction, in its section Direction |
+
+- `draft` and `exploring` mean proposed. `validated`, `chosen` and `designed` mean confirmed.
+- An entry in `decisions` is settled, unless it says that it is only proposed. Do not reopen one. `openQuestions` are not settled.
+- A surface with no `design.md` has no direction yet, however complete its brief is.
+- The profile owns the fields of these documents, and this file does not repeat them.
 
 ## A review snapshot
 
@@ -82,12 +99,12 @@ A saved review lives at `docs/design/reviews/<date>-<slug>.md`, with the date as
 - **Read**: a page someone reads. The measure, rhythm and hierarchy of the text come first.
 - **Persuade**: a page that asks someone to decide. The brief may ask for expression that the other two refuse. The first screen makes one claim.
 
-The kind comes from the surface's brief. Without a brief, use the default in the application's `apps/<app>/SITE.md`, a file that some scaffolds write, when it exists. Otherwise decide from what the person does on the surface, and say which kind you chose.
+The kind comes from the surface's brief, or from the Direction in its `design.md`. Without either, use the default in the application's `apps/<app>/SITE.md`, a file that some scaffolds write, when it exists. Otherwise decide from what the person does on the surface, and say which kind you chose.
 
 ## When a file is missing
 
 - **A narrow change** proceeds. Mention the absence once in the reply.
-- **A new surface** goes to `design-brief` before anything is designed.
+- **A new surface**, or one whose directory in a `designs` bundle has no `design.md`, goes to `design-brief` before anything is designed.
 - **`DESIGN.md` is missing and `vendor/<prefix>.source.json` exists**: the project consumes a design system and nothing has written its own file yet. Read the system's own `DESIGN.md` as described above.
 - **Where it lives is missing**: find `components.json` anywhere outside `node_modules` and read the stylesheet path and the aliases from it. Then look for `tokens/` and `design-system.lint.json` at the root.
 

@@ -40,7 +40,7 @@ Where references disagree, say what differs between their users or their tasks.
 
 Write it in this project's terms: the tokens and components it would use, with exact values where no token carries the decision. Say what it gives up, and which finding supports each part.
 
-Report the findings and the recommendation in the reply. A brief keeps its nine sections, so research never adds a heading to one. When the surface has a brief and the user asks to keep the result, write what the research changes into its Constraints, Direction or Open questions, and say which lines you changed.
+Report the findings and the recommendation in the reply. A brief keeps its nine sections, so research never adds a heading to one. When the surface has a brief and the user asks to keep the result, write what the research changes into its Constraints, Direction or Open questions, and say which lines you changed. In a `designs` bundle, those are the section Direction and the `openQuestions` of the surface's `design.md`.
 
 ## Before you finish
 

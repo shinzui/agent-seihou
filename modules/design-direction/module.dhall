@@ -27,13 +27,14 @@ let links =
 
 in  S.Module::{
     , name = "design-direction"
-    , version = Some "0.1.0"
+    , version = Some "0.2.0"
     , description = Some
         "Agent skills that establish design direction: design-brief writes the product and design context files and surface briefs and records design corrections as rules; design-explore compares variants behind a development-only picker and researches interface problems with evidence."
     , steps =
           [ file "design-brief" "SKILL.md"
           , file "design-brief" "INIT.md"
           , file "design-brief" "BRIEF.md"
+          , file "design-brief" "BUNDLE.md"
           , file "design-brief" "DOCUMENT.md"
           , file "design-brief" "LEARN.md"
           , file "design-brief" "ATTRIBUTION.md"

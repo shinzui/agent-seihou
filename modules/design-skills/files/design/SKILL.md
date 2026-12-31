@@ -11,7 +11,7 @@ This skill loads a project's design context, applies the checks that hold for ev
 
 ## Start here
 
-1. Read `PRODUCT.md` and `DESIGN.md` at the repository root if they exist, and the brief for the surface if there is one. [CONTEXT.md](CONTEXT.md) says what each file holds, which one wins, and what to do when one is missing. When a file is missing, say so once in the reply.
+1. Read `PRODUCT.md` and `DESIGN.md` at the repository root if they exist, and the brief for the surface if there is one, in `docs/design/briefs/` or in a `designs` bundle. [CONTEXT.md](CONTEXT.md) says what each file holds, which one wins, and what to do when one is missing. When a file is missing, say so once in the reply.
 2. When there is no `DESIGN.md` but there is a `vendor/<prefix>.source.json`, the project consumes a design system. Read that system's own `DESIGN.md` through the file's `origin.location` value.
 3. Decide the surface's kind: operate, where someone completes a task; read, where someone reads; or persuade, where a page asks someone to decide.
 4. Read [FLOOR.md](FLOOR.md) immediately before any edit to JSX, a stylesheet or a token, however small the refinement, and say in the reply that you read it. Skip it for work that only plans.

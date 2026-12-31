@@ -20,10 +20,10 @@ every time. Run them with `seihou run`.
 | [`exec-plan`](modules/exec-plan) | `0.18.0` | Claude skill for creating and managing execution plans (ExecPlans) |
 | [`master-plan`](modules/master-plan) | `0.18.0` | Claude skill for creating and managing master plans (MasterPlans) |
 | [`technical-docs`](modules/technical-docs) | `0.1.0` | Agent skills for writing tutorials, how-to guides, reference, explanations, and code walkthroughs |
-| [`design-skills`](modules/design-skills) | `0.1.0` | Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules |
+| [`design-skills`](modules/design-skills) | `0.2.0` | Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules |
 | [`design-motion`](modules/design-motion) | `0.1.0` | Agent skill for interface motion on React Aria Components: decides whether a change should animate, and builds or reviews the motion with CSS, state attributes and motion tokens |
 | [`design-review`](modules/design-review) | `0.1.0` | Agent skills that review interface work with evidence and stress-test components and routes |
-| [`design-direction`](modules/design-direction) | `0.1.0` | Agent skills that establish design direction: product and design context files, surface briefs, and variant exploration |
+| [`design-direction`](modules/design-direction) | `0.2.0` | Agent skills that establish design direction: product and design context files, surface briefs, and variant exploration |
 | [`design-system-skills`](modules/design-system-skills) | `0.1.1` | Agent skill for changing and consuming a design system: tokens, components, releases and consumer sync |
 
 Each module directory contains its own `README.md` with full variable, prompt,

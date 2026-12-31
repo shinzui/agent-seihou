@@ -13,14 +13,14 @@ status: stable
 generated:
   by: seihou-okf-extension/0.16.0.2
 seihouMigrationEdges: []
-version: 0.1.0
+version: 0.2.0
 ---
 
 # design-skills
 
 Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 
 ## When to use
 

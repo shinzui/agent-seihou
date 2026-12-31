@@ -25,7 +25,9 @@ When no one can answer, write the brief from the sources and put the questions u
 
 ## 4. Write the brief
 
-Write `docs/design/briefs/<slug>.md` with the nine sections that `CONTEXT.md` defines, in its order, and with no other heading at their level.
+When the project has a `designs` bundle, follow [BUNDLE.md](BUNDLE.md) instead of this step, and write nothing under `docs/design/briefs/`.
+
+Otherwise write `docs/design/briefs/<slug>.md` with the nine sections that `CONTEXT.md` defines, in its order, and with no other heading at their level.
 
 - **Surface** says where it lives in the code, or where it will.
 - **Audience and job** states the job in one sentence.
@@ -54,7 +56,7 @@ Write no interface code. A build that starts from a proposed brief says so in it
 
 | Search for | Then check |
 | --- | --- |
-| `git status --short` | It shows the brief and nothing else of yours. |
+| `git status --short` | It shows the brief and nothing else of yours. In a `designs` bundle, use the table in `BUNDLE.md`. |
 | `clean`, `modern`, `delightful` | A decision replaces the mood. |
 | `lorem`, `placeholder` | The inventory holds real content. |
 | `confirmed` | The user said so. |

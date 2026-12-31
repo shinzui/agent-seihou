@@ -28,7 +28,7 @@ Each rule has one owning skill. Other skills name the owner in backticks instead
 | `design-motion` | Whether to animate, durations, easing, enter and exit, choreography, gestures, and the technique for motion that degrades well under reduced motion |
 | `design-review` | The review procedure |
 | `design-stress` | Hostile content, states, viewports and layout shift |
-| `design-brief` | Writing the context files |
+| `design-brief` | Writing the context files, and the documents of a `designs` bundle |
 | `design-explore` | Variants and research |
 | `design-system` | Creating and changing tokens and components, the component definition of done, known upstream defects |
 

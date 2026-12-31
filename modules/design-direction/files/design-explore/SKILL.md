@@ -27,7 +27,7 @@ Nothing is ever committed.
 - Read [PICKER.md](PICKER.md) when you are about to write the picker. Copy its two blocks exactly.
 - Read [RESEARCH.md](RESEARCH.md) when the question is how good products solve something.
 
-When the surface has a brief under `docs/design/briefs/`, read it first. When the surface is new and has none, suggest the `design-brief` skill, and go on only if the user wants to see variants anyway.
+When the surface has a brief, read it first. [CONTEXT.md](../design/CONTEXT.md) says where a project keeps them. When the surface is new and has none, suggest the `design-brief` skill, and go on only if the user wants to see variants anyway.
 
 ## Rules in both modes
 

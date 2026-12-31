@@ -13,12 +13,12 @@ Read [CONTEXT.md](../design/CONTEXT.md) before anything else. It owns the format
 
 ## What this changes
 
-The skill writes files and never commits. Each mode may write one file:
+The skill writes files and never commits. Each mode writes only what its row names:
 
 | Mode | Question it answers | May write | Read |
 | --- | --- | --- | --- |
 | Init | What is this product, and for whom? | `PRODUCT.md` | `INIT.md` |
-| Brief | What should this one surface be? | One file under `docs/design/briefs/` | `BRIEF.md` |
+| Brief | What should this one surface be? | One file under `docs/design/briefs/`, or the surface's documents in a `designs` bundle | `BRIEF.md` |
 | Document | What is the design system that exists? | `DESIGN.md` | `DOCUMENT.md` |
 | Learn | What did this correction teach? | A rule in `DESIGN.md` | `LEARN.md` |
 
@@ -35,6 +35,7 @@ A change to the lint policy is proposed and not made. No mode writes interface c
 
 - Read [INIT.md](INIT.md) when the mode is init, or when a brief needs a product fact and there is no `PRODUCT.md`.
 - Read [BRIEF.md](BRIEF.md) when one surface needs a direction.
+- Read [BUNDLE.md](BUNDLE.md) as well when the project has a `designs` bundle, which `CONTEXT.md` describes. Look for one before you write any brief.
 - Read [DOCUMENT.md](DOCUMENT.md) when `DESIGN.md` is to be written or refreshed.
 - Read [LEARN.md](LEARN.md) when a correction should become a rule, or when recorded rules should be pruned.
 

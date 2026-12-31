@@ -13,14 +13,14 @@ status: stable
 generated:
   by: seihou-okf-extension/0.16.0.2
 seihouMigrationEdges: []
-version: 0.1.0
+version: 0.2.0
 ---
 
 # design-direction
 
 Agent skills that establish design direction: product and design context files, surface briefs, and variant exploration
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 
 ## When to use
 
@@ -64,6 +64,7 @@ No exports declared.
 - `Copy` `design-brief/SKILL.md` → `agents/skills/design-brief/SKILL.md` — Managed: owned and reconciled by Seihou updates
 - `Copy` `design-brief/INIT.md` → `agents/skills/design-brief/INIT.md` — Managed: owned and reconciled by Seihou updates
 - `Copy` `design-brief/BRIEF.md` → `agents/skills/design-brief/BRIEF.md` — Managed: owned and reconciled by Seihou updates
+- `Copy` `design-brief/BUNDLE.md` → `agents/skills/design-brief/BUNDLE.md` — Managed: owned and reconciled by Seihou updates
 - `Copy` `design-brief/DOCUMENT.md` → `agents/skills/design-brief/DOCUMENT.md` — Managed: owned and reconciled by Seihou updates
 - `Copy` `design-brief/LEARN.md` → `agents/skills/design-brief/LEARN.md` — Managed: owned and reconciled by Seihou updates
 - `Copy` `design-brief/ATTRIBUTION.md` → `agents/skills/design-brief/ATTRIBUTION.md` — Managed: owned and reconciled by Seihou updates

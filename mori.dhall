@@ -187,7 +187,7 @@ in  Schema.Project::{
         }
       , Schema.SeihouTemplate::{
         , name = "design-skills"
-        , version = Some "0.1.0"
+        , version = Some "0.2.0"
         , description = Some
             "Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules."
         , modulePath = "modules/design-skills"
@@ -214,7 +214,7 @@ in  Schema.Project::{
         }
       , Schema.SeihouTemplate::{
         , name = "design-direction"
-        , version = Some "0.1.0"
+        , version = Some "0.2.0"
         , description = Some
             "Agent skills that establish design direction: product and design context files, surface briefs, and variant exploration."
         , modulePath = "modules/design-direction"
