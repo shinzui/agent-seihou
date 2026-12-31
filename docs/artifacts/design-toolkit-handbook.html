@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design toolkit handbook</title>
+<meta name="claude:search" content="A developer handbook for a shared design toolkit: recipes that generate design systems, web apps and content sites, design tokens with a contrast gate, lint rules, a component registry, agent skills and blueprints. Pick a goal, fill in names and copy the commands. Light page with SVG diagrams, tables and a troubleshooting list.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* The colors are the starter tokens of the module design-tokens, light scheme. */
+:root{color-scheme:light;--bg:#fff;--surface:#F4F4F5;--card:#FAFAFA;--line:#E4E5E6;--edge:#717377;--ink:#1A1B1C;--dim:#595B5E;--accent:#0159AE;--accent-ink:#014387;--accent-soft:#EDF5FF;--accent-line:#B8D7FE;--ok:#016E30;--ok-soft:#EAF9EC;--ok-line:#B2E3BB;--no:#AC011A;--no-soft:#FFF0EF;--no-line:#FFC3BE;--own:#5E3E01;--own-soft:#FDF2E4;--own-line:#F2CE9D;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.page{display:grid;grid-template-columns:216px minmax(0,1fr);gap:56px;max-width:1200px;margin:auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:40px 0 24px;font-size:14.5px}
+nav b{display:block;margin-bottom:12px}nav a{display:block;padding:5px 10px;margin-left:-10px;border-radius:6px;color:var(--dim);text-decoration:none}
+nav a:hover{background:var(--surface);color:var(--ink)}nav a[aria-current]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+main{padding:40px 0 96px;max-width:900px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:80px 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:36px 0 8px}
+p,li{max-width:70ch;text-wrap:pretty}p{margin:0 0 14px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:5px 0}
+.lead{font-size:19px;line-height:1.5;color:var(--dim)}.small{font-size:14px;color:var(--dim)}
+code{font:.88em var(--mono);background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;margin:12px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+pre code{display:block;background:none;padding:14px 16px;font-size:13.5px;line-height:1.65;overflow-x:auto;overflow-wrap:normal;white-space:pre}
+pre .c{color:var(--dim)}
+@media(min-width:621px){p code,li code{white-space:nowrap}li code.uri{white-space:normal}}
+td code{overflow-wrap:break-word}
+.copy{position:absolute;top:7px;right:7px;font:600 13px var(--sans);min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--edge)}
+pre:has(.copy) code{padding-right:84px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:12px 0 22px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:13.5px;border-bottom:1px solid var(--edge);padding:7px 14px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td:first-child{font-weight:500}td code{font-size:.86em}
+figure{margin:24px 0 32px;padding:20px 20px 16px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;height:auto}figcaption{font-size:14.5px;color:var(--dim);margin-top:14px;max-width:78ch}
+svg text{font:13px var(--sans);fill:var(--ink)}svg .h{font-weight:600;font-size:14px}svg .s{font-size:12.5px}svg .m{font-family:var(--mono);font-size:12px}svg .m.h{font-size:13px}svg .d,svg .l{fill:var(--dim)}svg .l{font-size:12.5px}
+svg .n{fill:#fff;stroke:#9FA1A4}svg .q{fill:var(--surface);stroke:var(--line)}svg .p{fill:var(--accent-soft);stroke:#59A3FF}svg .y{fill:var(--own-soft);stroke:#CF9437}svg .g{fill:var(--ok-soft);stroke:#60B775}svg .r{fill:var(--no-soft);stroke:#F5736C}svg .z{fill:var(--card);stroke:var(--line)}
+svg path{fill:none;stroke-width:1.5}svg .a{stroke:#595B5E}svg .u{stroke:var(--accent)}svg .ok{stroke:var(--ok)}svg .no{stroke:var(--no)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.seed{background:var(--own-soft);color:var(--own)}.man{background:var(--accent-soft);color:var(--accent-ink)}.gen{background:var(--surface);color:var(--dim)}.yes{background:var(--ok-soft);color:#025423}.part{background:var(--own-soft);color:var(--own)}
+.builder{border:1px solid var(--line);border-radius:14px;padding:22px;margin:24px 0}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;padding:0;margin:0 0 20px}.goals legend{font-weight:600;margin-bottom:10px;padding:0}
+.goals label{position:relative;display:block;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14.5px;line-height:1.35;font-weight:600;cursor:pointer}.goals label span{display:block;font-weight:400;color:var(--dim);font-size:13.5px;margin-top:2px}
+.goals input{position:absolute;opacity:0;inset:0}.goals label:hover{border-color:var(--edge)}.goals label:has(:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}.goals label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.fields label{font-size:14px;font-weight:600}.fields input{display:block;width:100%;margin-top:5px;font:16px var(--mono);min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;background:#fff;color:var(--ink)}.fields small{display:block;font-weight:400;color:var(--dim);font-size:13px;margin-top:4px}
+.builder pre{margin-bottom:12px}.builder>p{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0}.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:14px 0}.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font:600 13.5px/26px var(--sans);text-align:center}
+.steps>li pre{margin:8px 0}
+.note{background:var(--surface);border-radius:10px;padding:14px 18px;margin:18px 0}.note p:last-child{margin:0}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}details>:last-child{margin-bottom:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.split pre{margin:6px 0 0}.split{margin-bottom:20px}.split h4{margin:0;font-size:14.5px}
+@media(max-width:900px){.page{display:block}nav{position:sticky;top:0;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:#fff;border-bottom:1px solid var(--line);z-index:5}nav b{display:none}nav a{flex:none;margin:0;padding:9px 11px}main{padding-top:28px}html{scroll-padding-top:68px}}
+@media(max-width:620px){.page{padding-inline:16px}.goals,.fields,.split{grid-template-columns:minmax(0,1fr)}h2{margin-top:60px}pre:has(.copy) code{padding:50px 14px 14px}figure,.builder{padding:14px}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim);font-size:13.5px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{nav,.copy,.builder{display:none}.page{display:block}figure,pre,tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the handbook</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#595B5E"/></marker>
+<marker id="ah-u" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#0159AE"/></marker>
+<marker id="ah-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#016E30"/></marker>
+<marker id="ah-no" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#AC011A"/></marker>
+</defs></svg>
+<div class="page">
+<nav aria-label="Sections"><b>Design toolkit</b>
+<a href="#start">Start a project</a><a href="#project">What you get</a><a href="#tokens">Tokens</a><a href="#gate">The gate</a><a href="#components">Components</a><a href="#share">Share a system</a><a href="#skills">Agent skills</a><a href="#blueprints">Blueprints</a><a href="#sites">Sites and docs</a><a href="#update">Updates</a><a href="#commands">Commands</a><a href="#trouble">Troubleshooting</a><a href="#extend">Change the toolkit</a><a href="#status">What is proven</a></nav>
+<main id="main">
+
+<h1>Design toolkit handbook</h1>
+<p class="lead">One command gives a new project design tokens, a component package, lint rules that enforce both, and agent skills that know the stack. This page explains how the parts work and how to use each one.</p>
+<figure id="fig-overview"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a narrow screen"><svg viewBox="0 0 880 322" role="img" aria-label="Two Seihou registries feed a recipe, the recipe writes a project, you and your agent edit it, just check gates every change, and seihou update merges newer releases in." style="min-width:704px"><text x="12" y="20" class="l">Two Seihou registries</text><g class="b"><rect class="q" x="12" y="32" width="212" height="118" rx="8"/><text x="24" y="68.0" class="h">seihou-modules</text><text x="24" y="86.0" class="s">7 design modules</text><text x="24" y="104.0" class="s">5 recipes, 3 blueprints</text><text x="24" y="122.0" class="s">fumadocs token option</text></g><g class="b"><rect class="q" x="12" y="186" width="212" height="82" rx="8"/><text x="24" y="213.0" class="h">agent-seihou</text><text x="24" y="231.0" class="s">9 design skills</text><text x="24" y="249.0" class="s">in 5 modules</text></g><g class="b"><rect class="p" x="272" y="96" width="120" height="72" rx="8"/><text x="284" y="127.0" class="h">A recipe</text><text x="284" y="145.0" class="s">one command</text></g><path class="a" d="M224 100 C250 100 246 122 268 124" marker-end="url(#ah)"/><path class="a" d="M224 226 C254 226 246 150 268 146" marker-end="url(#ah)"/><path class="a" d="M392 132 H444" marker-end="url(#ah)"/><text x="418" y="122" class="l" text-anchor="middle">writes</text><g class="b"><rect class="z" x="448" y="32" width="240" height="236" rx="12"/><text x="464" y="56" class="h">Your project</text></g><g class="b"><rect class="n" x="462" y="68" width="212" height="32" rx="8"/></g><text x="472" y="88" class="m s">tokens/</text><text x="666" y="88" class="s d" text-anchor="end">colors, type, motion</text><g class="b"><rect class="n" x="462" y="106" width="212" height="32" rx="8"/></g><text x="472" y="126" class="m s">packages/ui</text><text x="666" y="126" class="s d" text-anchor="end">components</text><g class="b"><rect class="n" x="462" y="144" width="212" height="32" rx="8"/></g><text x="472" y="164" class="m s">lint + tests</text><text x="666" y="164" class="s d" text-anchor="end">design rules</text><g class="b"><rect class="n" x="462" y="182" width="212" height="32" rx="8"/></g><text x="472" y="202" class="m s">apps/</text><text x="666" y="202" class="s d" text-anchor="end">site, app or docs</text><g class="b"><rect class="n" x="462" y="220" width="212" height="32" rx="8"/></g><text x="472" y="240" class="m s">agents/skills</text><text x="666" y="240" class="s d" text-anchor="end">rules for agents</text><g class="b"><rect class="p" x="740" y="60" width="128" height="72" rx="8"/><text x="752" y="91.0" class="h">You</text><text x="752" y="109.0" class="s">and your agent</text></g><path class="a" d="M740 96 H692" marker-end="url(#ah)"/><text x="716" y="86" class="l" text-anchor="middle">edit</text><g class="b"><rect class="g" x="740" y="176" width="128" height="72" rx="8"/><text x="752" y="207.0" class="h m">just check</text><text x="752" y="225.0" class="s">one gate</text></g><path class="a" d="M688 212 H736" marker-end="url(#ah)"/><path class="a" d="M804 176 V136" marker-end="url(#ah)"/><text x="812" y="158" class="l">result</text><path class="u" d="M118 268 V306 H568 V272" marker-end="url(#ah-u)"/><text x="343" y="298" class="l" text-anchor="middle">seihou update: newer releases merge in, your files stay yours</text></svg></div><figcaption>Registries hold the reusable parts. A recipe writes them into a project once; after that you edit, one gate checks, and updates merge.</figcaption></figure>
+<p>The stack is React Aria Components through shadcn’s React Aria base, Tailwind CSS v4, TanStack Start, Bun and a Nix shell. Seihou does the scaffolding. You need Seihou 0.15 or newer, Nix with flakes, and Git.</p>
+
+<h2 id="start">Start a project</h2>
+<p>Choose what you are making, fill in the names, and run the commands from top to bottom. For a new project, start in the directory that should contain it.</p>
+<div class="builder">
+<form id="form" onsubmit="return false">
+<fieldset class="goals"><legend>What are you making?</legend><div id="goals" style="display:contents"></div></fieldset>
+<div class="fields" id="fields"></div></form>
+<pre><code id="out"></code></pre>
+<p class="small" id="after"></p>
+<noscript><p>This form needs JavaScript. Every command is also written out in the sections below.</p></noscript>
+</div>
+
+<h3>Which starting point fits</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Recipe</th><th>Use it when</th><th>Leaves out</th></tr></thead><tbody>
+<tr><td><code>design-system</code></td><td>Several projects will share one look, so the design needs a repository of its own</td><td>An application. It has a documentation app instead</td></tr>
+<tr><td><code>web-app</code></td><td>One application owns its design</td><td>The motion skill</td></tr>
+<tr><td><code>web-app-consumer</code></td><td>The design already lives in another repository</td><td>Token sources, and the motion and direction skills</td></tr>
+<tr><td><code>landing-page</code></td><td>A static page asks a visitor to decide</td><td>A server at run time</td></tr>
+<tr><td><code>personal-site</code></td><td>A static site is there to be read</td><td>A server at run time</td></tr>
+</tbody></table></div>
+<p>The two content-site recipes differ only in the kind of surface they record for the agent skills. No recipe writes components, sample content, fonts, <code>PRODUCT.md</code> or <code>DESIGN.md</code>.</p>
+<div class="note"><p><strong>Three things to know on the first run.</strong> A flake sees only files Git knows, so run <code>git add -A</code> before <code>nix develop</code>. Run a recipe only in an empty Git checkout. And <code>design.scope</code> includes the at sign, as in <code>@acme</code>, while <code>design.prefix</code> is a plain lowercase word.</p></div>
+
+<h2 id="project">What you get</h2>
+<p>Every project has the same layout, so skills, lint rules and scripts always find things in the same place. What matters day to day is who owns each file.</p>
+<ul>
+<li><span class="tag seed">seed</span> Written once, then yours. Updates never touch it.</li>
+<li><span class="tag man">managed</span> Owned by a module. Updates merge into it, so change it upstream rather than here.</li>
+<li><span class="tag gen">generated</span> Built from your sources. Never edit it; rebuild.</li>
+</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Path</th><th>What it is</th><th>Owner</th><th>From</th></tr></thead><tbody>
+<tr><td><code>tokens/</code></td><td>Colors, roles, type, motion, shadows, layers and the declared color pairs</td><td><span class="tag seed">seed</span></td><td><code>design-tokens</code></td></tr>
+<tr><td><code>packages/tokens/src/</code></td><td>The token build and the contrast gate</td><td><span class="tag man">managed</span></td><td><code>design-tokens</code></td></tr>
+<tr><td><code>packages/tokens/generated/</code></td><td>Stylesheets, types and <code>TOKENS.md</code>. Committed</td><td><span class="tag gen">generated</span></td><td><code>tokens:build</code></td></tr>
+<tr><td><code>packages/ui/src/components/</code></td><td>Your components, one file each. Starts with a theme provider only</td><td><span class="tag seed">yours</span></td><td>You, or the sync</td></tr>
+<tr><td><code>packages/ui/src/examples/</code></td><td>One file per component that shows its states</td><td><span class="tag seed">yours</span></td><td>You</td></tr>
+<tr><td><code>packages/ui/src/lib/</code>, <code>base.css</code></td><td>The class helper <code>cn</code>, the theme code, element defaults</td><td><span class="tag man">managed</span></td><td><code>ui-package</code></td></tr>
+<tr><td><code>design-system.lint.json</code></td><td>Your lint policy and component contracts</td><td><span class="tag seed">seed</span></td><td><code>design-lint</code></td></tr>
+<tr><td><code>test/design-lint/</code></td><td>The base policy and its tests. <code>exceptions.json</code> and your own fixtures are seeds</td><td><span class="tag man">managed</span></td><td><code>design-lint</code></td></tr>
+<tr><td><code>apps/web/</code></td><td>The application. <code>/dev/design</code> previews every component in development</td><td><span class="tag seed">seed</span></td><td><code>tanstack-start-app</code></td></tr>
+<tr><td><code>apps/docs/</code>, <code>scripts/registry/</code></td><td>Documentation app and component registry, in a design system only</td><td>both</td><td><code>ui-registry</code></td></tr>
+<tr><td><code>vendor/&lt;prefix&gt;.source.json</code></td><td>Which design system this app uses, and which commit it has. Consumers only</td><td><span class="tag seed">seed</span></td><td><code>ui-consumer</code></td></tr>
+<tr><td><code>agents/skills/</code></td><td>The design skills, linked into <code>.claude</code>, <code>.codex</code> and <code>.agents</code></td><td><span class="tag man">managed</span></td><td>skill modules</td></tr>
+<tr><td><code>package.json</code>, <code>justfile</code> and other root files</td><td>Scripts, lint and format settings</td><td><span class="tag seed">seed</span></td><td><code>ui-workspace</code></td></tr>
+</tbody></table></div>
+<p>Each module also leaves a <code>WIRING.md</code> that lists what the root files must hold. A test checks it, so a missing setting fails loudly.</p>
+
+<h2 id="tokens">Tokens</h2>
+<p>A token is a named design value. Colors have three layers, and code uses only the middle one.</p>
+<figure id="fig-layers"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a narrow screen"><svg viewBox="0 0 880 316" role="img" aria-label="The accent ramp has eleven steps. The role primary-text points at step 700 in the light scheme and step 300 in the dark scheme. A component uses only the role." style="min-width:704px"><text x="12" y="24" class="h">1. Palette</text><text x="12" y="42" class="s d">raw color steps; components never name one</text><rect x="12" y="54" width="71" height="40" rx="6" fill="#F7FAFE" stroke="#D5E7FF"/><text x="47.5" y="112" class="m s d" text-anchor="middle">50</text><rect x="89" y="54" width="71" height="40" rx="6" fill="#EDF5FF" stroke="#D5E7FF"/><text x="124.5" y="112" class="m s d" text-anchor="middle">100</text><rect x="166" y="54" width="71" height="40" rx="6" fill="#D5E7FF" stroke="#D5E7FF"/><text x="201.5" y="112" class="m s d" text-anchor="middle">200</text><rect x="243" y="54" width="71" height="40" rx="6" fill="#B8D7FE" stroke="#D5E7FF"/><text x="278.5" y="112" class="m s d" text-anchor="middle">300</text><rect x="320" y="54" width="71" height="40" rx="6" fill="#59A3FF" stroke="#D5E7FF"/><text x="355.5" y="112" class="m s d" text-anchor="middle">400</text><rect x="397" y="54" width="71" height="40" rx="6" fill="#0071DB" stroke="#D5E7FF"/><text x="432.5" y="112" class="m s d" text-anchor="middle">500</text><rect x="474" y="54" width="71" height="40" rx="6" fill="#0159AE" stroke="#D5E7FF"/><text x="509.5" y="112" class="m s d" text-anchor="middle">600</text><rect x="551" y="54" width="71" height="40" rx="6" fill="#014387" stroke="#D5E7FF"/><text x="586.5" y="112" class="m s d" text-anchor="middle">700</text><rect x="628" y="54" width="71" height="40" rx="6" fill="#012D5D" stroke="#D5E7FF"/><text x="663.5" y="112" class="m s d" text-anchor="middle">800</text><rect x="705" y="54" width="71" height="40" rx="6" fill="#001A3B" stroke="#D5E7FF"/><text x="740.5" y="112" class="m s d" text-anchor="middle">900</text><rect x="782" y="54" width="71" height="40" rx="6" fill="#000B1F" stroke="#D5E7FF"/><text x="817.5" y="112" class="m s d" text-anchor="middle">950</text><text x="12" y="168" class="h">2. Role</text><text x="12" y="186" class="s d">a named job, one step per scheme</text><g class="b"><rect class="p" x="330" y="150" width="220" height="44" rx="8"/><text x="440.0" y="176.0" class="h m" text-anchor="middle">--primary-text</text></g><path class="a" d="M586 118 C586 140 520 134 500 147" marker-end="url(#ah)"/><text x="596" y="142" class="l">light: step 700</text><path class="a" d="M278 118 C278 140 360 134 380 147" marker-end="url(#ah)"/><text x="268" y="142" class="l" text-anchor="end">dark: step 300</text><text x="12" y="240" class="h">3. Component</text><text x="12" y="258" class="s d">uses the role as a class</text><path class="a" d="M400 194 C400 214 380 216 370 227" marker-end="url(#ah)"/><path class="a" d="M480 194 C480 214 600 216 616 227" marker-end="url(#ah)"/><g class="b"><rect x="238" y="230" width="264" height="74" rx="8" fill="#0A0B0C"/><text x="256" y="262" style="fill:#B8D7FE;font-weight:600;font-size:16px">View invoice</text><text x="256" y="288" style="fill:#9FA1A4;font-size:12.5px">dark scheme, 13.31 to 1</text></g><g class="b"><rect x="518" y="230" width="264" height="74" rx="8" fill="#FAFAFA" stroke="#E4E5E6"/><text x="536" y="262" style="fill:#014387;font-weight:600;font-size:16px">View invoice</text><text x="536" y="288" style="fill:#595B5E;font-size:12.5px">light scheme, 9.34 to 1</text></g><text x="12" y="290" class="m s">text-primary-text</text></svg></div><figcaption>The starter palette’s accent ramp. Rebranding means changing step values or where a role points. No component file changes.</figcaption></figure>
+<p>A role is written once with the CSS function <code>light-dark()</code>. The classes <code>light</code> and <code>dark</code> switch the scheme on any element, not just the page. Roles have shadcn’s names, such as <code>--primary</code>; palette steps and all other tokens carry your prefix, as in <code>--acme-duration-fast</code>.</p>
+<figure id="fig-build"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a narrow screen"><svg viewBox="0 0 880 262" role="img" aria-label="Token sources are resolved, measured by a contrast gate, and written to five generated files. When one pairing fails, nothing is written." style="min-width:704px"><g class="b"><rect class="y" x="12" y="60" width="170" height="92" rx="8"/><text x="24" y="83.0" class="h m">tokens/</text><text x="24" y="101.0" class="m s">*.tokens.json</text><text x="24" y="119.0" class="m s">pairings.json</text><text x="24" y="137.0" class="s">you edit these</text></g><path class="a" d="M182 106 H226" marker-end="url(#ah)"/><g class="b"><rect class="n" x="230" y="70" width="130" height="72" rx="8"/><text x="242" y="92.0" class="h">Resolve</text><text x="242" y="110.0" class="s">roles to colors,</text><text x="242" y="128.0" class="s">both schemes</text></g><path class="a" d="M360 106 H404" marker-end="url(#ah)"/><g class="b"><rect class="p" x="408" y="60" width="170" height="92" rx="8"/><text x="420" y="83.0" class="h">Contrast gate</text><text x="420" y="101.0" class="s">text 4.5 to 1</text><text x="420" y="119.0" class="s">controls 3 to 1</text><text x="420" y="137.0" class="s">every declared pairing</text></g><path class="ok" d="M578 106 H650" marker-end="url(#ah-ok)"/><text x="612" y="96" class="l" text-anchor="middle">all pass</text><path class="no" d="M493 152 V196" marker-end="url(#ah-no)"/><text x="503" y="178" class="l">one fails</text><g class="b"><rect class="r" x="392" y="200" width="202" height="50" rx="8"/><text x="404" y="220.0" class="s">prints the ratio, exits 1,</text><text x="404" y="238.0" class="s">writes nothing</text></g><text x="654" y="20" class="m s d">packages/tokens/generated</text><g class="b"><rect class="n" x="654" y="32" width="214" height="34" rx="8"/></g><text x="664" y="54" class="m s">tokens.css</text><text x="860" y="54" class="s d" text-anchor="end">custom properties</text><g class="b"><rect class="n" x="654" y="74" width="214" height="34" rx="8"/></g><text x="664" y="96" class="m s">tailwind.css</text><text x="860" y="96" class="s d" text-anchor="end">utilities</text><g class="b"><rect class="n" x="654" y="116" width="214" height="34" rx="8"/></g><text x="664" y="138" class="m s">tokens.ts</text><text x="860" y="138" class="s d" text-anchor="end">names and types</text><g class="b"><rect class="n" x="654" y="158" width="214" height="34" rx="8"/></g><text x="664" y="180" class="m s">tokens.json</text><text x="860" y="180" class="s d" text-anchor="end">resolved values</text><g class="b"><rect class="n" x="654" y="200" width="214" height="34" rx="8"/></g><text x="664" y="222" class="m s">TOKENS.md</text><text x="860" y="222" class="s d" text-anchor="end">what you read</text></svg></div><figcaption><code>bun run tokens:build</code>. The old output stays in place until every pairing passes, so an unreadable color never reaches a stylesheet.</figcaption></figure>
+<h3>Change a color</h3>
+<ol class="steps">
+<li>Find the role in <code>packages/tokens/generated/TOKENS.md</code>. Check first whether an existing role already does the job.</li>
+<li>Edit <code>tokens/roles.light.tokens.json</code> and <code>tokens/roles.dark.tokens.json</code>. Point the role at a palette step in each.</li>
+<li>Build, then read the diff of <code>TOKENS.md</code>, which shows both schemes.
+<pre><code>bun run tokens:build
+git diff packages/tokens/generated/TOKENS.md
+just check</code></pre></li>
+</ol>
+<h3>Add a color role</h3>
+<p>Add the role to both files, in the same place, and declare every pair it appears in. A role in no pair fails the build.</p>
+<div class="split"><div><h4>tokens/roles.light.tokens.json</h4><pre data-nocopy><code>"editing": {
+  "$type": "color",
+  "$value": "{palette.warning.100}"
+}</code></pre></div><div><h4>tokens/pairings.json</h4><pre data-nocopy><code>{
+  "foreground": "foreground",
+  "fill": "editing",
+  "kind": "text"
+}</code></pre></div></div>
+<p>The entry goes under <code>role.neutral</code>, and it becomes <code>--editing</code> in CSS and <code>bg-editing</code> in a class.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Kind</th><th>Needs</th><th>For</th></tr></thead><tbody>
+<tr><td><code>text</code></td><td>4.5 to 1</td><td>Anything read as text</td></tr>
+<tr><td><code>ui</code></td><td>3 to 1</td><td>Control borders, focus rings, icons that carry meaning</td></tr>
+<tr><td><code>decorative</code></td><td>No minimum</td><td>What nobody misses when they cannot see it</td></tr></tbody></table></div>
+<h3>When the gate fails</h3>
+<p>The build names the pair, the step and the measured ratio:</p>
+<pre data-nocopy><code>The contrast gate failed:
+  [light] muted-foreground on muted: #717377 (neutral.500) on #F4F4F5 is 4.32:1,
+  below the text threshold of 4.5:1</code></pre>
+<p>Point the role at the next step in the same ramp: darker on a light surface, lighter on a dark one. Do not change the <code>kind</code>, drop the pair or leave out a scheme. <code>bun run tokens:report</code> prints every pair without writing anything.</p>
+<h3>Names worth remembering</h3>
+<ul>
+<li><code>primary</code> is a fill. For text in that color use <code>primary-text</code>. In the dark scheme <code>primary</code> itself is too dark to read.</li>
+<li>Each status tone, <code>info</code>, <code>success</code>, <code>warning</code> and <code>danger</code>, has the same six forms: <code>danger</code>, <code>danger-foreground</code>, <code>danger-subtle</code>, <code>danger-subtle-foreground</code>, <code>danger-text</code> and <code>danger-border</code>.</li>
+<li>Durations are <code>duration-fast</code> 120 ms, <code>duration-base</code> 200 ms, <code>duration-slow</code> 320 ms and <code>duration-slower</code> 500 ms. Layers are <code>z-&lt;name&gt;</code>, such as <code>z-overlay</code>.</li>
+</ul>
+
+<h2 id="gate">The gate: <code>just check</code></h2>
+<p>One command decides whether a change is done. It is the same for you and for an agent.</p>
+<figure id="fig-gate"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a narrow screen"><svg viewBox="0 0 880 232" role="img" aria-label="just check runs the type check, lint, format check, tests, and for static sites a check of the built files." style="min-width:704px"><g class="b"><rect class="n" x="12" y="40" width="146" height="78" rx="8"/><text x="24" y="65.0" class="h m">typecheck</text><text x="24" y="83.0" class="s">root and every</text><text x="24" y="101.0" class="s">package</text></g><path class="a" d="M158 79 H183" marker-end="url(#ah)"/><g class="b"><rect class="p" x="186" y="40" width="146" height="78" rx="8"/><text x="198" y="65.0" class="h m">lint</text><text x="198" y="83.0" class="s">7 design rules on</text><text x="198" y="101.0" class="s">classes and props</text></g><path class="a" d="M332 79 H357" marker-end="url(#ah)"/><g class="b"><rect class="n" x="360" y="40" width="146" height="78" rx="8"/><text x="372" y="74.0" class="h m">format:check</text><text x="372" y="92.0" class="s">oxfmt</text></g><path class="a" d="M506 79 H531" marker-end="url(#ah)"/><g class="b"><rect class="p" x="534" y="40" width="146" height="78" rx="8"/><text x="546" y="65.0" class="h m">test</text><text x="546" y="83.0" class="s">boundary scans,</text><text x="546" y="101.0" class="s">wiring, behavior</text></g><path class="a" d="M680 79 H705" marker-end="url(#ah)"/><g class="b"><rect class="y" x="708" y="40" width="146" height="78" rx="8"/><text x="720" y="65.0" class="h m">site:check</text><text x="720" y="83.0" class="s">static sites only:</text><text x="720" y="101.0" class="s">the built files</text></g><text x="12" y="24" class="m h">just check</text><text x="100" y="24" class="s d">runs these in order and stops at the first failure</text><g class="b"><rect class="q" x="186" y="150" width="320" height="70" rx="8"/><text x="198" y="171.0" class="h">Reads code</text><text x="198" y="189.0" class="s">bg-red-500, p-[13px], a restyled Button,</text><text x="198" y="207.0" class="s">a direct react-aria-components import</text></g><g class="b"><rect class="q" x="520" y="150" width="348" height="70" rx="8"/><text x="532" y="171.0" class="h">Reads text</text><text x="532" y="189.0" class="s">a hex in a stylesheet, a palette step anywhere,</text><text x="532" y="207.0" class="s">transition-all, an unexplained lint disable</text></g><path class="a" d="M259 118 V146" marker-end="url(#ah)"/><path class="a" d="M607 118 V146" marker-end="url(#ah)"/></svg></div><figcaption>The linter reads JSX and class strings. The boundary tests read what a linter cannot, such as stylesheets.</figcaption></figure>
+<div class="scroll"><table class="stack"><thead><tr><th>Rejected</th><th>Write instead</th><th>Why</th></tr></thead><tbody>
+<tr><td><code>bg-red-500</code>, <code>text-white</code></td><td><code>bg-danger</code>, <code>text-primary-foreground</code></td><td>Color comes from a role</td></tr>
+<tr><td><code>bg-[#C23A3F]</code>, <code>p-[13px]</code></td><td><code>bg-danger</code>, <code>p-3</code></td><td>Values come from the scales</td></tr>
+<tr><td><code>style={{ color: "red" }}</code></td><td>a role utility</td><td>There is one way to style</td></tr>
+<tr><td><code>&lt;Button className="bg-primary p-4"&gt;</code></td><td><code>&lt;Button size="lg" className="mt-4 w-full"&gt;</code></td><td>A caller sets layout; the component owns its look</td></tr>
+<tr><td><code>&lt;Button className={props.tone}&gt;</code></td><td>a component prop</td><td>The linter must be able to read it</td></tr>
+<tr><td><code>import … from "react-aria-components"</code> in an app</td><td>the component from <code>packages/ui</code></td><td>Only the UI package touches the library</td></tr>
+<tr><td><code>transition-all</code>, <code>h-screen</code></td><td><code>transition-colors</code>, <code>h-dvh</code></td><td>Known sources of jank and clipped pages</td></tr>
+</tbody></table></div>
+<h3>Protect a component of your own</h3>
+<p>A contract in <code>design-system.lint.json</code> gives a component its own rule and message. State the whole rule again, because options replace each other and do not merge.</p>
+<pre><code>{
+  "extends": ["./test/design-lint/base.lint.json"],
+  "rules": {
+    "shadcn/no-restyle": ["error", {
+      "allow": ["layout"],
+      "contracts": [{
+        "pattern": "^(Badge|StatusDot)$",
+        "allow": ["layout"],
+        "message": { "color": "&lt;{{component}}&gt; takes its color only from its tone prop." }
+      }]
+    }]
+  }
+}</code></pre>
+<p>Prove it with a fixture in <code>test/design-lint/fixtures/project/</code>. A justified exception to a boundary test goes in <code>test/design-lint/exceptions.json</code> with a reason. <code>test/design-lint/POLICY.md</code> has the details.</p>
+
+<h2 id="components">Components</h2>
+<p>A recipe gives you no components, so each one you add has a single known origin. The quickest way is to ask an agent in the project:</p>
+<pre><code>Using the design-system skill, add the switch component.</code></pre>
+<figure id="fig-component"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a narrow screen"><svg viewBox="0 0 880 212" role="img" aria-label="Eight steps from fetching a stock component to recording its origin." style="min-width:704px"><g class="b"><rect class="n" x="12" y="16" width="184" height="74" rx="8"/><text x="24" y="48.0" class="h">Fetch</text><text x="24" y="66.0" class="m s">shadcn add switch</text></g><path class="a" d="M196 53 H226" marker-end="url(#ah)"/><g class="b"><rect class="n" x="230" y="16" width="184" height="74" rx="8"/><text x="242" y="39.0" class="h">Correct</text><text x="242" y="57.0" class="s">known stock</text><text x="242" y="75.0" class="s">defects</text></g><path class="a" d="M414 53 H444" marker-end="url(#ah)"/><g class="b"><rect class="n" x="448" y="16" width="184" height="74" rx="8"/><text x="460" y="39.0" class="h">Conform</text><text x="460" y="57.0" class="s">roles only,</text><text x="460" y="75.0" class="s">literal classes</text></g><path class="a" d="M632 53 H662" marker-end="url(#ah)"/><g class="b"><rect class="n" x="666" y="16" width="184" height="74" rx="8"/><text x="678" y="39.0" class="h">Pair</text><text x="678" y="57.0" class="s">declare its color</text><text x="678" y="75.0" class="s">pairs, measure</text></g><g class="b"><rect class="n" x="12" y="126" width="184" height="74" rx="8"/><text x="24" y="149.0" class="h">Examples</text><text x="24" y="167.0" class="s">every state, plus</text><text x="24" y="185.0" class="s">one Stress state</text></g><path class="a" d="M196 163 H226" marker-end="url(#ah)"/><g class="b"><rect class="n" x="230" y="126" width="184" height="74" rx="8"/><text x="242" y="149.0" class="h">Test</text><text x="242" y="167.0" class="s">by role and</text><text x="242" y="185.0" class="s">accessible name</text></g><path class="a" d="M414 163 H444" marker-end="url(#ah)"/><g class="b"><rect class="n" x="448" y="126" width="184" height="74" rx="8"/><text x="460" y="149.0" class="h">Contract</text><text x="460" y="167.0" class="s">what a caller</text><text x="460" y="185.0" class="s">may restyle</text></g><path class="a" d="M632 163 H662" marker-end="url(#ah)"/><g class="b"><rect class="n" x="666" y="126" width="184" height="74" rx="8"/><text x="678" y="149.0" class="h">Header</text><text x="678" y="167.0" class="s">origin and</text><text x="678" y="185.0" class="s">corrections</text></g><path class="a" d="M758 90 V108 H104 V122" marker-end="url(#ah)"/></svg></div><figcaption>The path of a component into the system. Ask an agent for the component, and the <code>design-system</code> skill walks all eight and proves each one. <code>just check</code> comes last.</figcaption></figure>
+<p>By hand, work in <code>packages/ui</code> from a clean tree and follow the same steps:</p>
+<pre><code><span class="c"># in packages/ui</span>
+bunx shadcn add switch --dry-run
+bunx shadcn add switch
+<span class="c"># correct, conform, write examples and a test, then in the root</span>
+bunx oxfmt --write packages/ui
+just check</code></pre>
+<p>Stock files need corrections. Most import <code>cn</code> from the npm package, which does not know your token names, so change that import to <code>@acme/ui/lib/utils</code>. The known defects per component are in <code>agents/skills/design-system/CORRECTIONS.md</code>.</p>
+<h3>Write the examples file</h3>
+<p>Examples drive the preview at <code>/dev/design</code>, the documentation app, the stress tests and a render test. Save this one as <code>packages/ui/src/examples/switch.examples.tsx</code>.</p>
+<pre><code>import { Switch } from "@acme/ui/components/switch"
+import { defineExamples, type Example } from "@acme/ui/lib/examples"
+
+export default defineExamples({ component: "switch", title: "Switch", order: ["Default", "Selected"] })
+
+export const Default: Example = {
+  description: "Off, with a label.",
+  render: () =&gt; &lt;Switch&gt;Email me about replies&lt;/Switch&gt;,
+}
+
+export const Selected: Example = {
+  description: "On.",
+  render: () =&gt; &lt;Switch defaultSelected&gt;Email me about replies&lt;/Switch&gt;,
+}
+
+export const StressLongLabel: Example = {
+  description: "The longest plausible label, in a narrow column.",
+  kind: "stress",
+  render: () =&gt; (
+    &lt;div className="w-48"&gt;
+      &lt;Switch&gt;Email me when anyone replies to a thread that I started or was mentioned in&lt;/Switch&gt;
+    &lt;/div&gt;
+  ),
+}</code></pre>
+<p>See it with <code>just dev</code> at <code>http://localhost:3000/dev/design?component=switch</code>, or with <code>just docs</code> in a design system. Both show every state in light and dark.</p>
+
+<h2 id="share">Share a design system</h2>
+<p>A project made with <code>design-system</code> can feed any number of applications made with <code>web-app-consumer</code>. The application copies in what it uses and records exactly which commit it came from.</p>
+<figure id="fig-sync"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a narrow screen"><svg viewBox="0 0 880 354" role="img" aria-label="The design system commits a release. The application runs the sync, which checks the checkout, installs tokens, lint policy and components, and updates its record. Missing parts go back as a request." style="min-width:704px"><rect class="z" x="12" y="12" width="330" height="330" rx="12"/><rect class="z" x="538" y="12" width="330" height="330" rx="12"/><text x="28" y="38" class="h">Design system</text><text x="326" y="38" class="s d" text-anchor="end">author</text><text x="554" y="38" class="h">Application</text><text x="852" y="38" class="s d" text-anchor="end">consumer</text><g class="b"><rect class="y" x="28" y="54" width="298" height="52" rx="8"/><text x="40" y="75.0" class="h">Change a token or a component</text><text x="40" y="93.0" class="m s">just check</text></g><path class="a" d="M177 106 V122" marker-end="url(#ah)"/><g class="b"><rect class="n" x="28" y="126" width="298" height="52" rx="8"/><text x="40" y="147.0" class="h">Record the token release</text><text x="40" y="165.0" class="m s">bun run tokens:release</text></g><path class="a" d="M177 178 V194" marker-end="url(#ah)"/><g class="b"><rect class="n" x="28" y="198" width="298" height="52" rx="8"/><text x="40" y="219.0" class="h">Commit</text><text x="40" y="237.0" class="s">a consumer takes a commit, not a build</text></g><g class="b"><rect class="y" x="554" y="54" width="298" height="52" rx="8"/><text x="566" y="75.0" class="h">Start the sync</text><text x="566" y="93.0" class="m s">bun run design-system:sync</text></g><path class="a" d="M554 80 C450 80 450 214 330 214" marker-end="url(#ah)"/><text x="440" y="72" class="l" text-anchor="middle">1. checks the</text><text x="440" y="90" class="l" text-anchor="middle">checkout is clean</text><path class="a" d="M326 236 C430 236 440 150 550 150" marker-end="url(#ah)"/><text x="440" y="236" class="l" text-anchor="middle">2. tokens, policy,</text><text x="440" y="254" class="l" text-anchor="middle">components</text><g class="b"><rect class="n" x="554" y="126" width="298" height="52" rx="8"/><text x="566" y="147.0" class="h">Files are installed</text><text x="566" y="165.0" class="s">vendor/ and packages/ui</text></g><path class="a" d="M703 178 V194" marker-end="url(#ah)"/><g class="b"><rect class="n" x="554" y="198" width="298" height="52" rx="8"/><text x="566" y="219.0" class="h">The record is updated</text><text x="566" y="237.0" class="s">vendor/&lt;prefix&gt;.source.json</text></g><path class="a" d="M703 250 V266" marker-end="url(#ah)"/><g class="b"><rect class="n" x="554" y="270" width="298" height="52" rx="8"/><text x="566" y="291.0" class="h">Check and commit</text><text x="566" y="309.0" class="s">read git diff, then just check</text></g><path class="u" d="M554 296 H330" marker-end="url(#ah-u)"/><text x="440" y="288" class="l" text-anchor="middle">component request</text><g class="b"><rect class="q" x="28" y="270" width="298" height="52" rx="8"/><text x="40" y="291.0" class="h">Decide on requests</text><text x="40" y="309.0" class="s">a missing tone or component</text></g></svg></div><figcaption>Nothing is published to a server. The application reads a local checkout of the design system, so both repositories must be on your machine.</figcaption></figure>
+<div class="split"><div><h4>In the design system</h4><pre><code><span class="c"># after a token change: raise "version" in
+# packages/tokens/package.json, then</span>
+bun run tokens:release
+just registry-check
+just check
+git add -A
+git commit</code></pre></div><div><h4>In the application</h4><pre><code><span class="c"># take the latest commit</span>
+bun run design-system:sync
+<span class="c"># add a component, with what it uses</span>
+bun run design-system:sync --add button
+git diff
+just check</code></pre></div></div>
+<p>A change to components alone needs no version. The registry is derived from the files in <code>packages/ui</code>, so publishing a component means adding its file and its export.</p>
+<h3>Rules for the application</h3>
+<ul>
+<li>Never edit a synced file. The next sync replaces it. <code>packages/ui/src/examples/vendored.json</code> lists them.</li>
+<li>Import a synced component by path, <code>@shop/ui/components/button</code>, or add its line to <code>components/index.ts</code>.</li>
+<li>When a tone or component is missing, compose what exists and send a request to the design system. The <code>design-system</code> skill writes that request for you.</li>
+<li>To stay on one version, set <code>origin.ref</code> in <code>vendor/&lt;prefix&gt;.source.json</code> to a tag or commit. The sync then refuses any other.</li>
+</ul>
+
+<h2 id="skills">Agent skills</h2>
+<p>Nine skills are installed as plain Markdown that an agent reads when the work calls for it. They share one description of the stack, one list of minimum requirements and one report format.</p>
+<figure id="fig-skills"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a narrow screen"><svg viewBox="0 0 880 384" role="img" aria-label="The design skill reads project context and routes to eight specialised skills, installed by five modules." style="min-width:704px"><g class="b"><rect class="p" x="12" y="150" width="170" height="86" rx="8"/><text x="24" y="179.0" class="h m">design</text><text x="24" y="197.0" class="s">start here: reads</text><text x="24" y="215.0" class="s">context, routes</text></g><text x="262" y="18" class="l">Skill</text><text x="420" y="18" class="l">Owns</text><text x="868" y="18" class="l" text-anchor="end">Module that installs it</text><g class="b"><rect class="n" x="250" y="28" width="618" height="36" rx="8"/><text x="262" y="51" class="m h">design-craft</text><text x="420" y="51" class="s">type, color use, layout, wording</text><text x="856" y="51" class="m s d" text-anchor="end">design-skills</text></g><path class="a" d="M182 193 C216 193 214 46 246 46" marker-end="url(#ah)"/><g class="b"><rect class="n" x="250" y="72" width="618" height="36" rx="8"/><text x="262" y="95" class="m h">design-a11y</text><text x="420" y="95" class="s">contrast, focus, targets, forms</text><text x="856" y="95" class="m s d" text-anchor="end">design-skills</text></g><path class="a" d="M182 193 C216 193 214 90 246 90" marker-end="url(#ah)"/><g class="b"><rect class="n" x="250" y="116" width="618" height="36" rx="8"/><text x="262" y="139" class="m h">design-motion</text><text x="420" y="139" class="s">whether and how it moves</text><text x="856" y="139" class="m s d" text-anchor="end">design-motion</text></g><path class="a" d="M182 193 C216 193 214 134 246 134" marker-end="url(#ah)"/><g class="b"><rect class="n" x="250" y="160" width="618" height="36" rx="8"/><text x="262" y="183" class="m h">design-review</text><text x="420" y="183" class="s">findings and a verdict</text><text x="856" y="183" class="m s d" text-anchor="end">design-review</text></g><path class="a" d="M182 193 C216 193 214 178 246 178" marker-end="url(#ah)"/><g class="b"><rect class="n" x="250" y="204" width="618" height="36" rx="8"/><text x="262" y="227" class="m h">design-stress</text><text x="420" y="227" class="s">hostile content, widths, states</text><text x="856" y="227" class="m s d" text-anchor="end">design-review</text></g><path class="a" d="M182 193 C216 193 214 222 246 222" marker-end="url(#ah)"/><g class="b"><rect class="n" x="250" y="248" width="618" height="36" rx="8"/><text x="262" y="271" class="m h">design-brief</text><text x="420" y="271" class="s">PRODUCT.md, DESIGN.md, briefs</text><text x="856" y="271" class="m s d" text-anchor="end">design-direction</text></g><path class="a" d="M182 193 C216 193 214 266 246 266" marker-end="url(#ah)"/><g class="b"><rect class="n" x="250" y="292" width="618" height="36" rx="8"/><text x="262" y="315" class="m h">design-explore</text><text x="420" y="315" class="s">variants to compare; you start it</text><text x="856" y="315" class="m s d" text-anchor="end">design-direction</text></g><path class="a" d="M182 193 C216 193 214 310 246 310" marker-end="url(#ah)" stroke-dasharray="4 4"/><g class="b"><rect class="n" x="250" y="336" width="618" height="36" rx="8"/><text x="262" y="359" class="m h">design-system</text><text x="420" y="359" class="s">tokens, components, releases</text><text x="856" y="359" class="m s d" text-anchor="end">design-system-skills</text></g><path class="a" d="M182 193 C216 193 214 354 246 354" marker-end="url(#ah)"/></svg></div><figcaption>You can name a skill yourself or just describe the work. The dashed one, <code>design-explore</code>, writes throwaway code, so an agent never starts it on its own.</figcaption></figure>
+<div class="scroll"><table class="stack"><thead><tr><th>You want to</th><th>Say</th><th>It writes</th></tr></thead><tbody>
+<tr><td>Set the product context once</td><td><code>/design-brief init</code></td><td><code>PRODUCT.md</code></td></tr>
+<tr><td>Decide what a new screen should be</td><td><code>/design-brief brief invoice list</code></td><td>One brief in <code>docs/design/briefs/</code></td></tr>
+<tr><td>Record the system that exists</td><td><code>/design-brief document</code></td><td><code>DESIGN.md</code></td></tr>
+<tr><td>Make a correction stick</td><td><code>/design-brief learn</code></td><td>A rule in <code>DESIGN.md</code></td></tr>
+<tr><td>Compare a few directions in the running app</td><td><code>/design-explore variants pricing page</code>, then <code>keep &lt;name&gt;</code> or <code>discard</code></td><td>Throwaway code, until you keep one</td></tr>
+<tr><td>Build or change a screen</td><td><code>/design build the invoice list</code></td><td>Application code</td></tr>
+<tr><td>Decide on motion</td><td><code>/design-motion the filter panel</code></td><td>Transitions, or a reason for none</td></tr>
+<tr><td>Add a token or component</td><td><code>/design-system component switch</code></td><td>Sources, examples, tests, contracts</td></tr>
+<tr><td>Break a component before users do</td><td><code>/design-stress button</code>, add <code>fix</code> to repair</td><td>Stress examples and a browser test</td></tr>
+<tr><td>Review before you commit</td><td><code>/design-review working</code>, <code>branch</code> or <code>pr 12</code></td><td>Nothing; it reports</td></tr>
+<tr><td>Judge how usable a page is</td><td><code>/design-review critique /invoices</code></td><td>A saved report in <code>docs/design/reviews/</code></td></tr>
+</tbody></table></div>
+<h3>A good order for a new screen</h3>
+<p><code>design-brief</code> settles the direction, <code>design</code> builds it, <code>design-stress</code> tries to break it, and <code>design-review</code> gives the verdict. Skip the brief for a small change.</p>
+<h3>The files that steer every skill</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>File</th><th>Holds</th><th>Decides</th></tr></thead><tbody>
+<tr><td><code>PRODUCT.md</code></td><td>Users, purpose, voice, accessibility commitments</td><td>Product and wording questions</td></tr>
+<tr><td><code>DESIGN.md</code></td><td>Lasting visual decisions, and where things live</td><td>Visual questions</td></tr>
+<tr><td><code>docs/design/briefs/*.md</code></td><td>The kind, content, states and direction of one screen</td><td>That screen</td></tr></tbody></table></div>
+<p>Every screen has a kind, and the kind sets the budget for expression and motion. <strong>Operate</strong> is for completing a task, <strong>read</strong> is for reading, and <strong>persuade</strong> asks for a decision.</p>
+<p>A review reports findings as high, medium or low, each with a file, a line and a fix you can paste, and ends in Block or Approve. An agent without a browser marks what it could not see as <em>Not verified</em>.</p>
+<h3>Add skills to an existing project</h3>
+<pre><code>seihou install https://github.com/shinzui/agent-seihou.git \
+  --module design-review --module design-direction
+seihou run design-review      <span class="c"># design-review, design-stress</span>
+seihou run design-direction   <span class="c"># design-brief, design-explore</span></code></pre>
+<p>Every skill module brings <code>design-skills</code> with it. The others are <code>design-motion</code> and <code>design-system-skills</code>. The skills assume React Aria Components and design tokens.</p>
+
+<h2 id="blueprints">Blueprints</h2>
+<p>A blueprint is a longer job that an agent carries out step by step, with checks between the phases. Run one when you want a finished result, not a scaffold. None of them commits or pushes.</p>
+<h3><code>bootstrap-design-system</code>: from an empty directory to a designed system</h3>
+<p>It generates the project, interviews you or works from a brief, computes the palette, designs both color schemes and builds the first components.</p>
+<pre><code>mkdir acme-design &amp;&amp; cd acme-design &amp;&amp; git init
+seihou install https://github.com/shinzui/seihou-modules.git \
+  --module bootstrap-design-system --module design-system
+seihou agent run bootstrap-design-system \
+  --var design.brand-color='#3b5bdb' --var bootstrap.components=button,badge</code></pre>
+<p>A brand color stays exactly as given. In the recorded live run, one component took about 15 minutes. It also works in a project that <code>design-system</code>, <code>web-app</code>, <code>landing-page</code> or <code>personal-site</code> created; there it keeps the scaffold and does only the design.</p>
+<h3><code>adopt-design-system</code>: bring an existing app onto tokens</h3>
+<p>It counts every raw value, maps each to a role and waits for you to confirm the mapping. It then migrates in a scratch clone, one category at a time, while a ratchet stops the count from rising. The result reaches your checkout as uncommitted patches. The app needs Tailwind CSS v4, Oxlint 1.80 or newer and a clean tree.</p>
+<pre><code>seihou install https://github.com/shinzui/seihou-modules.git --module adopt-design-system
+seihou agent run adopt-design-system --var adopt.mode=standalone \
+  --var design.scope=@my-app --var design.prefix=my --var adopt.rehearsal-only=true</code></pre>
+<p>Keep <code>adopt.rehearsal-only=true</code> for the first run. It then changes nothing but documents under <code>docs/design/adoption/</code>. Use <code>adopt.mode=consumer</code> with <code>adopt.design-system</code> to adopt a system from another repository.</p>
+<h3><code>design-content-site</code>: design and build the pages</h3>
+<p>Run it in a project from <code>landing-page</code> or <code>personal-site</code>, after <code>bootstrap-design-system</code> has designed its tokens. Text that nobody supplied stays in square brackets, and the handoff lists it.</p>
+<pre><code>seihou install https://github.com/shinzui/seihou-modules.git --module design-content-site
+seihou agent run design-content-site --var site.kind=landing-page</code></pre>
+<div class="note"><p>Without a terminal, add <code>--batch</code> and preapprove commands with <code>--allowed-tool</code>. For no questions at all, set <code>bootstrap.unattended=true</code> or <code>site.unattended=true</code>; assumptions are then listed in the result.</p></div>
+
+<h2 id="sites">Sites and docs</h2>
+<h3>Landing pages and personal sites</h3>
+<p>These render to plain files at build time, so any static host can serve <code>apps/web/.output/public</code>. No code may depend on a request. <code>just check</code> also builds the site and fails on missing metadata, a wrong sitemap, an image without dimensions, or a web font without a matched fallback.</p>
+<ul>
+<li>Set the address in <code>apps/web/src/site.config.ts</code>, or pass <code>site.url</code> to the recipe. The gate fails without one.</li>
+<li>Return <code>siteHead(site, { path, … })</code> from the <code>head()</code> of every page, but not from the root route.</li>
+<li><code>just og-build</code> draws the sharing image from <code>/dev/og</code>. <code>bun run --cwd apps/web font:fallback</code> prints the fallback for a web font.</li>
+</ul>
+<p>To put such a site on an existing design system, use <code>web-app-consumer</code> with three more variables, then add the two skill modules it leaves out:</p>
+<pre><code>seihou run web-app-consumer \
+  --var project.name=bakery --var project.description="A bakery" \
+  --var design.scope=@bakery --var design.prefix=acme \
+  --var design.system=../acme-design --var design.tokens-package=@acme/tokens \
+  --var app.rendering=static --var site.surface=persuade --var site.url=https://bakery.example
+seihou install https://github.com/shinzui/agent-seihou.git \
+  --module design-motion --module design-direction
+seihou run design-motion
+seihou run design-direction</code></pre>
+<h3>Fumadocs sites</h3>
+<p><code>fumadocs</code> 0.8.0 can color a documentation site, its Mermaid diagrams and its SVG diagrams from the same tokens. The option is off by default.</p>
+<pre><code>seihou install https://github.com/shinzui/seihou-modules.git --module fumadocs-site
+seihou run fumadocs-site \
+  --var project.name=widget-docs --var project.description="Widget documentation" \
+  --var docs.site-name="Widget docs" --var docs.github-user=example \
+  --var mori.namespace=example --var mori.source-namespace=example --var mori.source-project=widget \
+  --var docs.design-tokens=true</code></pre>
+<p>The three <code>mori</code> variables name the docs project’s namespace and the project it documents.</p>
+<p>The site starts with the starter tokens in <code>src/styles/tokens.css</code>. Copy your system’s <code>tokens.css</code> over it, or set <code>docs.tokens-css=@acme/tokens/tokens.css</code> and install that package.</p>
+
+<h2 id="update">Updates</h2>
+<p>When a module improves, every project can take the improvement without losing its own work.</p>
+<figure id="fig-update"><div class="scroll" tabindex="0" role="group" aria-label="Diagram, scrolls sideways on a narrow screen"><svg viewBox="0 0 880 254" role="img" aria-label="A managed file is merged from the recorded baseline, your edits and the new release. A conflict stops the update. A seed file is never overwritten." style="min-width:704px"><g class="b"><rect class="n" x="12" y="20" width="196" height="56" rx="8"/><text x="24" y="43.0" class="h">Release you have</text><text x="24" y="61.0" class="s">the recorded baseline</text></g><g class="b"><rect class="y" x="12" y="92" width="196" height="56" rx="8"/><text x="24" y="115.0" class="h">Your edits</text><text x="24" y="133.0" class="s">to a managed file</text></g><g class="b"><rect class="p" x="12" y="164" width="196" height="56" rx="8"/><text x="24" y="187.0" class="h">New release</text><text x="24" y="205.0" class="s">from the registry</text></g><path class="a" d="M208 48 C280 48 280 108 316 114" marker-end="url(#ah)"/><path class="a" d="M208 120 H316" marker-end="url(#ah)"/><path class="a" d="M208 192 C280 192 280 134 316 127" marker-end="url(#ah)"/><g class="b"><rect class="n" x="320" y="84" width="150" height="72" rx="8"/><text x="332" y="115.0" class="h">Merge</text><text x="332" y="133.0" class="s">three-way</text></g><path class="ok" d="M470 104 C510 104 510 56 552 52" marker-end="url(#ah-ok)"/><path class="no" d="M470 136 C510 136 510 134 552 130" marker-end="url(#ah-no)"/><g class="b"><rect class="g" x="556" y="20" width="312" height="60" rx="8"/><text x="568" y="45.0" class="h">Merged file</text><text x="568" y="63.0" class="s">has the new release and your lines</text></g><g class="b"><rect class="r" x="556" y="98" width="312" height="60" rx="8"/><text x="568" y="123.0" class="h">Same line changed twice</text><text x="568" y="141.0" class="s">the update stops; you choose</text></g><g class="b"><rect class="y" x="556" y="176" width="312" height="60" rx="8"/><text x="568" y="201.0" class="h">Seed file</text><text x="568" y="219.0" class="s">yours from day one; never overwritten</text></g><path class="u" d="M208 206 H528"/><path class="u" d="M528 196 V216" style="stroke-width:3"/><text x="368" y="226" class="l" text-anchor="middle">stops here: a release never writes to a seed</text></svg></div><figcaption><code>seihou update</code>. Preview it with <code>--dry-run</code>.</figcaption></figure>
+<pre><code>seihou update --dry-run        <span class="c"># what would change</span>
+seihou update                  <span class="c"># every recorded module</span>
+seihou update design-skills    <span class="c"># or one of them</span>
+just check
+git diff</code></pre>
+<ul>
+<li>Start from a clean tree, so that the diff is the update.</li>
+<li>In a script or an agent session, add <code>--json</code>. Without a terminal the plain command cancels.</li>
+<li>In a design system, name <code>design-tokens</code> and <code>ui-registry</code> together. They share a file, and Seihou refuses to update <code>design-tokens</code> alone.</li>
+<li>In a consumer there are two separate updates: <code>seihou update</code> for the tooling, <code>design-system:sync</code> for the design.</li>
+</ul>
+
+<h2 id="commands">Commands</h2>
+<p>Run these inside <code>nix develop</code>. In a <code>bun run</code> script name, the hyphen is a colon: <code>just tokens-build</code> is <code>bun run tokens:build</code>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Command</th><th>Does</th><th>In</th></tr></thead><tbody>
+<tr><td><code>just check</code></td><td>The whole gate</td><td>every project</td></tr>
+<tr><td><code>just lint-fix</code>, <code>just format</code></td><td>Repairs what can be repaired automatically</td><td>every project</td></tr>
+<tr><td><code>just tokens-build</code></td><td>Measures contrast, then writes the outputs</td><td>projects with <code>tokens/</code></td></tr>
+<tr><td><code>just tokens-report</code></td><td>Prints every color pair with its ratio</td><td>projects with <code>tokens/</code></td></tr>
+<tr><td><code>just tokens-release</code></td><td>Records the token version and a hash of its contents</td><td>projects with <code>tokens/</code></td></tr>
+<tr><td><code>just docs</code>, <code>just docs-build</code></td><td>Serves or builds the documentation app</td><td>design system</td></tr>
+<tr><td><code>just registry-check</code></td><td>Installs every component into a scratch project. Needs the network</td><td>design system</td></tr>
+<tr><td><code>just dev</code></td><td>Serves the app, with <code>/dev/design</code></td><td>applications</td></tr>
+<tr><td><code>just build</code>, <code>just start</code></td><td>Builds the app, then serves the build</td><td>applications</td></tr>
+<tr><td><code>just test-e2e</code></td><td>Browser tests, outside <code>check</code>. First run <code>bunx playwright install chromium</code> in <code>apps/web</code></td><td>applications</td></tr>
+<tr><td><code>just design-system-sync</code></td><td>Takes the design system’s latest commit</td><td>consumers</td></tr>
+<tr><td><code>just site-check</code>, <code>just og-build</code></td><td>Checks the built site; draws the sharing image</td><td>static sites</td></tr>
+<tr><td><code>seihou status</code></td><td>Lists the modules, their versions and edited files</td><td>every project</td></tr>
+</tbody></table></div>
+
+<h2 id="trouble">Troubleshooting</h2>
+<details><summary>Nix cannot find a file that is there</summary><p>The file is not known to Git. Run <code>git add -A</code> and try again.</p></details>
+<details><summary>Bun refuses to install a version</summary><p>Your Bun configuration has a minimum release age, and a pinned version is newer than that. Wait until it is old enough, or pass <code>--minimum-release-age 0</code> to that one <code>bun install</code>. The sync takes no such option.</p></details>
+<details><summary><code>just check</code> fails in a new consumer</summary><p>It cannot pass before the first sync, which brings the tokens and the lint policy. Run <code>bun run design-system:sync</code>, then <code>git add -A</code>.</p></details>
+<details><summary>The sync refuses</summary><p>Nothing was changed when it refuses, and the message names the remedy. The usual causes are in the design system’s checkout: uncommitted files, packages not installed, or tokens that changed without a new version. If a component uses another one, run the <code>--add</code> that the message names.</p></details>
+<details><summary>The linter reports nothing at all, or calls every role unknown</summary><p>Check <code>settings.shadcn.themeImports</code> in <code>.oxlintrc.json</code>. Without it the linter finds no roles and may stay silent. The wiring test in <code>just test</code> catches this.</p></details>
+<details><summary>A message suggests declaring <code>--color-…</code> in a stylesheet</summary><p>Ignore that advice here. Add the role to <code>tokens/</code> and build. In a consumer, request it from the design system.</p></details>
+<details><summary>“Circular dependency detected” when running modules one by one</summary><p>The first module on the command line must be the one that depends on the others: <code>ui-registry</code> in a design system, <code>tanstack-start-app</code> in an application. Recipes already do this.</p></details>
+<details><summary><code>seihou run</code> stops with a conflict in an existing project</summary><p>A file already stands where a module wants a managed one, often <code>packages/ui/src/lib/utils.ts</code>. Rename yours, run again, and merge by hand. <code>--dry-run</code> shows these conflicts; <code>--diff</code> does not.</p></details>
+<details><summary>A new page fails the type check</summary><p>The route table is written by Vite. Run <code>just dev</code> or <code>just build</code> once after adding a route.</p></details>
+<details><summary>A new stock component fails the tests</summary><p>It still imports <code>cn</code> from the npm package, or has no examples file. Fix the import and write the examples. The <code>design-system</code> skill does both.</p></details>
+<details><summary>A dark region turns light in a production build</summary><p>Vite rewrites <code>light-dark()</code> unless <code>build.cssTarget</code> is <code>["chrome123", "firefox120", "safari17.5"]</code>. Generated apps have this setting; an app you wired yourself may not.</p></details>
+<details><summary><code>just registry-check</code> times out</summary><p>It fetches from <code>ui.shadcn.com</code>. Run it again. On failure it keeps its scratch project and prints the path.</p></details>
+
+<h2 id="extend">Change the toolkit</h2>
+<p>When a rule or script is wrong for every project, fix it once in its registry and let updates carry it.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>To change</th><th>Edit</th><th>Check with</th></tr></thead><tbody>
+<tr><td>What an agent is told</td><td><code>modules/*/files/</code> in <code>agent-seihou</code></td><td><code>SEIHOU_TEST_BIN=$(command -v seihou) bun test tests/design*.test.ts</code>. The browser test also needs <code>DESIGN_STRESS_PLAYWRIGHT_DIR</code></td></tr>
+<tr><td>Token build, lint base, registry or sync</td><td><code>modules/design/*/files/</code> in <code>seihou-modules</code></td><td><code>python3 scripts/test-&lt;module&gt;.py</code></td></tr>
+<tr><td>Which modules a recipe has</td><td><code>recipes/*/recipe.dhall</code> in <code>seihou-modules</code></td><td><code>DESIGN_FULL=1 python3 scripts/test-design-recipes.py</code></td></tr>
+<tr><td>A blueprint’s procedure</td><td><code>blueprints/*/prompt.md</code> in <code>seihou-modules</code></td><td><code>python3 scripts/test-design-blueprints.py</code></td></tr></tbody></table></div>
+<ol class="steps">
+<li>Raise the version in <code>module.dhall</code> and in <code>seihou-registry.dhall</code>, and update the catalog entries: <code>mori.dhall</code>, the README and <code>okf-docs/</code>.</li>
+<li>Run the tests, then <code>seihou registry validate</code>.</li>
+<li>Commit and push. In a project, <code>seihou update</code> brings the new version.</li>
+</ol>
+<p>A project can also extend the build without forking it. A file in <code>packages/tokens/emitters/</code> adds an output format, for example for a platform other than the web.</p>
+
+<h2 id="status">What is proven</h2>
+<p>As of 31 December 2026.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>State</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>The five recipes</td><td><span class="tag yes">proven</span></td><td>Each generated project passes its own gate. <code>web-app</code> was also run from the published GitHub sources</td></tr>
+<tr><td>A real design system</td><td><span class="tag yes">proven</span></td><td>Kasane runs on the modules: same stylesheets, all 27 registry items kept, 499 tests pass</td></tr>
+<tr><td><code>bootstrap-design-system</code></td><td><span class="tag yes">proven once</span></td><td>One live run from an empty directory, unattended, with one component</td></tr>
+<tr><td>Updates with local edits</td><td><span class="tag yes">proven</span></td><td>A test updates two modules and keeps an edit in a seed and one in a managed file</td></tr>
+<tr><td><code>adopt-design-system</code>, <code>design-content-site</code></td><td><span class="tag part">scripted tests only</span></td><td>No model has run them yet. Rehearse the first run</td></tr>
+<tr><td>Browsers and platforms</td><td><span class="tag part">partly</span></td><td>The token build was proven in Chromium, Firefox and WebKit; apps and sites only in Chromium on macOS. Linux, screen readers, forced colors and 200% zoom are untested</td></tr>
+</tbody></table></div>
+<h3>Versions</h3>
+<p>All design modules, recipes and blueprints are 0.1.0, except <code>design-system-skills</code> 0.1.1. The generated project’s base is <code>nix-bun-flake</code> 0.7.1. Supported browsers start at Chrome and Edge 123, Firefox 128 and Safari 17.5.</p>
+<h3>Read more</h3>
+<ul>
+<li>Why it is built this way: ADRs 2 to 4 in <code>mori://shinzui/agent-seihou</code>, ADRs 12 to 18 in <code>mori://shinzui/seihou-modules</code>, and ADR 10 in <code>mori://shinzui/kasane</code>.</li>
+<li>How it was built: <code class="uri">mori://shinzui/agent-seihou/masterplans/1-build-a-shared-design-toolkit-of-agent-skills-design-system-modules-recipes-and-blueprints</code>.</li>
+<li>One known defect in Seihou affects module authors: <code>mori://shinzui/seihou/okf/bug-reports/concepts/BUG-8</code>. Until it is fixed, do not write files under <code>.seihou/</code> from a module that may share a project with a seed.</li>
+</ul>
+</main></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SM='https://github.com/shinzui/seihou-modules.git',AS='https://github.com/shinzui/agent-seihou.git';
+const q=v=>/^[\w@.,:\/%+=-]+$/.test(v)?v:"'"+v.replace(/'/g,"'\\''")+"'";
+const F={name:['Project name','acme-design','Lowercase, with hyphens'],desc:['One-line description','The Acme design system',''],scope:['npm scope','@acme','With the at sign'],prefix:['Token prefix','acme','One lowercase word'],home:['Home page of the system','https://design.acme.example','Shown with each registry item'],color:['Brand color, optional','#3b5bdb','Kept exactly as given'],sysprefix:['Prefix of the design system','acme',''],tokens:['Its token package','@acme/tokens',''],sys:['Where the design system is','../acme-design','A path to its checkout, or a mori:// address'],url:['Address of the site','https://bakery.example','Without a path'],mods:['Skill modules','design-review,design-direction','Also: design-skills, design-motion, design-system-skills']};
+const run=(what,vars)=>['seihou run '+what,...vars.map(([k,v])=>`  --var ${k}=${q(v)}`)].join(' \\\n');
+const base=v=>[['project.name',v.name],['project.description',v.desc],['design.scope',v.scope],['design.prefix',v.prefix]];
+const dir=v=>`mkdir ${q(v.name)} && cd ${q(v.name)} && git init`;
+const tail='git add -A\nnix develop -c bun install\ngit add bun.lock\nnix develop -c just check';
+const G={
+ds:['Design system','shared by several projects',['name','desc','scope','prefix','home'],{},v=>[dir(v),`seihou install ${SM} --module design-system`,run('design-system',[...base(v),['registry.homepage',v.home]]),tail],'Next: design the tokens and add components, or let the bootstrap blueprint do both. just docs serves the documentation app.'],
+boot:['Design system, by an agent','designed, with first components',['name','desc','scope','prefix','home','color'],{},v=>[dir(v),`seihou install ${SM} \\\n  --module bootstrap-design-system --module design-system`,['seihou agent run bootstrap-design-system',...[...base(v),['registry.homepage',v.home],...(v.color?[['design.brand-color',v.color]]:[])].map(([k,x])=>`  --var ${k}=${q(x)}`)].join(' \\\n')],'The agent asks about the product, then works through its phases. It commits nothing.'],
+app:['Web app','with its own design',['name','desc','scope','prefix'],{name:'shop',desc:'A shop',scope:'@shop',prefix:'shop'},v=>[dir(v),`seihou install ${SM} --module web-app`,run('web-app',base(v)),tail],'Next: nix develop, then just dev. The app is at localhost:3000 and the component preview at /dev/design.'],
+use:['Web app on a design system','the design lives elsewhere',['name','desc','scope','sysprefix','tokens','sys'],{name:'shop',desc:'A shop',scope:'@shop'},v=>[dir(v),`seihou install ${SM} --module web-app-consumer`,run('web-app-consumer',[['project.name',v.name],['project.description',v.desc],['design.scope',v.scope],['design.prefix',v.sysprefix],['design.tokens-package',v.tokens],['design.system',v.sys]]),'git add -A\nnix develop -c bun install\nnix develop -c bun run design-system:sync --add button\ngit add -A\nnix develop -c just check'],'The design system must be checked out on this machine, committed, with its packages installed. Replace button with a component it publishes, or leave out --add.'],
+land:['Landing page','static, asks for a decision',['name','desc','scope','prefix','url'],{name:'bakery',desc:'A bakery',scope:'@bakery',prefix:'bakery'},v=>[dir(v),`seihou install ${SM} --module landing-page`,run('landing-page',[...base(v),['site.url',v.url]]),tail],'Next: run the blueprints bootstrap-design-system and design-content-site, or design it yourself.'],
+pers:['Personal site','static, made to be read',['name','desc','scope','prefix','url'],{name:'ada',desc:'Notes by Ada',scope:'@ada',prefix:'ada',url:'https://ada.example'},v=>[dir(v),`seihou install ${SM} --module personal-site`,run('personal-site',[...base(v),['site.url',v.url]]),tail],'Next: run the blueprints bootstrap-design-system and design-content-site, or design it yourself.'],
+docs:['Documentation site','Fumadocs with your tokens',[],{},v=>['mkdir docs-site && cd docs-site && git init',`seihou install ${SM} --module fumadocs-site`,'seihou run fumadocs-site --var docs.design-tokens=true'],'Seihou asks for the names of the docs project and of the project it documents. Then copy your tokens.css over src/styles/tokens.css.'],
+adopt:['An existing app','move it onto tokens',['scope','prefix'],{scope:'@my-app',prefix:'my'},v=>['# in the app, with a clean tree and its tools on the path',`seihou install ${SM} --module adopt-design-system`,['seihou agent run adopt-design-system','  --var adopt.mode=standalone',`  --var design.scope=${q(v.scope)}`,`  --var design.prefix=${q(v.prefix)}`,'  --var adopt.rehearsal-only=true'].join(' \\\n')],'This is a rehearsal: it changes only documents under docs/design/adoption/. Read them, then run again without the last variable.'],
+skill:['Only the agent skills','in a project you have',['mods'],{},v=>{const m=v.mods.split(/[\s,]+/).filter(Boolean);return ['# in the project',`seihou install ${AS} \\\n  ${m.map(x=>'--module '+q(x)).join(' ')}`,m.map(x=>'seihou run '+q(x)).join('\n')]},'Every module brings the entry skill design and its shared files.']};
+const val={};let goal='ds';
+$('#goals').innerHTML=Object.entries(G).map(([k,g])=>`<label><input type="radio" name="goal" id="goal-${k}" value="${k}"${k===goal?' checked':''}>${g[0]}<span>${g[1]}</span></label>`).join('');
+const show=()=>{const g=G[goal],v={};for(const k of g[2])v[k]=(val[goal]?.[k]??g[3][k]??F[k][1]).trim();$('#out').textContent=g[4](v).join('\n\n');$('#after').textContent=g[5]};
+const fields=()=>{const g=G[goal];$('#fields').innerHTML=g[2].map(k=>`<label for="f-${k}">${F[k][0]}<input id="f-${k}" name="${k}" spellcheck="false" autocapitalize="off" autocomplete="off"${F[k][2]?` aria-describedby="d-${k}"`:''}>${F[k][2]?`<small id="d-${k}">${F[k][2]}</small>`:''}</label>`).join('');for(const k of g[2])$('#f-'+k).value=val[goal]?.[k]??g[3][k]??F[k][1];show()};
+$('#goals').addEventListener('change',e=>{goal=e.target.value;fields()});
+$('#fields').addEventListener('input',e=>{(val[goal]??={})[e.target.name]=e.target.value;show()});
+fields();
+for(const p of $$('pre:not([data-nocopy])')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';b.onclick=async()=>{const c=p.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)};p.append(b)}
+for(const c of $$('.stack tbody td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+const links=$$('nav a'),heads=$$('h2[id]');let tick=0;
+const mark=()=>{tick=0;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;const h=end?heads.at(-1):heads.filter(x=>x.getBoundingClientRect().top<innerHeight*.25).at(-1);for(const a of links)h&&a.hash==='#'+h.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(mark)},{passive:true});mark();
+}
+</script>
+</body>
+</html>
