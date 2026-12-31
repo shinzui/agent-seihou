@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design direction skills</title>
+<meta name="claude:search" content="A guide to two agent skills that settle what an interface should be: one writes product context, briefs and design rules, the other shows variants in the running app. Switch between three versions of a sample page, copy commands and see the difference between a mood and a decision. Light page with diagrams and tables.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* The colors are the starter tokens of the module design-tokens, light scheme. */
+:root{color-scheme:light;--bg:#fff;--surface:#F4F4F5;--card:#FAFAFA;--line:#E4E5E6;--edge:#717377;--ink:#1A1B1C;--dim:#595B5E;--accent:#0159AE;--accent-ink:#014387;--accent-soft:#EDF5FF;--accent-line:#B8D7FE;--ok:#016E30;--ok-soft:#EAF9EC;--ok-line:#B2E3BB;--no:#AC011A;--no-soft:#FFF0EF;--no-line:#FFC3BE;--own:#5E3E01;--own-soft:#FDF2E4;--own-line:#F2CE9D;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.page{display:grid;grid-template-columns:216px minmax(0,1fr);gap:56px;max-width:1200px;margin:auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:40px 0 24px;font-size:14.5px}
+nav b{display:block;margin-bottom:12px}nav a{display:block;padding:5px 10px;margin-left:-10px;border-radius:6px;color:var(--dim);text-decoration:none}
+nav a:hover{background:var(--surface);color:var(--ink)}nav a[aria-current]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+main{padding:40px 0 96px;max-width:900px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:80px 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:36px 0 8px}
+p,li{max-width:70ch;text-wrap:pretty}p{margin:0 0 14px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:5px 0}
+.lead{font-size:19px;line-height:1.5;color:var(--dim)}.small{font-size:14px;color:var(--dim)}
+code{font:.88em var(--mono);background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;margin:12px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+pre code{display:block;background:none;padding:14px 16px;font-size:13.5px;line-height:1.65;overflow-x:auto;overflow-wrap:normal;white-space:pre}
+pre .c{color:var(--dim)}
+@media(min-width:621px){p code,li :not(pre)>code,li>code{white-space:nowrap}li>code.uri{white-space:normal}li pre code{white-space:pre}}
+td code{overflow-wrap:break-word}
+.copy{position:absolute;top:7px;right:7px;font:600 13px var(--sans);min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--edge)}
+pre:has(.copy) code{padding-right:84px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:12px 0 22px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:13.5px;border-bottom:1px solid var(--edge);padding:7px 14px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td:first-child{font-weight:500}td code{font-size:.86em}
+figure{margin:24px 0 32px;padding:20px 20px 16px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;height:auto}figcaption{font-size:14.5px;color:var(--dim);margin-top:14px;max-width:78ch}
+svg text{font:13px var(--sans);fill:var(--ink)}svg .h{font-weight:600;font-size:14px}svg .s{font-size:12.5px}svg .m{font-family:var(--mono);font-size:12px}svg .m.h{font-size:13px}svg .d,svg .l{fill:var(--dim)}svg .l{font-size:12.5px}
+svg .n{fill:#fff;stroke:#9FA1A4}svg .q{fill:var(--surface);stroke:var(--line)}svg .p{fill:var(--accent-soft);stroke:#59A3FF}svg .y{fill:var(--own-soft);stroke:#CF9437}svg .g{fill:var(--ok-soft);stroke:#60B775}svg .r{fill:var(--no-soft);stroke:#F5736C}svg .z{fill:var(--card);stroke:var(--line)}
+svg path{fill:none;stroke-width:1.5}svg .a{stroke:#595B5E}svg .u{stroke:var(--accent)}svg .ok{stroke:var(--ok)}svg .no{stroke:var(--no)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.seed{background:var(--own-soft);color:var(--own)}.man{background:var(--accent-soft);color:var(--accent-ink)}.gen{background:var(--surface);color:var(--dim)}.yes{background:var(--ok-soft);color:#025423}.part{background:var(--own-soft);color:var(--own)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:14px 0}.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font:600 13.5px/26px var(--sans);text-align:center}
+.steps>li pre{margin:8px 0}
+.note{background:var(--surface);border-radius:10px;padding:14px 18px;margin:18px 0}.note p:last-child{margin:0}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}details>:last-child{margin-bottom:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.split pre{margin:6px 0 0}.split{margin-bottom:20px}.split h4{margin:0;font-size:14.5px}
+@media(max-width:900px){.page{display:block}nav{position:sticky;top:0;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:#fff;border-bottom:1px solid var(--line);z-index:5}nav b{display:none}nav a{flex:none;margin:0;padding:9px 11px}main{padding-top:28px}html{scroll-padding-top:68px}}
+@media(max-width:620px){.page{padding-inline:16px}.split{grid-template-columns:minmax(0,1fr)}h2{margin-top:60px}pre:has(.copy) code{padding:50px 14px 14px}figure,.demo{padding:14px}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim);font-size:13.5px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{nav,.copy{display:none}.page{display:block}figure,pre,tr{break-inside:avoid}}
+h2 code,h3 code{font-weight:600;background:none;padding:0}
+.demo{border:1px solid var(--line);border-radius:14px;padding:22px;margin:24px 0 32px}
+.demo>:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;font-size:14.5px;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0}.seg label:hover{border-color:var(--edge)}
+.seg label:has(:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.seg label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:600 15px var(--sans);min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}.btn:hover{background:var(--surface)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}.btn.go:hover{background:var(--accent-ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer;font-size:15px;line-height:1.45}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.check b{display:block}.check span span{color:var(--dim);font-size:14px}
+.out{border-radius:10px;padding:14px 18px;background:var(--surface);margin:0 0 16px}.out.ok{background:var(--ok-soft)}.out.no{background:var(--no-soft)}.out p{margin:0}.out b{display:block;font-size:17px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent)}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.screen{border:1px solid var(--line);border-radius:12px;padding:20px;min-height:290px;margin-bottom:14px}.screen h4{margin:0 0 12px;font-size:20px;line-height:1.25}
+.ls{border-top:1px solid var(--line)}.ls p{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 80px;gap:12px;align-items:center;margin:0;padding:12px 0;border-bottom:1px solid var(--line);max-width:none}.n{font-variant-numeric:tabular-nums;text-align:right}
+.dense p{padding:6px 0;font-size:14.5px}.dense .hd{font-weight:600;color:var(--dim)}
+.sums{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:18px}.sums p{margin:0;color:var(--dim)}.sums b{display:block;color:var(--ink);font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+.cta span{display:inline-block;background:var(--accent);color:#fff;font-weight:600;border-radius:9px;padding:9px 16px}
+.xb{display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;margin:0 auto 18px;padding:4px;border:1px solid var(--edge);border-radius:8px}
+.xb button{min-height:40px;padding:4px 14px;border:0;border-radius:5px;background:#EFEFEF;color:#000;font:14px var(--sans);cursor:pointer}.xb button[aria-pressed=true]{background:#000;color:#fff}
+kbd{font:.88em var(--mono);border:1px solid var(--edge);border-radius:4px;padding:1px 6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#595B5E"/></marker>
+<marker id="ah-u" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#0159AE"/></marker>
+<marker id="ah-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#016E30"/></marker>
+<marker id="ah-no" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#AC011A"/></marker>
+</defs></svg>
+<div class="page">
+<nav aria-label="Sections"><b>Design direction skills</b>
+<a href="#see">Compare directions</a><a href="#which">Which one to use</a><a href="#brief">design-brief</a><a href="#explore">design-explore</a><a href="#files">What to keep in which file</a><a href="#get">Install and change</a></nav>
+<main id="main">
+<h1>Design direction skills</h1>
+<p class="lead"><code>design-brief</code> decides what an interface should be and writes it down, so that every later session starts from the same answer. <code>design-explore</code> shows you alternatives in the running app when words will not settle it.</p>
+
+<h2 id="see">Compare directions in place</h2>
+<p>This is what <code>design-explore</code> gives you: the real page, with a bar that swaps one version for another. All three change one thing only, here the structure. Click a name, or focus the bar and use the left and right arrow keys.</p>
+<div class="demo"><div class="screen" id="screen" aria-live="polite"><div data-v="original"><h4>Invoices</h4><div class="ls"><p><span>Harbor Studio</span><span class="small">Overdue</span><span class="n">1,289.50</span></p><p><span>Northwind</span><span class="small">Due 14 Jan</span><span class="n">640.00</span></p><p><span>Atlas Print</span><span class="small">Paid</span><span class="n">215.00</span></p></div></div>
+<div data-v="table first" hidden><h4>Invoices</h4><div class="ls dense"><p class="hd"><span>Customer</span><span>Status</span><span class="n">Amount</span></p><p><span>Harbor Studio</span><span class="small">Overdue</span><span class="n">1,289.50</span></p><p><span>Northwind</span><span class="small">Due 14 Jan</span><span class="n">640.00</span></p><p><span>Atlas Print</span><span class="small">Paid</span><span class="n">215.00</span></p></div></div>
+<div data-v="summary first" hidden><h4>Invoices</h4><div class="sums"><p><b>1,289.50</b>overdue</p><p><b>640.00</b>due next</p></div><div class="ls"><p><span>Harbor Studio</span><span class="small">Overdue</span><span class="n">1,289.50</span></p><p><span>Northwind</span><span class="small">Due 14 Jan</span><span class="n">640.00</span></p><p><span>Atlas Print</span><span class="small">Paid</span><span class="n">215.00</span></p></div></div>
+<div data-v="next action first" hidden><h4>Harbor Studio is 12 days overdue</h4><p>1,289.50 was due on 19 December.</p><p class="cta"><span>Send reminder</span></p><div class="ls"><p><span>Harbor Studio</span><span class="small">Overdue</span><span class="n">1,289.50</span></p><p><span>Northwind</span><span class="small">Due 14 Jan</span><span class="n">640.00</span></p><p><span>Atlas Print</span><span class="small">Paid</span><span class="n">215.00</span></p></div></div></div>
+<div class="xb" role="group" aria-label="Design variants" id="xb"><button type="button" aria-pressed="false">table first</button><button type="button" aria-pressed="false">summary first</button><button type="button" aria-pressed="false">next action first</button></div>
+<div class="out" id="tr"><b></b><p></p></div></div>
+<p>The agent describes what each version gains and gives up, and names no favorite unless you ask.</p>
+
+<h2 id="which">Which one to use</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>You want to</th><th>Say</th></tr></thead><tbody><tr><td>Set up a project’s context, once</td><td><code>/design-brief init</code></td></tr><tr><td>Start a new screen</td><td><code>/design-brief brief overdue invoices</code></td></tr><tr><td>Write down the system you already have</td><td><code>/design-brief document</code></td></tr><tr><td>Make a correction stick</td><td><code>/design-brief learn</code></td></tr><tr><td>See three versions of a screen</td><td><code>/design-explore variants the invoice list</code></td></tr><tr><td>Learn how others solved it</td><td><code>/design-explore research undo for bulk actions</code></td></tr><tr><td>Finish an exploration</td><td><code>/design-explore keep summary first</code> or <code>discard</code></td></tr></tbody></table></div>
+<p>A change inside an existing screen needs neither. Only you can start <code>design-explore</code>; an agent never does so alone, because it writes throwaway code.</p>
+
+<h2 id="brief">How <code>design-brief</code> works</h2>
+<figure id="fig-modes"><div class="scroll" tabindex="0" role="group" aria-label="The four modes of design-brief and the file each one writes"><svg viewBox="0 0 860 250" style="min-width:688px" role="img" aria-label="The four modes of design-brief and the file each one writes"><text class="l" x="8" y="18" text-anchor="start">What you have</text><text class="l" x="300" y="18" text-anchor="start">Mode of design-brief</text><text class="l" x="596" y="18" text-anchor="start">What it writes</text><g class="b"><rect class="y" x="8" y="30" width="232" height="46" rx="8"/><text class="h" x="20" y="58.0">A product, no context</text></g><path class="a" d="M240 53 H296" marker-end="url(#ah)"/><g class="b"><rect class="p" x="300" y="30" width="236" height="46" rx="8"/><text class="h m" x="312" y="58.0">init</text></g><path class="a" d="M536 53 H592" marker-end="url(#ah)"/><g class="b"><rect class="n" x="596" y="30" width="256" height="46" rx="8"/><text class="h m" x="608" y="58.0">PRODUCT.md</text></g><g class="b"><rect class="y" x="8" y="86" width="232" height="46" rx="8"/><text class="h" x="20" y="114.0">A new screen</text></g><path class="a" d="M240 109 H296" marker-end="url(#ah)"/><g class="b"><rect class="p" x="300" y="86" width="236" height="46" rx="8"/><text class="h m" x="312" y="114.0">brief</text></g><path class="a" d="M536 109 H592" marker-end="url(#ah)"/><g class="b"><rect class="n" x="596" y="86" width="256" height="46" rx="8"/><text class="h m" x="608" y="114.0">docs/design/briefs/*.md</text></g><g class="b"><rect class="y" x="8" y="142" width="232" height="46" rx="8"/><text class="h" x="20" y="170.0">A system in the code</text></g><path class="a" d="M240 165 H296" marker-end="url(#ah)"/><g class="b"><rect class="p" x="300" y="142" width="236" height="46" rx="8"/><text class="h m" x="312" y="170.0">document</text></g><path class="a" d="M536 165 H592" marker-end="url(#ah)"/><g class="b"><rect class="n" x="596" y="142" width="256" height="46" rx="8"/><text class="h m" x="608" y="170.0">DESIGN.md</text></g><g class="b"><rect class="y" x="8" y="198" width="232" height="46" rx="8"/><text class="h" x="20" y="226.0">A correction to keep</text></g><path class="a" d="M240 221 H296" marker-end="url(#ah)"/><g class="b"><rect class="p" x="300" y="198" width="236" height="46" rx="8"/><text class="h m" x="312" y="226.0">learn</text></g><path class="a" d="M536 221 H592" marker-end="url(#ah)"/><g class="b"><rect class="n" x="596" y="198" width="256" height="46" rx="8"/><text class="h m" x="608" y="226.0">a rule in DESIGN.md</text></g></svg></div><figcaption>Each mode writes one file. Every other design skill reads these files before it does anything.</figcaption></figure>
+<p>It reads the repository first and asks only what the files leave open, at most three questions in a reply. It never asks for a color or a typeface. Anything nobody could answer goes under Open questions in the file.</p>
+<h3>A brief is a set of decisions</h3>
+<p>The heart of a brief is a direction of about 150 words in six blocks. A mood tells a builder nothing. A decision can be followed and checked:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Block</th><th>A mood</th><th>A decision</th></tr></thead><tbody><tr><td>Thesis</td><td>A clean, modern invoice page</td><td>The page exists to get overdue invoices paid, so the oldest one leads</td></tr><tr><td>First view</td><td>A strong hero area</td><td>The number overdue, and the oldest invoice with its reminder button</td></tr><tr><td>Structure</td><td>Well organized</td><td>Overdue, then due this month, then paid; paid is collapsed</td></tr><tr><td>System</td><td>Consistent with our brand</td><td><code>Table</code>, <code>Badge</code> and one primary <code>Button</code>; nothing new</td></tr><tr><td>States</td><td>Friendly empty state</td><td>With nothing overdue, say so and show what is due next</td></tr><tr><td>Avoid</td><td>Clutter</td><td>No charts: the accountant acts on rows, not trends</td></tr></tbody></table></div>
+<p>A brief starts as <em>proposed</em>. Read it, correct it, and say that it is confirmed; the agent never does that for you. Then build from it:</p>
+<pre><code>The brief for overdue invoices is confirmed. Build it with the design skill.</code></pre>
+
+<h3>Teach it your taste</h3>
+<p>When you correct something that should hold everywhere, say <code>/design-brief learn</code>. The agent turns the correction into a rule at the right level:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Too narrow</th><th>Right</th><th>Too broad</th></tr></thead><tbody><tr><td>The cancel button in the invite dialog is quiet</td><td>Cancel actions use the quiet button variant</td><td>All buttons are quiet</td></tr></tbody></table></div>
+<p>It then finds the strongest place for it. A rule the linter can enforce is proposed for <code>design-system.lint.json</code>. One that is true of every project is proposed for the shared skill. The rest go in <code>DESIGN.md</code> with your own words beside them:</p>
+<pre data-nocopy><code>**Quiet cancel.** A cancel action uses the quiet button variant, so that it never
+reads as the recommended path.
+&lt;!-- "Cancel is always the quiet variant" (user, 2026-01-31) --&gt;</code></pre>
+<p>Nothing is written until you have seen the list and said which rules to keep.</p>
+
+<h2 id="explore">How <code>design-explore</code> works</h2>
+<ol class="steps">
+<li><strong>Name one axis.</strong> Structure, density, emphasis, typography or voice. If everything differs, nobody can say what they are reacting to.</li>
+<li><strong>Build three real versions.</strong> Each works, uses your tokens and components, and has a name such as “summary first”.</li>
+<li><strong>Compare them in the page.</strong> The address keeps your choice in <code>?__variant=</code>, so you can send a link to someone running the same code. Press <kbd>H</kbd> to hide the bar.</li>
+<li><strong>Keep one or none.</strong> <code>keep</code> moves the version into the real page and removes the rest. <code>discard</code> leaves the page as it was.</li></ol>
+<p>The code sits in an <code>__explore__</code> directory that Git ignores in your checkout. It appears only in development and is never committed.</p>
+<h3>Research with evidence</h3>
+<p>Research answers one question from four to six references, and labels how each fact was found. What the agent merely remembers is a lead, never a finding.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Label</th><th>Means</th></tr></thead><tbody><tr><td>Measured</td><td>Read from a running page</td></tr><tr><td>Read in source</td><td>Read in the code, with the file named</td></tr><tr><td>Documented</td><td>Stated in an official document, with its address</td></tr><tr><td>Seen</td><td>Observed in a screenshot or recording</td></tr><tr><td>Recalled</td><td>From memory; a lead to check</td></tr></tbody></table></div>
+<p>It ends with one recommendation in your tokens and components, and says what that gives up.</p>
+
+<h2 id="files">What to keep in which file</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>File</th><th>Holds</th><th>Does not hold</th></tr></thead><tbody><tr><td><code>PRODUCT.md</code></td><td>Who uses it, why, and what it promises</td><td>Any visual decision</td></tr><tr><td><code>DESIGN.md</code></td><td>Lasting visual rules with reasons, and where things live</td><td>Token values, which are in <code>TOKENS.md</code></td></tr><tr><td><code>docs/design/briefs/</code></td><td>One screen: its kind, content, states and direction</td><td>Rules for other screens</td></tr></tbody></table></div>
+<p>Commit all three. They are ordinary Markdown, and you can edit them by hand. An empty template is worse than no file, because the next reader trusts it.</p>
+<p>In an app that uses another repository’s design system, <code>DESIGN.md</code> is short. It names that system and records only what it leaves open.</p>
+
+<h2 id="get">Install and change</h2>
+<p><code>design-system</code>, <code>web-app</code>, <code>landing-page</code> and <code>personal-site</code> include both skills. Add them to a <code>web-app-consumer</code> project or any other:</p>
+<pre><code>seihou install https://github.com/shinzui/agent-seihou.git --module design-direction
+seihou run design-direction</code></pre>
+<p>The rules live in <code>modules/design-direction/files/</code>. The shape of the context files is defined once, in <code>modules/design-skills/files/design/CONTEXT.md</code>.</p>
+<h3>Companion guides</h3><p>These are published in the same collection, next to the Design toolkit handbook, which covers projects, tokens, the gate and updates.</p><div class="scroll"><table class="stack"><thead><tr><th>Guide</th><th>Skills</th><th>In the repository</th></tr></thead><tbody><tr><td>Core design skills</td><td><code>design</code>, <code>design-craft</code> and <code>design-a11y</code></td><td><code>modules/design-skills/guide.html</code></td></tr><tr><td>Motion design skill</td><td><code>design-motion</code></td><td><code>modules/design-motion/guide.html</code></td></tr><tr><td>Design review skills</td><td><code>design-review</code> and <code>design-stress</code></td><td><code>modules/design-review/guide.html</code></td></tr><tr><td>Design system skill</td><td><code>design-system</code></td><td><code>modules/design-system-skills/guide.html</code></td></tr></tbody></table></div>
+</main></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+for(const p of $$('pre:not([data-nocopy])')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';b.onclick=async()=>{const c=p.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent=document.execCommand('copy')?'Copied':'Selected'}setTimeout(()=>b.textContent='Copy',1600)};p.append(b)}
+for(const c of $$('.stack tbody td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+const links=$$('nav a'),heads=$$('h2[id]');let tick=0;
+const mark=()=>{tick=0;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;const h=end?heads.at(-1):heads.filter(x=>x.getBoundingClientRect().top<innerHeight*.25).at(-1);for(const a of links)h&&a.hash==='#'+h.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(mark)},{passive:true});mark();
+
+const say={original:['The page as it is','A plain list in date order. Nothing tells the accountant where to begin.'],'table first':['table first','Gains: more rows in view, easy to compare. Gives up: no hint of what matters most.'],'summary first':['summary first','Gains: the state of things at a glance. Gives up: height, and the totals are not something to act on.'],'next action first':['next action first','Gains: the morning’s first task is one click away. Gives up: the rest of the list waits below.']};
+const bs=$$('#xb button');let cur='original';
+const choose=n=>{cur=n;for(const v of $$('#screen>[data-v]'))v.hidden=v.dataset.v!==n;for(const b of bs)b.setAttribute('aria-pressed',b.textContent===n);const o=$('#tr');o.children[0].textContent=say[n][0];o.children[1].textContent=say[n][1]};
+for(const b of bs)b.onclick=()=>choose(b.textContent===cur?'original':b.textContent);
+$('#xb').onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const i=bs.findIndex(b=>b.textContent===cur),t=bs[(i<0?(d>0?0:bs.length-1):i+d+bs.length)%bs.length];choose(t.textContent);t.focus()};
+choose('summary first');
+}
+</script>
+</body>
+</html>

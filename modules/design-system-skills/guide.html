@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system skill</title>
+<meta name="claude:search" content="A guide to the agent skill that changes and shares a design system. Move a color role along its palette and see the contrast gate pass or fail, then read how tokens, components, releases and updates work, with commands to copy. Light page with a live demonstration, diagrams and tables.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* The colors are the starter tokens of the module design-tokens, light scheme. */
+:root{color-scheme:light;--bg:#fff;--surface:#F4F4F5;--card:#FAFAFA;--line:#E4E5E6;--edge:#717377;--ink:#1A1B1C;--dim:#595B5E;--accent:#0159AE;--accent-ink:#014387;--accent-soft:#EDF5FF;--accent-line:#B8D7FE;--ok:#016E30;--ok-soft:#EAF9EC;--ok-line:#B2E3BB;--no:#AC011A;--no-soft:#FFF0EF;--no-line:#FFC3BE;--own:#5E3E01;--own-soft:#FDF2E4;--own-line:#F2CE9D;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.page{display:grid;grid-template-columns:216px minmax(0,1fr);gap:56px;max-width:1200px;margin:auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:40px 0 24px;font-size:14.5px}
+nav b{display:block;margin-bottom:12px}nav a{display:block;padding:5px 10px;margin-left:-10px;border-radius:6px;color:var(--dim);text-decoration:none}
+nav a:hover{background:var(--surface);color:var(--ink)}nav a[aria-current]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+main{padding:40px 0 96px;max-width:900px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:80px 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:36px 0 8px}
+p,li{max-width:70ch;text-wrap:pretty}p{margin:0 0 14px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:5px 0}
+.lead{font-size:19px;line-height:1.5;color:var(--dim)}.small{font-size:14px;color:var(--dim)}
+code{font:.88em var(--mono);background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;margin:12px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+pre code{display:block;background:none;padding:14px 16px;font-size:13.5px;line-height:1.65;overflow-x:auto;overflow-wrap:normal;white-space:pre}
+pre .c{color:var(--dim)}
+@media(min-width:621px){p code,li :not(pre)>code,li>code{white-space:nowrap}li>code.uri{white-space:normal}li pre code{white-space:pre}}
+td code{overflow-wrap:break-word}
+.copy{position:absolute;top:7px;right:7px;font:600 13px var(--sans);min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--edge)}
+pre:has(.copy) code{padding-right:84px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:12px 0 22px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:13.5px;border-bottom:1px solid var(--edge);padding:7px 14px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td:first-child{font-weight:500}td code{font-size:.86em}
+figure{margin:24px 0 32px;padding:20px 20px 16px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;height:auto}figcaption{font-size:14.5px;color:var(--dim);margin-top:14px;max-width:78ch}
+svg text{font:13px var(--sans);fill:var(--ink)}svg .h{font-weight:600;font-size:14px}svg .s{font-size:12.5px}svg .m{font-family:var(--mono);font-size:12px}svg .m.h{font-size:13px}svg .d,svg .l{fill:var(--dim)}svg .l{font-size:12.5px}
+svg .n{fill:#fff;stroke:#9FA1A4}svg .q{fill:var(--surface);stroke:var(--line)}svg .p{fill:var(--accent-soft);stroke:#59A3FF}svg .y{fill:var(--own-soft);stroke:#CF9437}svg .g{fill:var(--ok-soft);stroke:#60B775}svg .r{fill:var(--no-soft);stroke:#F5736C}svg .z{fill:var(--card);stroke:var(--line)}
+svg path{fill:none;stroke-width:1.5}svg .a{stroke:#595B5E}svg .u{stroke:var(--accent)}svg .ok{stroke:var(--ok)}svg .no{stroke:var(--no)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.seed{background:var(--own-soft);color:var(--own)}.man{background:var(--accent-soft);color:var(--accent-ink)}.gen{background:var(--surface);color:var(--dim)}.yes{background:var(--ok-soft);color:#025423}.part{background:var(--own-soft);color:var(--own)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:14px 0}.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font:600 13.5px/26px var(--sans);text-align:center}
+.steps>li pre{margin:8px 0}
+.note{background:var(--surface);border-radius:10px;padding:14px 18px;margin:18px 0}.note p:last-child{margin:0}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}details>:last-child{margin-bottom:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.split pre{margin:6px 0 0}.split{margin-bottom:20px}.split h4{margin:0;font-size:14.5px}
+@media(max-width:900px){.page{display:block}nav{position:sticky;top:0;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:#fff;border-bottom:1px solid var(--line);z-index:5}nav b{display:none}nav a{flex:none;margin:0;padding:9px 11px}main{padding-top:28px}html{scroll-padding-top:68px}}
+@media(max-width:620px){.page{padding-inline:16px}.split{grid-template-columns:minmax(0,1fr)}h2{margin-top:60px}pre:has(.copy) code{padding:50px 14px 14px}figure,.demo{padding:14px}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim);font-size:13.5px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{nav,.copy{display:none}.page{display:block}figure,pre,tr{break-inside:avoid}}
+h2 code,h3 code{font-weight:600;background:none;padding:0}
+.demo{border:1px solid var(--line);border-radius:14px;padding:22px;margin:24px 0 32px}
+.demo>:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;font-size:14.5px;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0}.seg label:hover{border-color:var(--edge)}
+.seg label:has(:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.seg label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:600 15px var(--sans);min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}.btn:hover{background:var(--surface)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}.btn.go:hover{background:var(--accent-ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer;font-size:15px;line-height:1.45}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.check b{display:block}.check span span{color:var(--dim);font-size:14px}
+.out{border-radius:10px;padding:14px 18px;background:var(--surface);margin:0 0 16px}.out.ok{background:var(--ok-soft)}.out.no{background:var(--no-soft)}.out p{margin:0}.out b{display:block;font-size:17px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent)}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.pv p{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:13px 16px;font-size:16px;max-width:none}.pv p:first-child{border-radius:10px 10px 0 0}.pv p:last-child{border-radius:0 0 10px 10px}.pv span{font:600 14px var(--mono)}
+.pv{border:1px solid var(--line);border-radius:11px;margin-bottom:18px}#res p{white-space:pre-line;font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#595B5E"/></marker>
+<marker id="ah-u" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#0159AE"/></marker>
+<marker id="ah-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#016E30"/></marker>
+<marker id="ah-no" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#AC011A"/></marker>
+</defs></svg>
+<div class="page">
+<nav aria-label="Sections"><b>Design system skill</b>
+<a href="#gate">Pass the gate</a><a href="#ask">Ask for work</a><a href="#tokens">Tokens: do we need a new one?</a><a href="#component">Components: eleven steps</a><a href="#release">Release from a design system</a><a href="#consume">Update an app that uses it</a><a href="#never">What it never does</a><a href="#get">Install and change</a></nav>
+<main id="main">
+<h1>Design system skill</h1>
+<p class="lead"><code>design-system</code> adds and changes tokens and components, releases them, and brings them into the apps that use them. Use it whenever an interface needs something that does not exist yet.</p>
+
+<h2 id="gate">Pass the contrast gate</h2>
+<p>A role points at one palette step in each color scheme. Move the steps, and see what the token build would say. These are the starter palette and its real pairings.</p>
+<div class="demo" id="g">
+<fieldset><legend>Role</legend><div class="seg"><label><input type="radio" name="r" id="r-muted-foreground" value="muted-foreground" checked>muted-foreground</label><label><input type="radio" name="r" id="r-primary-text" value="primary-text">primary-text</label></div></fieldset>
+<div class="two"><div><label for="l" class="small"><strong>Light scheme: <span id="lv"></span></strong></label><input type="range" id="l" min="0" max="10" step="1"><div class="pv" id="pl"></div></div>
+<div><label for="d" class="small"><strong>Dark scheme: <span id="dv"></span></strong></label><input type="range" id="d" min="0" max="10" step="1"><div class="pv" id="pd"></div></div></div>
+<div class="out" id="res" role="status"><b></b><p></p></div><button class="btn" type="button" id="reset">Back to the starter values</button></div>
+<p>When a color fails, the agent moves the role to the next step that passes. It never lowers the threshold, removes the pair or leaves out a scheme. If your request cannot be met, it does the closest thing that passes and tells you both ratios.</p>
+
+<h2 id="ask">Ask for work</h2>
+<p>What the skill does depends on the repository it is in. It finds that out by itself.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Repository</th><th>How you know</th><th>What you can ask for</th></tr></thead><tbody><tr><td>Design system</td><td>It has <code>tokens/</code> and <code>scripts/registry/</code></td><td>Tokens, components, releases</td></tr><tr><td>App with its own design</td><td>It has <code>tokens/</code> only</td><td>Tokens, components</td></tr><tr><td>App that uses a system</td><td>It has <code>vendor/&lt;prefix&gt;.source.json</code></td><td>Updates, and requests to the system</td></tr></tbody></table></div>
+<div class="scroll"><table class="stack"><thead><tr><th>You want to</th><th>Say</th></tr></thead><tbody><tr><td>Change or add a color</td><td><code>/design-system tokens a background for rows being edited</code></td></tr><tr><td>Apply a brand color</td><td><code>/design-system tokens make #3b5bdb the accent</code></td></tr><tr><td>Add a component</td><td><code>/design-system component switch</code></td></tr><tr><td>Refresh one from upstream</td><td><code>/design-system component refresh the select</code></td></tr><tr><td>Publish what changed</td><td><code>/design-system release</code></td></tr><tr><td>Take the latest version in an app</td><td><code>/design-system consume take the update</code></td></tr><tr><td>Get something the system lacks</td><td><code>/design-system consume we need a “paused” status</code></td></tr></tbody></table></div>
+<p>It writes files and runs the builds. It commits, tags and pushes nothing unless you ask.</p>
+
+<h2 id="tokens">Tokens: do we need a new one?</h2>
+<figure id="fig-rungs"><div class="scroll" tabindex="0" role="group" aria-label="Four ways to meet a need, tried in order"><svg viewBox="0 0 860 176" style="min-width:688px" role="img" aria-label="Four ways to meet a need, tried in order"><g class="b"><rect class="g" x="8" y="20" width="196" height="92" rx="8"/><text class="h" x="20" y="53.0">1. Use a role</text><text class="s" x="20" y="71.0">a selected row is</text><text class="s" x="20" y="89.0">already accent</text></g><path class="a" d="M204 66 H220" marker-end="url(#ah)"/><g class="b"><rect class="n" x="224" y="20" width="196" height="92" rx="8"/><text class="h" x="236" y="53.0">2. Add a role</text><text class="s" x="236" y="71.0">the job is new,</text><text class="s" x="236" y="89.0">the color is not</text></g><path class="a" d="M420 66 H436" marker-end="url(#ah)"/><g class="b"><rect class="n" x="440" y="20" width="196" height="92" rx="8"/><text class="h" x="452" y="53.0">3. Add a step or ramp</text><text class="s" x="452" y="71.0">the color itself</text><text class="s" x="452" y="89.0">is new</text></g><path class="a" d="M636 66 H652" marker-end="url(#ah)"/><g class="b"><rect class="n" x="656" y="20" width="196" height="92" rx="8"/><text class="h" x="668" y="53.0">4. Add a domain name</text><text class="s" x="668" y="71.0">a product concept that</text><text class="s" x="668" y="89.0">points at a tone</text></g><text class="l" x="8" y="146" text-anchor="start">cheapest: nothing to maintain</text><text class="l" x="852" y="146" text-anchor="end">only when the first three do not fit</text><path class="a" d="M8 158 H852" marker-end="url(#ah)"/></svg></div><figcaption>The report names the rung it took, and says why the one before did not fit.</figcaption></figure>
+<p>A value is never added only to match a mockup. The agent uses the nearest existing one, and asks when that moves a length by more than two pixels or a color to another step.</p>
+<ul><li>A role is named for its job: <code>warning</code>, not <code>amber</code>.</li><li><code>primary</code> is a fill. Text in that color is <code>primary-text</code>.</li><li>A brand color goes in unchanged. If text on it cannot be read, fills that carry text use the next darker step, and the agent says so.</li><li>The dark scheme is not the light one reversed. Every pair is measured again.</li></ul>
+<p>Check any time without writing a file:</p>
+<pre><code>bun run tokens:report          <span class="c"># every pair, required and measured</span>
+bun run tokens:build --check   <span class="c"># is the output current?</span></code></pre>
+
+<h2 id="component">Components: eleven steps</h2>
+<p>A stock component is a good start and not a finished one. This is what happens between “add the switch” and done:</p>
+<ol class="steps"><li><strong>Decide.</strong> An existing component or variant that fits ends the work here.</li><li><strong>Fetch.</strong> The stock file comes from shadcn’s React Aria base, from a clean Git tree.</li><li><strong>Correct.</strong> Known defects of the stock files are repaired, such as <code>transition-all</code> or a faint focus ring.</li><li><strong>Conform.</strong> Colors become roles, and class strings become literals the linter can read.</li><li><strong>Pair.</strong> Every text and fill it paints, in every state, is declared and measured.</li><li><strong>Examples.</strong> One for each state, and at least one of hostile content.</li><li><strong>Test.</strong> It is found by its role and its accessible name.</li><li><strong>Contract.</strong> A component that shows a status takes its color only from <code>tone</code> and <code>emphasis</code>.</li><li><strong>Publish.</strong> The registry entry is derived from the file. There is no list to edit.</li><li><strong>Header.</strong> A comment names the origin, the date and every correction.</li><li><strong>Verify.</strong> <code>just check</code>, and a table of 13 checks with a result in every row.</li></ol>
+<p>Expect the header in every finished file. It is how a later refresh knows which corrections to keep:</p>
+<pre data-nocopy><code>// Origin: shadcn aria-nova "switch", fetched 2026-01-31 with shadcn 4.24.1.
+// Corrections: cn-import, transition-all, dark-utilities, switch-label-in-track.</code></pre>
+<h3>Corrections you will meet often</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Stock file</th><th>Corrected</th></tr></thead><tbody><tr><td><code>cn-import</code></td><td>Imports <code>cn</code> from the npm package, which drops your text sizes</td><td>Imports it from <code>&lt;scope&gt;/ui/lib/utils</code></td></tr><tr><td><code>dark-utilities</code></td><td><code>dark:bg-input/30</code>, never measured</td><td>Removed; the role has a value for each scheme</td></tr><tr><td><code>primary-text</code></td><td><code>text-primary</code> on a link, too dark on a dark page</td><td><code>text-primary-text</code></td></tr><tr><td><code>faint-focus</code></td><td>A focus ring at half strength</td><td>The full ring from <code>base.css</code></td></tr><tr><td><code>transition-all</code></td><td>Animates everything</td><td>Names what changes</td></tr></tbody></table></div>
+<p>The full list is <code>CORRECTIONS.md</code>, beside the skill.</p>
+
+<h2 id="release">Release from a design system</h2>
+<ol class="steps">
+<li><strong>Raise the token version</strong> in <code>packages/tokens/package.json</code> if tokens changed, then record it. A change to components alone needs no version.
+<div class="scroll"><table class="stack"><thead><tr><th>Change, below 1.0</th><th>Step</th></tr></thead><tbody><tr><td>A token, role or export added, removed or renamed</td><td>Minor</td></tr><tr><td>A value or a pairing</td><td>Patch</td></tr></tbody></table></div></li>
+<li><strong>Prove the registry.</strong> Every item is installed into a scratch project and type-checked. This needs the network.
+<pre><code>bun run tokens:release
+bun run registry:build
+bun run registry:check
+just check</code></pre></li>
+<li><strong>Commit.</strong> Apps install from a commit, so a release is not finished before it. The agent asks first.</li></ol>
+
+<h2 id="consume">Update an app that uses it</h2>
+<p>The skill starts from a clean tree, looks for local edits that the update would overwrite, runs the sync, corrects your code where a name changed, and sums up what arrived. By hand:</p>
+<pre><code>bun run design-system:sync
+just check</code></pre>
+<h3>When the sync refuses</h3>
+<p>Nothing in your app was changed. The message says why:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Reason</th><th>What to do</th></tr></thead><tbody><tr><td>The system has uncommitted changes</td><td>Commit them there</td></tr><tr><td>Tokens changed under the same version</td><td>Raise the version there, run <code>bun run tokens:release</code>, commit</td></tr><tr><td>Its packages are not installed</td><td>Run <code>bun install</code> in that checkout</td></tr><tr><td>It is not at the commit your record asks for</td><td>Check that commit out there, or change <code>origin.ref</code></td></tr><tr><td>A component needs one you do not have</td><td>Repeat with the <code>--add</code> it names</td></tr></tbody></table></div>
+<h3>When the system lacks something</h3>
+<p>The app never builds its own tone or overrides a component. The agent composes what the screen needs from what exists, and writes a request you can pass on:</p>
+<pre><code>**Request to** mori://acme/design-system
+- **Surface and job**: the subscriptions list, where support sees who has paused
+- **Nearest existing**: the neutral Badge, which reads as “no status”
+- **Proposed**: a domain name “paused” that points at the info tone
+- **Evidence**: apps/web/src/routes/subscriptions.tsx:48, a neutral Badge with a pause icon</code></pre>
+
+<h2 id="never">What it never does</h2>
+<ul><li>Edit a generated file. It changes the source and rebuilds.</li><li>Edit a file that a module owns. It proposes the change upstream.</li><li>Weaken a check to make it pass. An exception needs your approval, with the reason beside it.</li><li>Copy files by hand to get past a refused sync.</li></ul>
+
+<h2 id="get">Install and change</h2>
+<p>Every design recipe includes this skill. To add it to another project that has tokens or uses a system:</p>
+<pre><code>seihou install https://github.com/shinzui/agent-seihou.git --module design-system-skills
+seihou run design-system-skills</code></pre>
+<p>The rules live in <code>modules/design-system-skills/files/design-system/</code>, one file for each mode. If you find a new defect in a stock component, add it to <code>CORRECTIONS.md</code> there, so that every project gets the repair.</p>
+<h3>Companion guides</h3><p>These are published in the same collection, next to the Design toolkit handbook, which covers projects, tokens, the gate and updates.</p><div class="scroll"><table class="stack"><thead><tr><th>Guide</th><th>Skills</th><th>In the repository</th></tr></thead><tbody><tr><td>Core design skills</td><td><code>design</code>, <code>design-craft</code> and <code>design-a11y</code></td><td><code>modules/design-skills/guide.html</code></td></tr><tr><td>Motion design skill</td><td><code>design-motion</code></td><td><code>modules/design-motion/guide.html</code></td></tr><tr><td>Design review skills</td><td><code>design-review</code> and <code>design-stress</code></td><td><code>modules/design-review/guide.html</code></td></tr><tr><td>Design direction skills</td><td><code>design-brief</code> and <code>design-explore</code></td><td><code>modules/design-direction/guide.html</code></td></tr></tbody></table></div>
+</main></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+for(const p of $$('pre:not([data-nocopy])')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';b.onclick=async()=>{const c=p.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent=document.execCommand('copy')?'Copied':'Selected'}setTimeout(()=>b.textContent='Copy',1600)};p.append(b)}
+for(const c of $$('.stack tbody td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+const links=$$('nav a'),heads=$$('h2[id]');let tick=0;
+const mark=()=>{tick=0;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;const h=end?heads.at(-1):heads.filter(x=>x.getBoundingClientRect().top<innerHeight*.25).at(-1);for(const a of links)h&&a.hash==='#'+h.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(mark)},{passive:true});mark();
+
+const ramp={"neutral": {"50": "#FAFAFA", "100": "#F4F4F5", "200": "#E4E5E6", "300": "#D3D4D6", "400": "#9FA1A4", "500": "#717377", "600": "#595B5E", "700": "#434548", "800": "#2C2E30", "900": "#1A1B1C", "950": "#0A0B0C"}, "accent": {"50": "#F7FAFE", "100": "#EDF5FF", "200": "#D5E7FF", "300": "#B8D7FE", "400": "#59A3FF", "500": "#0071DB", "600": "#0159AE", "700": "#014387", "800": "#012D5D", "900": "#001A3B", "950": "#000B1F"}},fills={"background": ["50", "950"], "card": ["50", "900"], "muted": ["100", "800"]},roles={"muted-foreground": ["neutral", "600", "400"], "primary-text": ["accent", "700", "300"]},pairs={"muted-foreground": ["background", "card", "muted"], "primary-text": ["background", "card"]};
+
+const steps=['50','100','200','300','400','500','600','700','800','900','950'],L=$('#l'),D=$('#d');
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((s,c,i)=>s+c*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const role=()=>$('input[name=r]:checked').value;
+const reset=()=>{const r=roles[role()];L.value=steps.indexOf(r[1]);D.value=steps.indexOf(r[2]);draw()};
+const draw=()=>{const n=role(),rp=roles[n][0],bad=[];let all=0;[[L,'light','#pl','#lv'],[D,'dark','#pd','#dv']].forEach(([el,s,box,v],i)=>{const st=steps[el.value],fg=ramp[rp][st];$(v).textContent=rp+'.'+st;
+$(box).innerHTML=pairs[n].map(f=>{const bg=ramp.neutral[fills[f][i]],r=ratio(fg,bg),s2=r.toFixed(2),t=r<4.5&&+s2>=4.5?r.toFixed(4):s2;all++;if(r<4.5)bad.push(`[${s}] ${n} on ${f}: ${fg} (${rp}.${st}) on ${bg} is ${t}:1, below the text threshold of 4.5:1`);return `<p style="background:${bg};color:${fg}">On ${f}<span>${t}</span></p>`}).join('')});
+const o=$('#res');o.className='out '+(bad.length?'no':'ok');o.children[0].textContent=bad.length?'The contrast gate failed':'The gate passes';o.children[1].textContent=bad.length?bad.join('\n'):`All ${all} measurements of this role reach 4.5:1.`};
+L.oninput=D.oninput=draw;for(const r of $$('input[name=r]'))r.onchange=reset;$('#reset').onclick=reset;reset();
+}
+</script>
+</body>
+</html>

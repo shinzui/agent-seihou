@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Core design skills</title>
+<meta name="claude:search" content="A guide to three agent skills for interface work: the entry skill, the craft rules and the accessibility rules. Repair a flawed card one rule at a time, see how a request is handled, copy example prompts and read exact values. Light page with diagrams and tables.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* The colors are the starter tokens of the module design-tokens, light scheme. */
+:root{color-scheme:light;--bg:#fff;--surface:#F4F4F5;--card:#FAFAFA;--line:#E4E5E6;--edge:#717377;--ink:#1A1B1C;--dim:#595B5E;--accent:#0159AE;--accent-ink:#014387;--accent-soft:#EDF5FF;--accent-line:#B8D7FE;--ok:#016E30;--ok-soft:#EAF9EC;--ok-line:#B2E3BB;--no:#AC011A;--no-soft:#FFF0EF;--no-line:#FFC3BE;--own:#5E3E01;--own-soft:#FDF2E4;--own-line:#F2CE9D;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.page{display:grid;grid-template-columns:216px minmax(0,1fr);gap:56px;max-width:1200px;margin:auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:40px 0 24px;font-size:14.5px}
+nav b{display:block;margin-bottom:12px}nav a{display:block;padding:5px 10px;margin-left:-10px;border-radius:6px;color:var(--dim);text-decoration:none}
+nav a:hover{background:var(--surface);color:var(--ink)}nav a[aria-current]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+main{padding:40px 0 96px;max-width:900px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:80px 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:36px 0 8px}
+p,li{max-width:70ch;text-wrap:pretty}p{margin:0 0 14px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:5px 0}
+.lead{font-size:19px;line-height:1.5;color:var(--dim)}.small{font-size:14px;color:var(--dim)}
+code{font:.88em var(--mono);background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;margin:12px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+pre code{display:block;background:none;padding:14px 16px;font-size:13.5px;line-height:1.65;overflow-x:auto;overflow-wrap:normal;white-space:pre}
+pre .c{color:var(--dim)}
+@media(min-width:621px){p code,li :not(pre)>code,li>code{white-space:nowrap}li>code.uri{white-space:normal}li pre code{white-space:pre}}
+td code{overflow-wrap:break-word}
+.copy{position:absolute;top:7px;right:7px;font:600 13px var(--sans);min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--edge)}
+pre:has(.copy) code{padding-right:84px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:12px 0 22px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:13.5px;border-bottom:1px solid var(--edge);padding:7px 14px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td:first-child{font-weight:500}td code{font-size:.86em}
+figure{margin:24px 0 32px;padding:20px 20px 16px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;height:auto}figcaption{font-size:14.5px;color:var(--dim);margin-top:14px;max-width:78ch}
+svg text{font:13px var(--sans);fill:var(--ink)}svg .h{font-weight:600;font-size:14px}svg .s{font-size:12.5px}svg .m{font-family:var(--mono);font-size:12px}svg .m.h{font-size:13px}svg .d,svg .l{fill:var(--dim)}svg .l{font-size:12.5px}
+svg .n{fill:#fff;stroke:#9FA1A4}svg .q{fill:var(--surface);stroke:var(--line)}svg .p{fill:var(--accent-soft);stroke:#59A3FF}svg .y{fill:var(--own-soft);stroke:#CF9437}svg .g{fill:var(--ok-soft);stroke:#60B775}svg .r{fill:var(--no-soft);stroke:#F5736C}svg .z{fill:var(--card);stroke:var(--line)}
+svg path{fill:none;stroke-width:1.5}svg .a{stroke:#595B5E}svg .u{stroke:var(--accent)}svg .ok{stroke:var(--ok)}svg .no{stroke:var(--no)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.seed{background:var(--own-soft);color:var(--own)}.man{background:var(--accent-soft);color:var(--accent-ink)}.gen{background:var(--surface);color:var(--dim)}.yes{background:var(--ok-soft);color:#025423}.part{background:var(--own-soft);color:var(--own)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:14px 0}.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font:600 13.5px/26px var(--sans);text-align:center}
+.steps>li pre{margin:8px 0}
+.note{background:var(--surface);border-radius:10px;padding:14px 18px;margin:18px 0}.note p:last-child{margin:0}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}details>:last-child{margin-bottom:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.split pre{margin:6px 0 0}.split{margin-bottom:20px}.split h4{margin:0;font-size:14.5px}
+@media(max-width:900px){.page{display:block}nav{position:sticky;top:0;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:#fff;border-bottom:1px solid var(--line);z-index:5}nav b{display:none}nav a{flex:none;margin:0;padding:9px 11px}main{padding-top:28px}html{scroll-padding-top:68px}}
+@media(max-width:620px){.page{padding-inline:16px}.split{grid-template-columns:minmax(0,1fr)}h2{margin-top:60px}pre:has(.copy) code{padding:50px 14px 14px}figure,.demo{padding:14px}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim);font-size:13.5px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{nav,.copy{display:none}.page{display:block}figure,pre,tr{break-inside:avoid}}
+h2 code,h3 code{font-weight:600;background:none;padding:0}
+.demo{border:1px solid var(--line);border-radius:14px;padding:22px;margin:24px 0 32px}
+.demo>:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;font-size:14.5px;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0}.seg label:hover{border-color:var(--edge)}
+.seg label:has(:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.seg label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:600 15px var(--sans);min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}.btn:hover{background:var(--surface)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}.btn.go:hover{background:var(--accent-ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer;font-size:15px;line-height:1.45}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.check b{display:block}.check span span{color:var(--dim);font-size:14px}
+.out{border-radius:10px;padding:14px 18px;background:var(--surface);margin:0 0 16px}.out.ok{background:var(--ok-soft)}.out.no{background:var(--no-soft)}.out p{margin:0}.out b{display:block;font-size:17px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent)}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.spec{position:sticky;top:24px;background:#fff;color:#1A1B1C;border-radius:14px;padding:14px;border-left:6px solid #7A5AF8;box-shadow:0 0 26px rgb(122 90 248/.45);font-size:12px;font-weight:300;line-height:1.5}
+.spec .in{border:1px solid #d6d6da;border-radius:22px;padding:12px}.spec p{margin:0;max-width:none}.spec .x{display:none}
+.spec .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spec strong{font-weight:300;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.spec .st i{display:block;width:9px;height:9px;border-radius:50%;background:#D92D20}.spec .st,.spec .del{display:flex;align-items:center;gap:5px}.spec .del{color:#8a8a90}
+.spec .rows,.spec .err,.spec .ph{opacity:.5}.spec .rows,.spec .field,.spec .acts{margin-top:6px}
+.spec .field>span{display:block}.spec .field>.x{display:none}.spec .inp{border:1px solid #cfcfd4;border-radius:8px;padding:6px 10px}
+.spec .acts{display:flex;flex-wrap:wrap;gap:3px}.spec .acts b{font-weight:inherit;padding:6px 10px;border-radius:8px;color:#fff;border:1px solid transparent}.spec .b1{background:#7A5AF8}.spec .b2{background:#12B76A}.spec .b3{background:#F04438}
+.spec.type{font-size:16px;font-weight:400}.spec.type strong{font-size:18px;font-weight:600;text-transform:none;letter-spacing:-.01em;line-height:1.3}.spec.type .n{font-variant-numeric:tabular-nums}.spec.type .err,.spec.type .lab,.spec.type .st{font-size:14px}.spec.type .acts b{font-weight:600;font-size:15px}
+.spec.layout .rows p{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.spec.layout .rows,.spec.layout .field,.spec.layout .acts{margin-top:20px}.spec.layout .acts{gap:12px}.spec.layout .top .del{margin-left:auto}.spec.layout .err{margin-top:6px}
+.spec.color .rows,.spec.color .err,.spec.color .ph{opacity:1}.spec.color .rows p:not(:last-child){color:#595B5E}.spec.color .ph{color:#595B5E}.spec.color .err{color:#AC011A}.spec.color .b1{background:#0159AE}.spec.color .b2,.spec.color .b3{background:#fff;color:#1A1B1C;border-color:#717377}.spec.color .del{color:#595B5E}
+.spec.surface{border:1px solid var(--line);box-shadow:none;padding:20px}.spec.surface .in{border:0;padding:0}
+.spec.a11y .x{display:inline}.spec.a11y .field>.lab{display:block;margin-bottom:4px;font-weight:600}.spec.a11y .ph,.spec.a11y .st i{display:none}.spec.a11y .st{color:#7A0A17}.spec.a11y .inp{border-color:#AC011A}.spec.a11y .del{width:32px;height:32px;justify-content:center;border:1px solid #717377;border-radius:8px}
+@media(max-width:720px){.spec{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#595B5E"/></marker>
+<marker id="ah-u" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#0159AE"/></marker>
+<marker id="ah-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#016E30"/></marker>
+<marker id="ah-no" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#AC011A"/></marker>
+</defs></svg>
+<div class="page">
+<nav aria-label="Sections"><b>Core design skills</b>
+<a href="#see">See the rules work</a><a href="#ask">Ask for work</a><a href="#how">How a request is handled</a><a href="#craft">design-craft</a><a href="#a11y">design-a11y</a><a href="#refuse">What the agent refuses</a><a href="#report">Read a report</a><a href="#get">Install and change</a></nav>
+<main id="main">
+<h1>Core design skills</h1>
+<p class="lead">Interface work starts with <code>design</code>. It reads what your project has decided and brings in <code>design-craft</code> for how things look and read, and <code>design-a11y</code> for whether everyone can use them.</p>
+<h2 id="see">Repair this card</h2>
+<p>The card breaks rules that the linter mostly cannot see. Apply one area at a time to see what each contributes.</p>
+<div class="demo two" id="fix"><div>
+<div class="spec" id="spec" inert><div class="in">
+<div class="top"><strong class="" data-k="writing" data-bad="Overview" data-good="Invoice 2041 is overdue">Overview</strong><span class="st"><svg class="x" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><path d="M8 4.8V8l2.2 1.6" style="stroke:currentColor;stroke-width:1.5"/></svg><i></i><span class="x">12 days</span></span><span class="del"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 4.5h10M6.5 4V2.5h3V4M4.5 4.5l.6 9h5.8l.6-9" style="stroke:currentColor;stroke-width:1.4"/></svg></span></div>
+<div class="rows"><p><span>Design work</span> <span class="n">1,200.00</span></p><p><span>Hosting</span> <span class="n">89.50</span></p><p><span>Total</span> <span class="n">1,289.50</span></p></div>
+<div class="field"><span class="x lab">Remind the customer on</span><span class="inp"><span class="ph">Reminder date</span><span class="x">28 Feb 2026</span></span><span class="err" data-k="writing" data-bad="Invalid input." data-good="Enter a date after 1 March 2026.">Invalid input.</span></div>
+<div class="acts"><b class="b1" data-k="writing" data-bad="Submit" data-good="Send reminder">Submit</b><b class="b2" data-k="writing" data-bad="OK" data-good="Mark as paid">OK</b><b class="b3" data-k="writing" data-bad="Click here" data-good="Download PDF">Click here</b></div>
+</div></div></div>
+<div><div class="bar"><button class="btn go" type="button" id="all">Apply every rule</button><span class="small" id="left" role="status">6 of 6 areas still fail</span></div>
+<label class="check" for="r-writing"><input type="checkbox" id="r-writing" value="writing"><span><b>Writing</b><span>The title says what is wrong. Buttons name their action, and the error says how to recover.</span></span></label><label class="check" for="r-type"><input type="checkbox" id="r-type" value="type"><span><b>Typography</b><span>Body text is 16 pixels at a normal weight. Amounts use tabular numerals.</span></span></label><label class="check" for="r-layout"><input type="checkbox" id="r-layout" value="layout"><span><b>Layout</b><span>Space separates the groups. Amounts align at their end.</span></span></label><label class="check" for="r-color"><input type="checkbox" id="r-color" value="color"><span><b>Color</b><span>One action is filled. Quiet text uses a role instead of opacity.</span></span></label><label class="check" for="r-surface"><input type="checkbox" id="r-surface" value="surface"><span><b>Surfaces</b><span>One plain edge replaces the glow, the side bar and the box inside a box.</span></span></label><label class="check" for="r-a11y"><input type="checkbox" id="r-a11y" value="a11y"><span><b>Accessibility</b><span>The field has a visible label, the status has a word, and the delete button has a name and a 24 pixel target.</span></span></label></div></div>
+<p>An agent with these skills is told to apply all six while it builds, so you should rarely have to ask.</p>
+
+<h2 id="ask">Ask for work</h2>
+<p>Describe the job, or name the skill. In Claude Code a skill name is also a command.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>You want to</th><th>Say</th><th>You get</th></tr></thead><tbody><tr><td>Build or change a screen</td><td><code>/design build the invoice list</code></td><td>Code with every state, and a note on what was checked</td></tr><tr><td>Polish without redesigning</td><td><code>/design refine the settings page</code></td><td>The same design, corrected</td></tr><tr><td>Settle a visual detail</td><td><code>/design-craft check the pricing table</code></td><td>Findings, or “No findings”</td></tr><tr><td>Check that people can use it</td><td><code>/design-a11y check the invite dialog</code></td><td>Findings tied to WCAG 2.2 AA</td></tr></tbody></table></div>
+<p>A good request names the surface, the person and the job:</p>
+<pre><code>/design build the overdue invoices screen. An accountant works through it every
+morning and needs to send reminders without leaving the list.</code></pre>
+<p>The request sets the scope. A refinement keeps the design it finds, and anything else the agent notices is mentioned and left alone.</p>
+
+<h2 id="how">How a request is handled</h2>
+<figure id="fig-route"><div class="scroll" tabindex="0" role="group" aria-label="How the design skill handles a request"><svg viewBox="0 0 860 286" style="min-width:688px" role="img" aria-label="How the design skill handles a request"><g class="b"><rect class="y" x="8" y="104" width="128" height="60" rx="8"/><text class="h" x="20" y="130.0">Your request</text><text class="s" x="20" y="148.0">a screen, a fix</text></g><path class="a" d="M136 134 H164" marker-end="url(#ah)"/><g class="b"><rect class="p" x="168" y="86" width="150" height="96" rx="8"/><text class="h" x="180" y="112.0">Read context</text><text class="s" x="180" y="130.0">PRODUCT.md</text><text class="s" x="180" y="148.0">DESIGN.md</text><text class="s" x="180" y="166.0">the brief</text></g><path class="a" d="M318 134 H346" marker-end="url(#ah)"/><g class="b"><rect class="p" x="350" y="95" width="138" height="78" rx="8"/><text class="h" x="362" y="121.0">Decide the kind</text><text class="s" x="362" y="139.0">operate, read</text><text class="s" x="362" y="157.0">or persuade</text></g><path class="a" d="M488 134 H516" marker-end="url(#ah)"/><g class="b"><rect class="p" x="520" y="95" width="138" height="78" rx="8"/><text class="h" x="532" y="121.0">Read the floor</text><text class="s" x="532" y="139.0">what must be true,</text><text class="s" x="532" y="157.0">what to refuse</text></g><path class="a" d="M658 116 C680 116 676 40 700 40" marker-end="url(#ah)"/><path class="a" d="M658 128 C680 128 680 111 700 111" marker-end="url(#ah)"/><path class="a" d="M658 140 C680 140 680 181 700 181" marker-end="url(#ah)"/><path class="a" d="M658 152 C684 152 672 251 700 251" marker-end="url(#ah)"/><g class="b"><rect class="n" x="704" y="14" width="148" height="52" rx="8"/><text class="h m" x="716" y="36.0">design-craft</text><text class="s" x="716" y="54.0">looks and reads</text></g><g class="b"><rect class="n" x="704" y="85" width="148" height="52" rx="8"/><text class="h m" x="716" y="107.0">design-a11y</text><text class="s" x="716" y="125.0">works for everyone</text></g><g class="b"><rect class="n" x="704" y="155" width="148" height="52" rx="8"/><text class="h m" x="716" y="177.0">design-motion</text><text class="s" x="716" y="195.0">and the others</text></g><g class="b"><rect class="g" x="704" y="225" width="148" height="52" rx="8"/><text class="h" x="716" y="247.0">Every state</text><text class="s" x="716" y="265.0">default to error</text></g></svg></div><figcaption>The entry skill holds no taste of its own. It loads what your project decided, then hands each question to the skill that owns it.</figcaption></figure>
+<h3>The kind of surface sets the stance</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Kind</th><th>The person is</th><th>So the skill</th></tr></thead><tbody><tr><td>Operate</td><td>completing a task</td><td>uses familiar controls, a fixed type scale and quiet color</td></tr><tr><td>Read</td><td>reading</td><td>sets line length and heading rhythm first</td></tr><tr><td>Persuade</td><td>deciding</td><td>makes one claim per screen, with its proof beside it</td></tr></tbody></table></div>
+<p>The kind comes from the surface’s brief. Without one, the agent decides from what the person does there, and says which it chose.</p>
+<h3>When something is missing</h3>
+<p>A small change goes ahead without <code>PRODUCT.md</code> or <code>DESIGN.md</code>, and the reply says so once. A screen that does not exist yet goes to <code>design-brief</code> first. When no token fits, the question goes to <code>design-system</code>; a value is never typed in its place.</p>
+
+<h2 id="craft">What <code>design-craft</code> knows</h2>
+<figure id="fig-numbers"><div class="scroll" tabindex="0" role="group" aria-label="Three rules with exact values: corners, targets and spacing"><svg viewBox="0 0 860 226" style="min-width:688px" role="img" aria-label="Three rules with exact values: corners, targets and spacing"><rect class="p" x="24" y="20" width="200" height="120" rx="24"/><rect class="n" x="36" y="32" width="176" height="96" rx="12"/><text class="s" x="60" y="76" text-anchor="start">inner radius 12</text><text class="s" x="60" y="96" text-anchor="start">plus padding 12</text><text class="h" x="24" y="170" text-anchor="start">Corners</text><text class="l" x="24" y="190" text-anchor="start">Outer 24 = 12 + 12, so both</text><text class="l" x="24" y="208" text-anchor="start">curves share a center.</text><rect class="z" x="324" y="20" width="200" height="120" rx="8"/><rect class="p" x="402" y="58" width="44" height="44" rx="6" style="stroke-dasharray:4 3"/><rect class="g" x="412" y="68" width="24" height="24" rx="4"/><path class="a" d="M419 75l10 10M429 75l-10 10"/><text class="s" x="424" y="48" text-anchor="middle">44 on touch</text><text class="s" x="424" y="124" text-anchor="middle">24 at least</text><text class="h" x="324" y="170" text-anchor="start">Targets</text><text class="l" x="324" y="190" text-anchor="start">The icon can stay small. The</text><text class="l" x="324" y="208" text-anchor="start">area around it may not.</text><rect class="q" x="624" y="24" width="160" height="14" rx="4" style="fill:#CFD0D2"/><rect class="q" x="624" y="46" width="190" height="14" rx="4" style="fill:#CFD0D2"/><rect class="q" x="624" y="68" width="130" height="14" rx="4" style="fill:#CFD0D2"/><rect class="q" x="624" y="114" width="170" height="14" rx="4" style="fill:#CFD0D2"/><rect class="q" x="624" y="136" width="110" height="14" rx="4" style="fill:#CFD0D2"/><path class="u" d="M826 38 V46"/><path class="u" d="M826 84 V112"/><text class="s" x="838" y="47" text-anchor="start">8</text><text class="s" x="836" y="103" text-anchor="start">32</text><text class="h" x="624" y="180" text-anchor="start">Spacing</text><text class="l" x="624" y="200" text-anchor="start">Between groups, at least</text><text class="l" x="624" y="218" text-anchor="start">twice the gap inside one.</text></svg></div><figcaption>Values marked exact in the skill are defects when missed. Others are starting points, and your project’s own convention wins.</figcaption></figure>
+<div class="scroll"><table class="stack"><thead><tr><th>File</th><th>Read when you</th><th>For example</th></tr></thead><tbody><tr><td><code>typography.md</code></td><td>set or check text</td><td>Body text is at least 16 pixels. Prose has 60 to 75 characters a line</td></tr><tr><td><code>color.md</code></td><td>choose a color or a state</td><td>Exactly one action in a view is filled</td></tr><tr><td><code>layout.md</code></td><td>arrange things, or content can overflow</td><td>A number, an amount or a date is never cut off</td></tr><tr><td><code>surfaces.md</code></td><td>touch corners, borders, shadows or icons</td><td>A surface has a border or a shadow, not both at full strength</td></tr><tr><td><code>writing.md</code></td><td>write a label, an error or a dialog</td><td>“Delete project” and “Keep project”, never “OK” and “Cancel”</td></tr></tbody></table></div>
+<p>Each file ends with a table of things to search the code for. The agent runs those searches before it says it is done, and you can too.</p>
+
+<h2 id="a11y">What <code>design-a11y</code> adds</h2>
+<p>React Aria Components already handles much of accessibility. The skill covers the rest, and tells the agent not to rebuild what the library does.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>React Aria does it</th><th>You and the agent do it</th></tr></thead><tbody><tr><td>Roles, ARIA attributes, keyboard movement in menus and grids</td><td>A name for every icon-only control</td></tr><tr><td>Focus kept inside a dialog, and returned when it closes</td><td>A focus ring you can see, never hidden behind a sticky header</td></tr><tr><td>Labels, hints and errors wired to their field</td><td>A visible label, and an error that suggests the fix</td></tr><tr><td>Press, hover and focus across mouse, touch and keyboard</td><td>Targets of at least 24 by 24 pixels</td></tr><tr><td>Nothing about color</td><td>Contrast of 4.5 to 1 for text, 3 to 1 for control edges and large text</td></tr><tr><td>Nothing about page layout</td><td>No sideways scrolling at 320 pixels wide or at 200% zoom</td></tr></tbody></table></div>
+
+<h2 id="refuse">What the agent refuses</h2>
+<p>Unless your brief or <code>DESIGN.md</code> asks for it by name, the shared floor rules these out:</p>
+<div class="two"><ul><li>Grids of identical icon cards, and cards inside cards</li><li>Gradient text, decorative blur and glows</li><li>A colored bar on one side of a rounded box</li><li>A small label above every heading</li><li>Emoji used as icons</li></ul>
+<ul><li>A dialog for something that fits in the page</li><li>“Are you sure?” where undo is possible</li><li>Controls that appear only on hover</li><li>A disabled submit button as validation</li><li>Filler text and made-up figures</li></ul></div>
+<p>To allow one, write it into the surface’s brief as a decision.</p>
+
+<h2 id="report">Read a report</h2>
+<p>All the design skills report the same way. A finding is one row for each cause, with a fix you can paste.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Severity</th><th>Area</th><th>Location</th><th>Before</th><th>After</th><th>Why</th></tr></thead><tbody><tr><td>High</td><td>accessibility</td><td><code>src/toolbar.tsx:42</code></td><td><code>&lt;Button size="icon"&gt;…</code></td><td><code>&lt;Button size="icon" aria-label="Delete report"&gt;…</code></td><td>The button has no accessible name (WCAG 4.1.2)</td></tr></tbody></table></div>
+<ul><li><strong>High</strong> blocks a task, shuts someone out, misleads, risks data or fails <code>just check</code>.</li><li><strong>Medium</strong> harms clarity or consistency, and there is a way around it.</li><li><strong>Low</strong> is isolated polish.</li></ul>
+<p>Each claim says how it is known: seen in a render, proven by a command, read from code, or not verified. A preference is never a finding.</p>
+
+<h2 id="get">Install and change</h2>
+<p>Every design recipe installs this module, and every other design skill module brings it along. To add it on its own:</p>
+<pre><code>seihou install https://github.com/shinzui/agent-seihou.git --module design-skills
+seihou run design-skills</code></pre>
+<p>The files land in <code>agents/skills/</code>. Do not edit them there, because they belong to the module. A rule for one project goes in its <code>DESIGN.md</code>, which wins on every visual question. A rule for all projects is changed in <code>modules/design-skills/files/</code>, following <code>docs/guides/design-skill-authoring.md</code>.</p>
+<h3>Companion guides</h3><p>These are published in the same collection, next to the Design toolkit handbook, which covers projects, tokens, the gate and updates.</p><div class="scroll"><table class="stack"><thead><tr><th>Guide</th><th>Skills</th><th>In the repository</th></tr></thead><tbody><tr><td>Motion design skill</td><td><code>design-motion</code></td><td><code>modules/design-motion/guide.html</code></td></tr><tr><td>Design review skills</td><td><code>design-review</code> and <code>design-stress</code></td><td><code>modules/design-review/guide.html</code></td></tr><tr><td>Design direction skills</td><td><code>design-brief</code> and <code>design-explore</code></td><td><code>modules/design-direction/guide.html</code></td></tr><tr><td>Design system skill</td><td><code>design-system</code></td><td><code>modules/design-system-skills/guide.html</code></td></tr></tbody></table></div>
+</main></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+for(const p of $$('pre:not([data-nocopy])')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';b.onclick=async()=>{const c=p.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent=document.execCommand('copy')?'Copied':'Selected'}setTimeout(()=>b.textContent='Copy',1600)};p.append(b)}
+for(const c of $$('.stack tbody td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+const links=$$('nav a'),heads=$$('h2[id]');let tick=0;
+const mark=()=>{tick=0;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;const h=end?heads.at(-1):heads.filter(x=>x.getBoundingClientRect().top<innerHeight*.25).at(-1);for(const a of links)h&&a.hash==='#'+h.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(mark)},{passive:true});mark();
+
+const spec=$('#spec'),boxes=$$('#fix input');
+const draw=()=>{const on=boxes.filter(b=>b.checked).map(b=>b.value);spec.className='spec '+on.join(' ');for(const e of $$('#spec [data-k]'))e.textContent=on.includes(e.dataset.k)?e.dataset.good:e.dataset.bad;const n=boxes.length-on.length;$('#left').textContent=n?`${n} of 6 areas still fail`:'No findings';$('#all').textContent=n?'Apply every rule':'Break it again'};
+for(const b of boxes)b.onchange=draw;
+$('#all').onclick=()=>{const v=boxes.some(b=>!b.checked);for(const b of boxes)b.checked=v;draw()};
+draw();
+}
+</script>
+</body>
+</html>

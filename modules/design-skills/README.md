@@ -16,6 +16,8 @@ The protocol files sit beside the entry skill, in `agents/skills/design/`:
 - `MODERN-CSS.md` says which CSS features to use, and under what condition.
 - `REPORT.md` defines the severity scale, the finding format and the verdict.
 
+[guide.html](guide.html) explains the skills to the people who use them, with an example to try: repair a flawed card one rule at a time. Open it in a browser. It is not installed into projects.
+
 Install and apply from the consuming project's root:
 
 ```sh

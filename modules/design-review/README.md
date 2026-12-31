@@ -5,6 +5,8 @@ Generates two agent skills that verify interface work instead of producing it.
 - `design-review` reads an interface or a change to one, and reports findings with evidence and a Block or Approve verdict. It can also critique usability. It changes no source file.
 - `design-stress` tries to break one component or route with hostile content, every reachable state, a measured viewport sweep and layout-shift measurement. It leaves named examples and a Playwright regression test behind.
 
+[guide.html](guide.html) explains the skills to the people who use them, with an example to try: break a row with hostile content. Open it in a browser. It is not installed into projects.
+
 Install and apply from the consuming project's root:
 
 ```sh

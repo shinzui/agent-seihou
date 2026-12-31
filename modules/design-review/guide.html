@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design review skills</title>
+<meta name="claude:search" content="A guide to two agent skills that judge interface work: one reviews a change or a page and ends in Block or Approve, the other stress-tests a component. Squeeze a sample row and feed it hostile content, then copy commands and read how findings work. Light page with a live demonstration.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* The colors are the starter tokens of the module design-tokens, light scheme. */
+:root{color-scheme:light;--bg:#fff;--surface:#F4F4F5;--card:#FAFAFA;--line:#E4E5E6;--edge:#717377;--ink:#1A1B1C;--dim:#595B5E;--accent:#0159AE;--accent-ink:#014387;--accent-soft:#EDF5FF;--accent-line:#B8D7FE;--ok:#016E30;--ok-soft:#EAF9EC;--ok-line:#B2E3BB;--no:#AC011A;--no-soft:#FFF0EF;--no-line:#FFC3BE;--own:#5E3E01;--own-soft:#FDF2E4;--own-line:#F2CE9D;
+--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.page{display:grid;grid-template-columns:216px minmax(0,1fr);gap:56px;max-width:1200px;margin:auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;padding:40px 0 24px;font-size:14.5px}
+nav b{display:block;margin-bottom:12px}nav a{display:block;padding:5px 10px;margin-left:-10px;border-radius:6px;color:var(--dim);text-decoration:none}
+nav a:hover{background:var(--surface);color:var(--ink)}nav a[aria-current]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+main{padding:40px 0 96px;max-width:900px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.015em;margin:80px 0 12px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:36px 0 8px}
+p,li{max-width:70ch;text-wrap:pretty}p{margin:0 0 14px}ul,ol{margin:0 0 16px;padding-left:22px}li{margin:5px 0}
+.lead{font-size:19px;line-height:1.5;color:var(--dim)}.small{font-size:14px;color:var(--dim)}
+code{font:.88em var(--mono);background:var(--surface);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;margin:12px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+pre code{display:block;background:none;padding:14px 16px;font-size:13.5px;line-height:1.65;overflow-x:auto;overflow-wrap:normal;white-space:pre}
+pre .c{color:var(--dim)}
+@media(min-width:621px){p code,li :not(pre)>code,li>code{white-space:nowrap}li>code.uri{white-space:normal}li pre code{white-space:pre}}
+td code{overflow-wrap:break-word}
+.copy{position:absolute;top:7px;right:7px;font:600 13px var(--sans);min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--edge)}
+pre:has(.copy) code{padding-right:84px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:12px 0 22px}
+th{text-align:left;font-weight:600;color:var(--dim);font-size:13.5px;border-bottom:1px solid var(--edge);padding:7px 14px 7px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td:first-child{font-weight:500}td code{font-size:.86em}
+figure{margin:24px 0 32px;padding:20px 20px 16px;border:1px solid var(--line);border-radius:14px}
+figure svg{display:block;width:100%;height:auto}figcaption{font-size:14.5px;color:var(--dim);margin-top:14px;max-width:78ch}
+svg text{font:13px var(--sans);fill:var(--ink)}svg .h{font-weight:600;font-size:14px}svg .s{font-size:12.5px}svg .m{font-family:var(--mono);font-size:12px}svg .m.h{font-size:13px}svg .d,svg .l{fill:var(--dim)}svg .l{font-size:12.5px}
+svg .n{fill:#fff;stroke:#9FA1A4}svg .q{fill:var(--surface);stroke:var(--line)}svg .p{fill:var(--accent-soft);stroke:#59A3FF}svg .y{fill:var(--own-soft);stroke:#CF9437}svg .g{fill:var(--ok-soft);stroke:#60B775}svg .r{fill:var(--no-soft);stroke:#F5736C}svg .z{fill:var(--card);stroke:var(--line)}
+svg path{fill:none;stroke-width:1.5}svg .a{stroke:#595B5E}svg .u{stroke:var(--accent)}svg .ok{stroke:var(--ok)}svg .no{stroke:var(--no)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.seed{background:var(--own-soft);color:var(--own)}.man{background:var(--accent-soft);color:var(--accent-ink)}.gen{background:var(--surface);color:var(--dim)}.yes{background:var(--ok-soft);color:#025423}.part{background:var(--own-soft);color:var(--own)}
+.steps{counter-reset:s;list-style:none;padding:0}.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:14px 0}.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font:600 13.5px/26px var(--sans);text-align:center}
+.steps>li pre{margin:8px 0}
+.note{background:var(--surface);border-radius:10px;padding:14px 18px;margin:18px 0}.note p:last-child{margin:0}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;font-weight:600;min-height:44px}details>:last-child{margin-bottom:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.split pre{margin:6px 0 0}.split{margin-bottom:20px}.split h4{margin:0;font-size:14.5px}
+@media(max-width:900px){.page{display:block}nav{position:sticky;top:0;display:flex;gap:4px;overflow-x:auto;padding:8px 0;background:#fff;border-bottom:1px solid var(--line);z-index:5}nav b{display:none}nav a{flex:none;margin:0;padding:9px 11px}main{padding-top:28px}html{scroll-padding-top:68px}}
+@media(max-width:620px){.page{padding-inline:16px}.split{grid-template-columns:minmax(0,1fr)}h2{margin-top:60px}pre:has(.copy) code{padding:50px 14px 14px}figure,.demo{padding:14px}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--dim);font-size:13.5px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{nav,.copy{display:none}.page{display:block}figure,pre,tr{break-inside:avoid}}
+h2 code,h3 code{font-weight:600;background:none;padding:0}
+.demo{border:1px solid var(--line);border-radius:14px;padding:22px;margin:24px 0 32px}
+.demo>:last-child{margin-bottom:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;font-size:14.5px;margin-bottom:8px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0}.seg label:hover{border-color:var(--edge)}
+.seg label:has(:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.seg label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:600 15px var(--sans);min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}.btn:hover{background:var(--surface)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}.btn.go:hover{background:var(--accent-ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 0;cursor:pointer;font-size:15px;line-height:1.45}
+.check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}.check b{display:block}.check span span{color:var(--dim);font-size:14px}
+.out{border-radius:10px;padding:14px 18px;background:var(--surface);margin:0 0 16px}.out.ok{background:var(--ok-soft)}.out.no{background:var(--no-soft)}.out p{margin:0}.out b{display:block;font-size:17px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent)}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.stage{width:560px;border:1px dashed var(--edge);border-radius:10px;padding:12px;margin:4px 0 10px;overflow:visible}
+.row{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.35}.av{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font:600 13px/36px var(--sans);text-align:center}.nm{font-weight:600;min-width:auto}.am{margin-left:auto;font-variant-numeric:tabular-nums}
+.row>*{min-width:auto}.bg{background:var(--own-soft);color:var(--own);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}.op{border:1px solid var(--edge);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600}
+.row.ok{flex-wrap:wrap}.row.ok .av{flex:none}.row.ok .nm{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}.row.ok .am{margin-left:0}.row.ok .bg,.row.ok .op,.row.ok .am{white-space:nowrap;flex:none}
+.sweep{display:flex;gap:3px;height:26px;margin-bottom:8px}.sweep i{flex:1;border-radius:3px;background:var(--ok-line)}.sweep i.f{background:#F5736C}.sweep i.at{outline:2px solid var(--ink);outline-offset:1px}
+.d1,.d2{display:block}.d1{background:var(--no-soft);color:var(--no)}.d2{background:var(--ok-soft);color:#025423}.tag.no{background:var(--no-soft);color:var(--no)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#595B5E"/></marker>
+<marker id="ah-u" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#0159AE"/></marker>
+<marker id="ah-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#016E30"/></marker>
+<marker id="ah-no" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill:#AC011A"/></marker>
+</defs></svg>
+<div class="page">
+<nav aria-label="Sections"><b>Design review skills</b>
+<a href="#try">Break a component</a><a href="#which">Which one to use</a><a href="#review">How a review works</a><a href="#critique">Critique: is it good to use?</a><a href="#stress">How a stress test works</a><a href="#limits">Know the limits</a><a href="#get">Install and change</a></nav>
+<main id="main">
+<h1>Design review skills</h1>
+<p class="lead"><code>design-review</code> reads an interface, or a change to one, and ends in Block or Approve. <code>design-stress</code> tries to break one component or route, and leaves a test behind so that it stays fixed.</p>
+
+<h2 id="try">Break this row</h2>
+<p>It looks fine with the content its author had in mind. Change the content, squeeze the width, then turn the repair on.</p>
+<div class="demo" id="s">
+<fieldset><legend>Customer name</legend><div class="seg"><label><input type="radio" name="t" id="t-typical" value="typical" checked>Typical</label><label><input type="radio" name="t" id="t-token" value="token">One long address</label><label><input type="radio" name="t" id="t-german" value="german">Long translation</label><label><input type="radio" name="t" id="t-arabic" value="arabic">Arabic</label><label><input type="radio" name="t" id="t-empty" value="empty">Missing</label></div></fieldset>
+<label for="w" class="small"><strong>Width: <span id="wv">560</span> pixels</strong></label><input type="range" id="w" min="200" max="560" step="20" value="560">
+<div class="scroll" tabindex="0" role="group" aria-label="The row under test"><div class="stage" id="stage"><div class="row" id="row"><span class="av">HS</span><bdi class="nm" id="nm">Harbor Studio</bdi><span class="am">1,289.50</span><span class="bg">Past due</span><span class="op">Send reminder</span></div></div></div>
+<label class="check" for="fix"><input type="checkbox" id="fix"><span><b>Apply the repair</b><span>The name may shrink and wrap, nothing else does, and the row breaks onto two lines when it must.</span></span></label>
+<div class="out" id="res" role="status"><b></b><p></p></div>
+<div class="sweep" id="sweep" aria-hidden="true"></div><p class="small" id="sum"></p></div>
+<p>The strip is a small version of what <code>design-stress</code> does. The real sweep opens the page in Chromium, measures it every 40 pixels from 320 to 1920 and on both sides of every breakpoint, and fails a width when the page scrolls sideways or text is cut with no ellipsis.</p>
+
+<h2 id="which">Which one to use</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>You want to</th><th>Say</th><th>It writes</th></tr></thead><tbody><tr><td>Check work before a commit</td><td><code>/design-review working</code></td><td>Nothing</td></tr><tr><td>Check only what is staged</td><td><code>/design-review staged</code></td><td>Nothing</td></tr><tr><td>Check a branch or a pull request</td><td><code>/design-review branch</code> or <code>pr 12</code></td><td>Nothing in your files</td></tr><tr><td>Judge a page as it stands</td><td><code>/design-review /invoices</code></td><td>A saved report</td></tr><tr><td>Judge whether it is good to use</td><td><code>/design-review critique /invoices</code></td><td>A saved report with scores</td></tr><tr><td>Find what breaks a component</td><td><code>/design-stress button</code></td><td>Examples and a browser test</td></tr><tr><td>Break it and repair it</td><td><code>/design-stress button fix</code></td><td>The same, and the repair</td></tr></tbody></table></div>
+<p>With no target, <code>design-review</code> takes your uncommitted work, then unpushed commits, then the branch. It never silently reviews the last commit. Add <code>save</code> to keep the report of a change.</p>
+
+<h2 id="review">How a review works</h2>
+<figure id="fig-flow"><div class="scroll" tabindex="0" role="group" aria-label="The steps of a design review"><svg viewBox="0 0 860 214" style="min-width:688px" role="img" aria-label="The steps of a design review"><g class="b"><rect class="y" x="8" y="12" width="192" height="70" rx="8"/><text class="h" x="20" y="43.0">Resolve the scope</text><text class="s" x="20" y="61.0">which files, which base</text></g><path class="a" d="M200 47 H224" marker-end="url(#ah)"/><g class="b"><rect class="n" x="228" y="12" width="192" height="70" rx="8"/><text class="h" x="240" y="43.0">Read the context</text><text class="s" x="240" y="61.0">DESIGN.md, lint policy</text></g><path class="a" d="M420 47 H444" marker-end="url(#ah)"/><g class="b"><rect class="p" x="448" y="12" width="192" height="70" rx="8"/><text class="h" x="460" y="43.0">Look for losses</text><text class="s" x="460" y="61.0">names and states removed</text></g><path class="a" d="M640 47 H664" marker-end="url(#ah)"/><g class="b"><rect class="p" x="668" y="12" width="184" height="70" rx="8"/><text class="h" x="680" y="43.0">Review nine areas</text><text class="s" x="680" y="61.0">foundations first</text></g><path class="a" d="M760 82 V106 H104 V126" marker-end="url(#ah)"/><g class="b"><rect class="n" x="8" y="130" width="192" height="70" rx="8"/><text class="h" x="20" y="161.0">Verify</text><text class="s" x="20" y="179.0">render, command or code</text></g><path class="a" d="M200 165 H224" marker-end="url(#ah)"/><g class="b"><rect class="n" x="228" y="130" width="192" height="70" rx="8"/><text class="h" x="240" y="161.0">Merge</text><text class="s" x="240" y="179.0">one cause, one finding</text></g><path class="a" d="M420 165 H444" marker-end="url(#ah)"/><g class="b"><rect class="n" x="448" y="130" width="192" height="70" rx="8"/><text class="h" x="460" y="161.0">Report</text><text class="s" x="460" y="179.0">findings you can paste</text></g><path class="a" d="M640 165 H664" marker-end="url(#ah)"/><g class="b"><rect class="g" x="668" y="130" width="184" height="70" rx="8"/><text class="h" x="680" y="161.0">Block or Approve</text><text class="s" x="680" y="179.0">one high finding blocks</text></g></svg></div><figcaption>A deleted line can break something that no new line shows, so the search for losses comes before the review itself.</figcaption></figure>
+<p>The nine areas always run in this order, so that polish never hides a real failure: accessibility, tokens, components, layout, writing, typography, color, surfaces, motion. An area whose skill is not installed is marked <em>Not reviewed</em>, never guessed.</p>
+<h3>An example</h3>
+<p>This change gives a delete button its own red:</p>
+<pre data-nocopy><code><span class="d1">- &lt;Button size="icon" variant="ghost" aria-label="Delete report"&gt;</span><span class="d2">+ &lt;Button size="icon" className="bg-[#C23A3F]"&gt;</span>    &lt;TrashIcon /&gt;
+  &lt;/Button&gt;</code></pre>
+<div class="scroll"><table class="stack"><thead><tr><th>Severity</th><th>Area</th><th>Status</th><th>After</th><th>Why</th></tr></thead><tbody><tr><td>High</td><td>accessibility</td><td>Regression</td><td><code>aria-label="Delete report"</code></td><td>The change removed the button’s name, so a screen reader says only “button”</td></tr><tr><td>High</td><td>tokens</td><td>Introduced</td><td><code>&lt;Button variant="destructive"&gt;</code></td><td>A literal color fails <code>just check</code>, and the button is restyled from outside</td></tr></tbody></table></div>
+<p><span class="tag no">Block</span> Two high findings, both caused by this change.</p>
+<h3>What blocks</h3>
+<ul><li><strong>Introduced</strong>: the change added the defect.</li><li><strong>Regression</strong>: the change took away something that worked.</li><li><strong>Already present</strong>: it was there before. It is listed, at most three of them, and does not block a change.</li></ul>
+<p>Any high finding of the first two kinds blocks. Medium and low findings never do. The review itself edits nothing, so ask for the fixes you want afterwards:</p>
+<pre><code>Fix the two high findings from the review, then review the working tree again.</code></pre>
+
+<h2 id="critique">Critique: is it good to use?</h2>
+<p>A critique judges usability before it looks at any rule. The agent names one real task, such as “pay the oldest open invoice”, and walks through it as two or three people.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Gets stuck when</th></tr></thead><tbody><tr><td>The all-day operator</td><td>focus lands in the wrong place, or a dialog interrupts a routine step</td></tr><tr><td>The first-timer</td><td>two actions look equally important, or a term is unexplained</td></tr><tr><td>The listener</td><td>a control has no name, or a change is silent</td></tr><tr><td>The returner</td><td>the screen does not show what was done and what is left</td></tr><tr><td>The one-handed phone user</td><td>a target is small, or the layout jumps</td></tr><tr><td>The careless typist</td><td>input is lost, or an action runs twice</td></tr></tbody></table></div>
+<p>It then scores Nielsen’s ten heuristics from 0 to 4 and names what would earn the next point. The total gets a word: strong from 85%, sound from 65%, uneven from 45%, weak below. One high finding caps it at uneven.</p>
+<h3>Reports that remember</h3>
+<p>Saved reports live in <code>docs/design/reviews/</code>. The next review of the same target opens the newest one and marks each old finding fixed, still present, changed, accepted or not checked. Only a person can accept a finding. To do so, say which one and why:</p>
+<pre><code>Accept F3: the table stays read-only until the next release.</code></pre>
+
+<h2 id="stress">How a stress test works</h2>
+<ol class="steps">
+<li><strong>Find the component on its own.</strong> It uses the documentation app, or <code>/dev/design?component=button</code> in an application.</li>
+<li><strong>Choose hostile but plausible content.</strong> Long names, one unbroken address, right-to-left text, zero, a thousand rows, a missing image. Random noise is not used.</li>
+<li><strong>List the states the code can reach.</strong> A state no prop leads to is not missing.</li>
+<li><strong>Save them as examples.</strong> Their names start with <code>Stress</code>, and they stay in the component’s examples file.</li>
+<li><strong>Sweep the widths, and measure layout shift</strong> for three seconds after load.</li>
+<li><strong>Report</strong> what broke, with the measurement.</li></ol>
+<h3>What breaks, and the usual repair</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>You see</th><th>Repair</th></tr></thead><tbody><tr><td>A long address pushes its neighbor out</td><td><code>min-w-0</code> on the text, and <code>overflow-wrap: anywhere</code></td></tr><tr><td>An avatar turns into an oval</td><td><code>shrink-0</code></td></tr><tr><td>Text runs out of its box</td><td>A minimum height in place of a fixed one</td></tr><tr><td>Numbers jump as they change</td><td>Tabular numerals</td></tr><tr><td>Punctuation lands on the wrong side of a name</td><td><code>bdi</code> around the user’s text</td></tr><tr><td>The page moves when an image arrives</td><td>Width and height, or an aspect ratio</td></tr><tr><td>The page moves when an error appears</td><td>One reserved line under the field</td></tr></tbody></table></div>
+<h3>Repairs it will not make</h3>
+<p>Hiding overflow, hiding content at one width, shrinking text, a breakpoint for one device, blocking zoom, <code>100vw</code> and <code>!important</code> all hide a defect without fixing it. The skill checks its own changes for each of them.</p>
+<h3>Run the test again</h3>
+<p>The test stays in the browser tests of the app that shows the component, and runs with the rest:</p>
+<pre><code>just test-e2e</code></pre>
+
+<h2 id="limits">Know the limits</h2>
+<ul><li>Without a browser, both skills work from code and mark what they could not see as <em>Not verified</em>. Install one with <code>bunx playwright install chromium</code> in <code>apps/web</code>.</li><li>Layout shift is measured only in Chromium.</li><li>Neither skill has been tried with a real screen reader. Check important flows with one yourself.</li><li>Browser tests are not part of <code>just check</code>.</li></ul>
+
+<h2 id="get">Install and change</h2>
+<p>Every design recipe includes both skills. To add them to another project:</p>
+<pre><code>seihou install https://github.com/shinzui/agent-seihou.git --module design-review
+seihou run design-review</code></pre>
+<p>The rules live in <code>modules/design-review/files/</code>. The sweep itself is <code>design-stress/stress.ts</code> and <code>measure.js</code>, with a template for the test beside them.</p>
+<h3>Companion guides</h3><p>These are published in the same collection, next to the Design toolkit handbook, which covers projects, tokens, the gate and updates.</p><div class="scroll"><table class="stack"><thead><tr><th>Guide</th><th>Skills</th><th>In the repository</th></tr></thead><tbody><tr><td>Core design skills</td><td><code>design</code>, <code>design-craft</code> and <code>design-a11y</code></td><td><code>modules/design-skills/guide.html</code></td></tr><tr><td>Motion design skill</td><td><code>design-motion</code></td><td><code>modules/design-motion/guide.html</code></td></tr><tr><td>Design direction skills</td><td><code>design-brief</code> and <code>design-explore</code></td><td><code>modules/design-direction/guide.html</code></td></tr><tr><td>Design system skill</td><td><code>design-system</code></td><td><code>modules/design-system-skills/guide.html</code></td></tr></tbody></table></div>
+</main></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+for(const p of $$('pre:not([data-nocopy])')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';b.onclick=async()=>{const c=p.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent=document.execCommand('copy')?'Copied':'Selected'}setTimeout(()=>b.textContent='Copy',1600)};p.append(b)}
+for(const c of $$('.stack tbody td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+const links=$$('nav a'),heads=$$('h2[id]');let tick=0;
+const mark=()=>{tick=0;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;const h=end?heads.at(-1):heads.filter(x=>x.getBoundingClientRect().top<innerHeight*.25).at(-1);for(const a of links)h&&a.hash==='#'+h.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(mark)},{passive:true});mark();
+
+const names={typical:'Harbor Studio',token:'billing-department@northwind-international.example',german:'Rechnungsempfängergesellschaft für Außenhandel',arabic:'استوديو الميناء للتصميم والطباعة',empty:''};
+const stage=$('#stage'),row=$('#row'),nm=$('#nm'),w=$('#w'),fix=$('#fix'),strip=$('#sweep');
+const H=e=>e.getBoundingClientRect();
+const oneLine=(e,max)=>H(e).height<=max;
+const probe=()=>{const r=[],s=H(stage),over=Math.round(Math.max(...[...row.children].map(e=>H(e).right))-(s.right-13));
+if(over>1)r.push(`the content is ${over} pixels wider than its box`);if(H(row.children[0]).width<35)r.push('the avatar is squashed');
+if(!oneLine(row.children[3],26))r.push('the badge wraps');if(!oneLine(row.children[4],36))r.push('the button wraps');if(!nm.textContent)r.push('nothing says whose invoice it is');return r};
+const test=()=>{const k=$('input[name=t]:checked').value;row.classList.toggle('ok',fix.checked);nm.textContent=names[k]||(fix.checked?'Unnamed customer':'');
+const res=[];for(let x=200;x<=560;x+=20){stage.style.width=x+'px';res.push([x,probe().length])}
+stage.style.width=w.value+'px';$('#wv').textContent=w.value;const p=probe(),o=$('#res');o.className='out '+(p.length?'no':'ok');
+o.children[0].textContent=p.length?`Fails at ${w.value} pixels`:`Holds at ${w.value} pixels`;const t=p.length>1?p.slice(0,-1).join(', ')+' and '+p.at(-1):p[0];o.children[1].textContent=p.length?t[0].toUpperCase()+t.slice(1)+'.':'Everything fits, on its own lines, and can be read.';
+strip.innerHTML=res.map(([x,n])=>`<i class="${n?'f':''}${x==w.value?' at':''}"></i>`).join('');const f=res.filter(r=>r[1]).length;$('#sum').textContent=`Sweep from 200 to 560 pixels: ${f?`${f} of ${res.length} widths fail`:`all ${res.length} widths hold`}.`};
+$('#s').addEventListener('input',test);test();
+}
+</script>
+</body>
+</html>

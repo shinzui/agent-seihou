@@ -7,6 +7,8 @@ Generates one agent skill, `design-system`, that changes and uses a design syste
 - **Release** versions the token package and proves the component registry.
 - **Consume** updates an application from the design system it uses, and turns a missing token or component into a request.
 
+[guide.html](guide.html) explains the skill to the people who use it, with an example to try: move a color through the contrast gate. Open it in a browser. It is not installed into projects.
+
 Install and apply from the consuming project's root:
 
 ```sh

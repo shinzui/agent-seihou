@@ -29,7 +29,7 @@ code{font:.88em var(--mono);background:var(--surface);padding:1px 5px;border-rad
 pre{position:relative;margin:12px 0 20px;background:var(--card);border:1px solid var(--line);border-radius:10px}
 pre code{display:block;background:none;padding:14px 16px;font-size:13.5px;line-height:1.65;overflow-x:auto;overflow-wrap:normal;white-space:pre}
 pre .c{color:var(--dim)}
-@media(min-width:621px){p code,li code{white-space:nowrap}li code.uri{white-space:normal}}
+@media(min-width:621px){p code,li :not(pre)>code,li>code{white-space:nowrap}li>code.uri{white-space:normal}li pre code{white-space:pre}}
 td code{overflow-wrap:break-word}
 .copy{position:absolute;top:7px;right:7px;font:600 13px var(--sans);min-height:32px;padding:0 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.copy:hover{border-color:var(--edge)}
 pre:has(.copy) code{padding-right:84px}
@@ -286,6 +286,15 @@ just check</code></pre></div></div>
 <tr><td><code>docs/design/briefs/*.md</code></td><td>The kind, content, states and direction of one screen</td><td>That screen</td></tr></tbody></table></div>
 <p>Every screen has a kind, and the kind sets the budget for expression and motion. <strong>Operate</strong> is for completing a task, <strong>read</strong> is for reading, and <strong>persuade</strong> asks for a decision.</p>
 <p>A review reports findings as high, medium or low, each with a file, a line and a fix you can paste, and ends in Block or Approve. An agent without a browser marks what it could not see as <em>Not verified</em>.</p>
+<h3>A guide for each skill</h3>
+<p>Each skill module has its own guide, with a working example to try. You will find it as <code>guide.html</code> in the module’s directory in <code>agent-seihou</code>, and in the same Hanmoto collection as this handbook.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Guide</th><th>Covers</th><th>Try it</th></tr></thead><tbody>
+<tr><td>Core design skills</td><td><code>design</code>, <code>design-craft</code>, <code>design-a11y</code></td><td>Repair a flawed card one rule at a time</td></tr>
+<tr><td>Motion design skill</td><td><code>design-motion</code></td><td>Find out whether a change should animate</td></tr>
+<tr><td>Design review skills</td><td><code>design-review</code>, <code>design-stress</code></td><td>Break a row with hostile content</td></tr>
+<tr><td>Design direction skills</td><td><code>design-brief</code>, <code>design-explore</code></td><td>Compare three versions of a page</td></tr>
+<tr><td>Design system skill</td><td><code>design-system</code></td><td>Move a color through the contrast gate</td></tr>
+</tbody></table></div>
 <h3>Add skills to an existing project</h3>
 <pre><code>seihou install https://github.com/shinzui/agent-seihou.git \
   --module design-review --module design-direction
@@ -451,7 +460,7 @@ const fields=()=>{const g=G[goal];$('#fields').innerHTML=g[2].map(k=>`<label for
 $('#goals').addEventListener('change',e=>{goal=e.target.value;fields()});
 $('#fields').addEventListener('input',e=>{(val[goal]??={})[e.target.name]=e.target.value;show()});
 fields();
-for(const p of $$('pre:not([data-nocopy])')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';b.onclick=async()=>{const c=p.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)};p.append(b)}
+for(const p of $$('pre:not([data-nocopy])')){const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';b.onclick=async()=>{const c=p.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(c);b.textContent=document.execCommand('copy')?'Copied':'Selected'}setTimeout(()=>b.textContent='Copy',1600)};p.append(b)}
 for(const c of $$('.stack tbody td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
 const links=$$('nav a'),heads=$$('h2[id]');let tick=0;
 const mark=()=>{tick=0;const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;const h=end?heads.at(-1):heads.filter(x=>x.getBoundingClientRect().top<innerHeight*.25).at(-1);for(const a of links)h&&a.hash==='#'+h.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};

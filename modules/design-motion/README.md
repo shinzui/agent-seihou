@@ -4,6 +4,8 @@ Generates one agent skill for interface motion on React Aria Components. It firs
 
 The generated skill is `design-motion`, in `agents/skills/design-motion/`. Its entry file holds the decision, and it loads the values, the rules, the techniques or the review procedure when a task needs them.
 
+[guide.html](guide.html) explains the skill to the people who use it, with an example to try: find out whether a change should animate. Open it in a browser. It is not installed into projects.
+
 Install and apply from the consuming project's root:
 
 ```sh
