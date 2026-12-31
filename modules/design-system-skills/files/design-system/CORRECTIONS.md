@@ -15,6 +15,9 @@ An entry is added when any system on this base would need it, and removed when a
 | `alpha-text` | `text-[a-z-]+/[0-9]+` | Text dimmed by an alpha has no measured contrast. Use `text-muted-foreground`. |
 | `primary-text` | `text-primary` | As the color of text, as in a `link` variant, use `text-primary-text`. `primary` is a fill, and too dark for text on a dark page. |
 | `primary-hover` | `bg-primary/` | Use `hover:bg-primary-hover`, which is measured. |
+| `faint-focus` | `ring-ring/` | A focus ring at half strength is too faint. Delete it together with the `outline-none` beside it, so that the ring of `base.css` shows, or draw `outline-2 outline-ring` on the part a person sees. |
+| `selected-edge` | `data-selected:bg-primary` | On a dark page the primary fill does not stand out enough to be the only sign that a control is on. Give the selected part `border-ring` as well, and declare the pairing. |
+| `state-order` | `hover:`, `data-hovered` | A hover or press class meant for the off state can win over the selected one, because the variants for state add no specificity. Write the combined state too, such as `data-selected:data-hovered:bg-primary-hover`. |
 | `field-tint` | `bg-input/` | A translucent field under a placeholder is measured on every surface that holds the field, popovers and dialogs included, or replaced by `bg-background`. |
 | `mixed-roles` | `color-mix` | Use a role with an opacity, such as `hover:bg-secondary/80`. A stock class that mixes two roles and adds no color may be allowed by its exact text instead. |
 | `shadowed-parameter` | `(className, className)` | A render callback whose parameter repeats an outer prop's name, such as `className` or `children`, trips a shadowing lint where the project has one. Rename the parameter. |
@@ -23,7 +26,7 @@ An entry is added when any system on this base would need it, and removed when a
 
 The `alpha-text`, `field-tint`, `mixed-roles` and `shadowed-parameter` entries come from `mori://shinzui/kasane/plans/7-publish-the-form-controls-through-the-registry`, `mori://shinzui/kasane/plans/8-publish-the-overlay-components-through-the-registry` and `mori://shinzui/kasane/plans/9-publish-the-layout-and-navigation-components-through-the-registry`.
 
-Nothing in the gate reports `dark-utilities`, `alpha-text`, `primary-text`, `primary-hover` or `field-tint`, so search for them.
+Nothing in the gate reports `dark-utilities`, `alpha-text`, `primary-text`, `primary-hover`, `faint-focus`, `selected-edge`, `state-order` or `field-tint`, so search for them.
 
 ## By component
 
@@ -33,7 +36,7 @@ The backdrop is `bg-black/10`, a raw color that the lint rejects. Use the role `
 
 ### `sidebar-active`: sidebar
 
-Search for `data-active={isActive}`. An inactive item renders `data-active="false"`, and the `data-active:` variant tests only that the attribute is present, so every item looks current. Write `data-active={isActive || undefined}` in all four places. Source: `mori://shinzui/hiroba/okf/friction-log/concepts/FRIC-5`.
+Search for `data-active={isActive}`. An inactive item renders `data-active="false"`, and a `data-active:` variant that tests only for the attribute makes every item look current. The variant in the stylesheet of shadcn 4.24.1 leaves out the value false, and a selector written by hand does not. Write `data-active={isActive || undefined}` in all four places, which is right with either. Source: `mori://shinzui/hiroba/okf/friction-log/concepts/FRIC-5`.
 
 ### `switch-label-in-track`: switch
 
@@ -64,6 +67,8 @@ Move the size, border, focus, invalid and selected classes from the root to the 
 ### `checkbox-label-in-box`: checkbox
 
 The same defect: the root is the box, and a label shows as a few clipped letters. Make the root the row and `checkbox-indicator` the box, with the `group-data-…/checkbox:` form. Show a minus icon while the state is indeterminate. Source: `mori://shinzui/en-ui/okf/friction-log/concepts/FRIC-1`.
+
+React Aria marks its one-piece `Switch`, `Checkbox` and `Radio` as deprecated from 1.23, in favor of `SwitchField` with `SwitchButton` and their like. The stock files still use the old ones. Stay with them until the stock file moves, unless the control needs a description or an error of its own.
 
 ### `table-composition`: table
 

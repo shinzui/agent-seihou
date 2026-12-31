@@ -108,7 +108,7 @@ Add the export line to `packages/ui/src/components/index.ts`, run `bunx oxfmt --
 
 ## Definition of done
 
-Run each row and report its result.
+Run each row, and put this table in your report with a result in every row.
 
 | Search or command | What it proves |
 | --- | --- |

@@ -55,7 +55,9 @@ To see it working, generate a scratch design system from the scaffolding modules
 
 ## Surprises & Discoveries
 
-(None yet.)
+- Verified facts, 2026-12-30, from the five modules as built and from a design system generated from them. They match this plan except here. The role of an author is recognized by `scripts/registry/`, because the documentation application can be turned off. The prefix is written in `tokens/tokens.config.json`. A pairing may also name its schemes with the key `themes`. The token toolchain's own tests are in `packages/tokens/test/toolchain/`. The consumer's default and only supported origin is a local checkout; the record defines the kind `github` and the script refuses it. The synchronization also refuses an origin whose packages are not installed or that is not at `origin.ref`. Until the first `tokens:release`, `release.json` holds no contents and nothing is checked. The starter's lightness steps are closer together at the light end than this plan's numbers for a ramp, so the skill tells the agent to take the lightness of each step from the ramps the project has.
+- A stock component needs three corrections that this plan did not know: the import of `cn`, the missing `lucide-react`, and the `dark:` color utilities, which stand in most stock files and paint combinations nobody measured. Nothing in the gate reports the last one. `CORRECTIONS.md` has them with the others.
+- `seihou run` treats the first module it is given as the primary one, so the command in Concrete Steps reports the cycle `design-tokens -> ui-registry`. Name `ui-registry` first: `seihou run ui-registry -m design-tokens -m design-lint -m ui-package -m design-system-skills`.
 
 
 ## Decision Log
@@ -94,6 +96,14 @@ To see it working, generate a scratch design system from the scaffolding modules
 
 - Decision: The module's entry in `seihou-registry.dhall` is added in Milestone 1, and the trials run their gate through a scratch `justfile`.
   Rationale: `seihou install` refuses a module name that the cloned registry does not list, and the trials of Milestone 5 install from a clone, so the entry cannot wait for the publication milestone. The root `check` script and the `justfile` come from a module that a later plan creates, so until then a scratch project has no `just check` unless this plan writes one.
+  Date: 2026-12-30
+
+- Decision: The skill was written in one step, without the draft stage of Milestone 1. The content test and the lint ran first against the registration alone and failed, and all catalog entries were added with the module.
+  Rationale: The facts were checked against a generated project before the text was written, so placeholder files would have proven nothing that the tests do not prove with the final ones.
+  Date: 2026-12-30
+
+- Decision: `dark:` color utilities are removed from every fetched component and not only reported.
+  Rationale: `STACK.md` already rules them out, a role has a value for each scheme, and a dark-only tint is a combination the contrast gate never saw.
   Date: 2026-12-30
 
 
