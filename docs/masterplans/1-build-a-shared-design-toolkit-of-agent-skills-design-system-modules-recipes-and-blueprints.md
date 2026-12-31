@@ -101,8 +101,8 @@ The three reference skill collections are outside Mori and are cited by upstream
 | 3 | Design review and stress-testing skills | docs/plans/5-add-the-design-review-and-stress-testing-skills.md | EP-1 | EP-7 | Complete |
 | 4 | Design brief and exploration skills | docs/plans/6-add-the-design-brief-and-exploration-skills.md | EP-1 | EP-5 | Complete |
 | 5 | design-tokens module | mori://shinzui/seihou-modules/plans/16-add-a-design-tokens-module-with-an-engine-neutral-token-build-and-contrast-gate | None | EP-1 | Complete |
-| 6 | design-lint module | mori://shinzui/seihou-modules/plans/17-add-a-design-lint-module-that-enforces-design-tokens | EP-5 | None | In Progress |
-| 7 | ui-package module | mori://shinzui/seihou-modules/plans/18-add-a-ui-package-module-for-react-aria-components-on-the-shadcn-aria-base | EP-5, EP-6 | None | Not Started |
+| 6 | design-lint module | mori://shinzui/seihou-modules/plans/17-add-a-design-lint-module-that-enforces-design-tokens | EP-5 | None | Complete |
+| 7 | ui-package module | mori://shinzui/seihou-modules/plans/18-add-a-ui-package-module-for-react-aria-components-on-the-shadcn-aria-base | EP-5, EP-6 | None | In Progress |
 | 8 | ui-registry and ui-consumer modules | mori://shinzui/seihou-modules/plans/19-add-registry-distribution-and-consumer-sync-modules-for-design-system-components | EP-7 | None | Not Started |
 | 9 | Design-system workflow skill | docs/plans/7-add-the-design-system-workflow-skill-for-tokens-components-and-consumers.md | EP-1, EP-5, EP-6, EP-7, EP-8 | EP-3 | Not Started |
 | 10 | Migrate Kasane onto the shared modules | mori://shinzui/kasane/plans/10-migrate-kasane-onto-the-shared-design-system-modules | EP-1, EP-5, EP-6, EP-7, EP-8, EP-9 | EP-3 | Not Started |
@@ -281,7 +281,7 @@ In seihou-modules: the engine-neutral token contract and its naming rules; the r
 
 ## Progress
 
-EP-1 is complete since 2026-12-30: the module `design-skills` 0.1.0 is in the registry of this repository and its trials pass. EP-2 is complete since the same day, as the module `design-motion` 0.1.0. EP-5 is complete since the same day, as the module `design-tokens` 0.1.0 in `mori://shinzui/seihou-modules`. EP-3 is complete, as the module `design-review` 0.1.0. EP-4 is complete, as the module `design-direction` 0.1.0. EP-6 is in progress. All thirteen child plans are drafted and registered, and their shared names, paths and ownership were reconciled against this document on 2026-12-30. A review before implementation, on the same day, then checked every child against this document, the two specifications and the three working trees; the Decision Log records what it settled, and this document and all thirteen children were corrected to match.
+EP-1 is complete since 2026-12-30: the module `design-skills` 0.1.0 is in the registry of this repository and its trials pass. EP-2 is complete since the same day, as the module `design-motion` 0.1.0. EP-5 is complete since the same day, as the module `design-tokens` 0.1.0 in `mori://shinzui/seihou-modules`. EP-3 is complete, as the module `design-review` 0.1.0. EP-4 is complete, as the module `design-direction` 0.1.0. EP-6 is complete, as the module `design-lint` 0.1.0. EP-7 is in progress. All thirteen child plans are drafted and registered, and their shared names, paths and ownership were reconciled against this document on 2026-12-30. A review before implementation, on the same day, then checked every child against this document, the two specifications and the three working trees; the Decision Log records what it settled, and this document and all thirteen children were corrected to match.
 
 Four gates belong to the initiative and to no single child.
 
@@ -297,6 +297,9 @@ One user action is pending and is described under Integration Points, publicatio
 
 - EP-5 proved the `light-dark()` form on 2026-12-30 in Chromium, Firefox and WebKit, in class mode and in system mode, so the fallback to two blocks is not needed. The Vite setting is the expected one, `build.cssTarget: ["chrome123", "firefox120", "safari17.5"]`. Without it, a production build with Vite 8.4.6 fails the nested-region checks. EP-8 and EP-11 put it in every Vite configuration they generate.
 - The class helper `cn` 0.5.2 does not know the token utilities. `cn("text-body text-muted-foreground")` drops `text-body`, and it keeps both classes of a pair such as `z-10 z-overlay` or `duration-100 duration-fast`. EP-7 owns the class helper, so it must configure it for the token names and test these cases; every wrapper that merges a caller's classes depends on it.
+- EP-6 confirmed that `@shadcn/lint` reads role names from the generated `tailwind.css`, in a design system and in a consumer, and that it reads `composeRenderProps`. A function-valued `className` is read only when it uses `cn` or `cva`, so the policy requires that. The rule's own message for an unknown color suggests declaring `--color-<name>` in the stylesheet, which is wrong under the token contract; `STACK.md` in `design-skills` now says so.
+- The stock `tabs`, `switch`, `sidebar`, `badge` and `button` of the shadcn React Aria base contain `transition-all`, which the policy rejects. EP-7 corrects each one it ships, and EP-9 lists the correction.
+- A generated route tree carries a bare `eslint-disable`, which the boundary tests reject. EP-11 ignores `**/routeTree.gen.ts` in `.oxlintrc.json`. EP-10 must settle three uses in Kasane that the adopted policy rejects: `h-screen` in `apps/docs/src/app.tsx`, palette steps in `packages/ui/test/theme.test.ts`, and a direct `react-aria-components` import in `apps/docs/src/components/search-palette.tsx`.
 
 
 ## Decision Log

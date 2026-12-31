@@ -79,4 +79,4 @@ Six lint rules read JSX and class helpers:
 
 Boundary tests cover stylesheets, which the linter does not read. The commands have the same names in every project: `bun run typecheck`, `bun run lint`, `bun run format:check` and `bun run test`. `just check` runs the whole gate.
 
-Fix a lint finding at its cause. A disable comment is the last resort and states its reason.
+Fix a lint finding at its cause. The message for an unknown color suggests declaring `--color-<name>` in the stylesheet. Do not: a missing role is added to the token sources, through `design-system`. A disable comment is the last resort and states its reason.
