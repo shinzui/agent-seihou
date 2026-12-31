@@ -27,6 +27,7 @@ Every artifact below is published by the `agent-seihou` registry and documented 
 - [exec-plan](/modules/exec-plan.md)
 - [master-plan](/modules/master-plan.md)
 - [technical-docs](/modules/technical-docs.md)
+- [design-skills](/modules/design-skills.md)
 
 ## Recipes
 

@@ -50,13 +50,16 @@ You can see it working in three ways. The generation test creates a scratch proj
 - [x] Milestone 1 (2026-12-30): the module `design-skills` generates three linked skills, the entry skill and the five protocol files carry their content, the authoring guide exists, and both the skill lint and the generation test pass. `validate-module --lint` is clean, the lint file has 30 passing tests including 25 mutations, the generation test has 4, and removing the draft flags made the first lint test fail.
 - [x] Milestone 2 (2026-12-30): `design-craft` carries its five reference files and passes the lint without the draft flag.
 - [x] Milestone 3 (2026-12-30): `design-a11y` carries its five reference files and passes the lint without the draft flag.
-- [ ] Milestone 4: the six trials in Validation and Acceptance pass against the planted-defect fixture.
-- [ ] Milestone 5: the module is published in the registry, the Mori manifest, the README and the generated documentation, and the decision record is written.
+- [x] Milestone 4 (2026-12-30): the six trials in Validation and Acceptance pass against the planted-defect fixture. The craft trial found 11 of 11 defects and flagged none of the 4 non-defects; the accessibility trial found 7 of 7. Trials 4 and 6 were run twice, for the reasons in Surprises & Discoveries.
+- [x] Milestone 5 (2026-12-30): the module is published in the registry, the Mori manifest, the README and the generated documentation, and the decision record is written.
 
 
 ## Surprises & Discoveries
 
-(None yet.)
+- The trials ran as `claude -p` (Claude Code 2.1.358) with the slash-command form of each request, which a non-interactive run accepts. Each trial had its own fresh project, so the six ran in parallel and nothing had to be restored between them. The variables that mark a child of the running session (`CLAUDECODE`, `CLAUDE_CODE_SESSION_ID` and similar) were unset.
+- The fourth trial first found six of seven defects and rejected the seventh correctly: a 16 pixel button that stands alone meets the spacing exception of WCAG 2.5.8. The fixture was wrong, not the skill. It now has two such buttons 20 pixels apart, and the second run reported both.
+- The sixth trial first chose the grid-row technique without naming its tier, because `MODERN-CSS.md` had the technique in a note and not in its table. It is now a row, widely available since 2025-04-27 (`grid-animation` in `web-features`), and the second run named the tier.
+- Sessions reported defects outside their skill's areas in a closing remark. That is useful and stays within `REPORT.md`, because the areas are marked not reviewed and the remarks do not enter the verdict.
 
 
 ## Decision Log
@@ -136,7 +139,11 @@ You can see it working in three ways. The generation test creates a scratch proj
 
 ## Outcomes & Retrospective
 
-(To be filled during and after implementation.)
+Completed on 2026-12-30. `seihou run design-skills` installs three skills and five protocol files, a lint and a generation test hold them to written conventions, and six fresh agent sessions behaved as Purpose promised.
+
+The mutation tests with a synthetic second module paid for themselves at once: the lint was accepted before the domain skills existed, and it already covers modules that later plans add. The trials changed one protocol file and one fixture, and no rule.
+
+What remains open: the protocol files describe token, lint and component contracts that plans in `mori://shinzui/seihou-modules` are still building, so a mismatch found there becomes a patch release here. The proposed seventh trial, in a second harness, was not run. The full `bun test` suite was not run, because it needs the legacy Seihou binary. No friction was recorded under this plan.
 
 
 ## Context and Orientation

@@ -96,7 +96,7 @@ The three reference skill collections are outside Mori and are cited by upstream
 
 | # | Title | Path | Hard Deps | Soft Deps | Status |
 |---|-------|------|-----------|-----------|--------|
-| 1 | Design skill foundation with the core craft and accessibility skills | docs/plans/3-add-the-design-skill-foundation-with-the-core-craft-and-accessibility-skills.md | None | None | In Progress |
+| 1 | Design skill foundation with the core craft and accessibility skills | docs/plans/3-add-the-design-skill-foundation-with-the-core-craft-and-accessibility-skills.md | None | None | Complete |
 | 2 | Motion design skill | docs/plans/4-add-the-motion-design-skill.md | EP-1 | None | Not Started |
 | 3 | Design review and stress-testing skills | docs/plans/5-add-the-design-review-and-stress-testing-skills.md | EP-1 | EP-7 | Not Started |
 | 4 | Design brief and exploration skills | docs/plans/6-add-the-design-brief-and-exploration-skills.md | EP-1 | EP-5 | Not Started |
@@ -281,7 +281,7 @@ In seihou-modules: the engine-neutral token contract and its naming rules; the r
 
 ## Progress
 
-EP-1 and EP-5 are in progress, in parallel, since 2026-12-30. All thirteen child plans are drafted and registered, and their shared names, paths and ownership were reconciled against this document on 2026-12-30. A review before implementation, on the same day, then checked every child against this document, the two specifications and the three working trees; the Decision Log records what it settled, and this document and all thirteen children were corrected to match.
+EP-1 is complete since 2026-12-30: the module `design-skills` 0.1.0 is in the registry of this repository and its trials pass. EP-5 is in progress. All thirteen child plans are drafted and registered, and their shared names, paths and ownership were reconciled against this document on 2026-12-30. A review before implementation, on the same day, then checked every child against this document, the two specifications and the three working trees; the Decision Log records what it settled, and this document and all thirteen children were corrected to match.
 
 Four gates belong to the initiative and to no single child.
 

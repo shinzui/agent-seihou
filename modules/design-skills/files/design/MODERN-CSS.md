@@ -48,7 +48,8 @@ When you choose a feature, name its tier, and for the second and third tiers say
 | `overflow: clip` | Clipping without a scroll container | Widely | 2026-12-30 |
 | `@starting-style` | Entrance on insertion; replaces a mount flag set by script | Newly | 2026-12-30 |
 | `transition-behavior: allow-discrete` | Exit to `display: none`, together with the row above | Newly | 2026-12-30 |
-| `interpolate-size` | Animating to `auto`; replaces measuring height in script | Limited | 2026-12-30 |
+| Animating a grid row from `0fr` to `1fr` | Expanding to a natural height; replaces measuring height in script | Widely | 2026-12-30 |
+| `interpolate-size` | Animating to `auto` in one declaration | Limited | 2026-12-30 |
 | `linear()` easing | A sampled curve | Widely | 2026-12-30 |
 | Individual transforms | `translate`, `scale`, `rotate` with their own timing | Widely | 2026-12-30 |
 | View transitions, same document | A shared element or a page state; replaces a layout-animation library | Newly | 2026-12-30 |
@@ -69,7 +70,7 @@ When you choose a feature, name its tier, and for the second and third tiers say
 
 ## Notes
 
-- **Expanding a section to its natural height.** Animate a grid row from `0fr` to `1fr`, with `overflow: hidden` and `min-height: 0` on the child. That animates in every current browser. `interpolate-size: allow-keywords` is the shorter form and is limited, so put it inside `@supports` and let the section open at once elsewhere. Never measure the height in script.
+- **Expanding a section to its natural height.** Animate a grid row from `0fr` to `1fr`, with `overflow: hidden` and `min-height: 0` on the child. That is widely available and needs no fallback. `interpolate-size: allow-keywords` is the shorter form and is limited, so put it inside `@supports` and let the section open at once elsewhere. Never measure the height in script.
 - **Entering and leaving the page.** `@starting-style` with `allow-discrete` is for elements that RAC does not manage. On a RAC overlay use `data-entering` and `data-exiting`.
 - **Safari and `overscroll-behavior`.** Treat containment as an improvement, not as the thing that keeps a page usable.
 

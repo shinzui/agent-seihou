@@ -49,6 +49,12 @@
     , description = Some "Agent skills for writing tutorials, how-to guides, reference, explanations, and code walkthroughs"
     , tags = [ "claude", "agents", "skill", "docs" ]
     }
+  , { name = "design-skills"
+    , version = Some "0.1.0"
+    , path = "modules/design-skills"
+    , description = Some "Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules"
+    , tags = [ "claude", "agents", "skill", "design" ]
+    }
   ]
 , recipes =
   [ { name = "haskell-cli-app-with-agents"

@@ -58,6 +58,13 @@ in  Schema.Project::{
           , description = Some
               "Agent skills for writing tutorials, how-to guides, reference, explanations, and code walkthroughs."
           }
+        , Schema.SeihouArtifact::{
+          , kind = Schema.SeihouArtifactKind.Module
+          , name = "design-skills"
+          , sourcePath = "modules/design-skills"
+          , description = Some
+              "Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules."
+          }
         ]
       }
     , okfBundles =
@@ -148,6 +155,15 @@ in  Schema.Project::{
             "Agent skills for writing tutorials, how-to guides, reference, explanations, and code walkthroughs."
         , modulePath = "modules/technical-docs"
         , tags = [ "claude", "agents", "skill", "docs" ]
+        , dependencies = [ "agent-gitignore" ]
+        }
+      , Schema.SeihouTemplate::{
+        , name = "design-skills"
+        , version = Some "0.1.0"
+        , description = Some
+            "Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules."
+        , modulePath = "modules/design-skills"
+        , tags = [ "claude", "agents", "skill", "design" ]
         , dependencies = [ "agent-gitignore" ]
         }
       ]

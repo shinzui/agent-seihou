@@ -20,6 +20,7 @@ every time. Run them with `seihou run`.
 | [`exec-plan`](modules/exec-plan) | `0.18.0` | Claude skill for creating and managing execution plans (ExecPlans) |
 | [`master-plan`](modules/master-plan) | `0.18.0` | Claude skill for creating and managing master plans (MasterPlans) |
 | [`technical-docs`](modules/technical-docs) | `0.1.0` | Agent skills for writing tutorials, how-to guides, reference, explanations, and code walkthroughs |
+| [`design-skills`](modules/design-skills) | `0.1.0` | Agent skills for interface design on React Aria Components: an entry skill with shared protocol files, craft rules, and accessibility rules |
 
 Each module directory contains its own `README.md` with full variable, prompt,
 dependency, and generated-file reference. `module.dhall` is the authoritative source.
@@ -215,6 +216,10 @@ projects, including schema-6 upgrades, clean clones, and linked worktrees:
 SEIHOU_TEST_BIN=/absolute/path/to/seihou-0.10.0.0 \
 SEIHOU_LEGACY_TEST_BIN=/absolute/path/to/seihou-0.9.0.0 bun test
 ```
+
+Design skill modules follow the conventions in
+[`docs/guides/design-skill-authoring.md`](docs/guides/design-skill-authoring.md), which
+`tests/design-skill-lint.test.ts` enforces.
 
 Validate an artifact before publishing it, and keep the generated bundle in step:
 
