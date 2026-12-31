@@ -16,6 +16,11 @@ provenance:
       at: 2026-12-31T01:20:11Z
       mode: "update"
       note: "Pre-implementation review applied: procedure-skill registration with drafts, description within 400 characters, seven Where-it-lives labels without commands, picker transpile test, zero-context staging"
+    - model: "claude-opus-5-6"
+      harness: "claude-code"
+      at: 2026-12-31T02:19:22Z
+      mode: "implement"
+      note: "Implementing EP-4: module design-direction"
 ---
 
 # Add the design brief and exploration skills

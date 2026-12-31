@@ -75,4 +75,13 @@ export const designSkillModules: DesignSkillModule[] = [
       { name: "design-stress", kind: "procedure" },
     ],
   },
+  {
+    module: "design-direction",
+    requires: ["agent-gitignore", "design-skills"],
+    attribution: "design-brief/ATTRIBUTION.md",
+    skills: [
+      { name: "design-brief", kind: "procedure" },
+      { name: "design-explore", kind: "procedure" },
+    ],
+  },
 ];
