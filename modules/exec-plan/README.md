@@ -4,7 +4,7 @@
 > self-contained design documents that guide implementation of features and system
 > changes.
 
-**Version:** `0.17.0`
+**Version:** `0.18.0`
 
 ## Overview
 
@@ -45,6 +45,26 @@ not call for, something only the user can supply, or a point the plan marks for 
 `PLANS.md` now requires a plan to be executable without supervision, with its decisions
 settled while planning, and is written for a capable reader with no context instead of a
 novice, so plans define project-specific terms and not standard engineering vocabulary.
+
+Since `0.18.0`, carrying a plan through has three more limits, for every project. Evidence
+that contradicts a premise the design rests on is a reason to pause, even when the steps
+could still be followed. Experiments, benchmarks, and investigations that no acceptance
+criterion or open decision needs are outside the plan, like unrequested features. When the
+user questions the cost, speed, complexity, or direction of the work, the skill stops and
+reassesses instead of trying another approach. `PLANS.md` orders a prototype before the
+work that depends on its answer.
+
+With `discipline.enabled` (off by default), the skill gains a Risk and Budget section for
+projects where a wrong design bet or a long experiment is expensive: new architecture,
+performance work, long builds, research spikes. A plan names the assumption its design
+most depends on, or says it has none; a plan with none is carried through as before.
+Otherwise its first milestone is the smallest implementation that proves or disproves the
+assumption, with a discard criterion, and exhaustive runs wait for a final qualification
+milestone. The skill then also pauses when the proof meets its discard criterion, before
+an experiment the plan does not list that is expected to exceed `discipline.budget`
+(`2 hours` by default), and after a third distinct approach to one acceptance criterion
+fails. Builds and checks that acceptance requires are not experiments and are never
+subject to the budget, so a long Haskell or Nix build needs no approval.
 
 With `intentions.rei` (off by default; `0.15.0` did this for every `intentions.enabled`
 project), closing out a plan completes its intention in
@@ -90,6 +110,8 @@ Repeating it repairs deleted or wrongly targeted links without changing shared s
 | `skill.name` | `text` | `exec-plan` | yes | `[a-z][a-z0-9-]*` | Name of the skill directory |
 | `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an `Intention:` trailer to commits |
 | `intentions.rei` | `bool` | `false` | no | — | Complete the plan's intention in Rei at close-out — needs `intentions.enabled` and the `rei` CLI; leave off when you do not use Rei |
+| `discipline.enabled` | `bool` | `false` | no | — | Add the Risk and Budget section — a plan proves its riskiest assumption first, and an unplanned experiment above `discipline.budget` needs approval; for projects where a wrong design bet or a long experiment is expensive |
+| `discipline.budget` | `text` | `2 hours` | no | `[1-9][0-9]* (minute\|minutes\|hour\|hours)` | Duration above which an experiment, benchmark, or investigation the plan does not list needs the user's approval; builds and checks that acceptance requires are exempt |
 
 ## Prompts
 
@@ -97,6 +119,8 @@ The following values are asked interactively (unless supplied via `--var`):
 
 - **`intentions.enabled`** — Enable intention tracking for commits?
 - **`intentions.rei`** — Complete intentions in Rei at plan close-out? (asked when `Eq intentions.enabled true`)
+- **`discipline.enabled`** — Add risk and budget discipline? (for projects where a wrong design bet or a long experiment is expensive)
+- **`discipline.budget`** — Longest unplanned experiment allowed without approval (asked when `Eq discipline.enabled true`)
 
 ## Dependencies
 
@@ -117,6 +141,7 @@ Variables this module exposes to parent modules:
 When run, this module writes:
 
 - `agents/skills/{{skill.name}}/SKILL.md` — strategy: `template`
+  - The Risk and Budget section is included only when `discipline.enabled` is `true`
 - `agents/skills/{{skill.name}}/PLANS.md` — strategy: `copy`
 - `agents/skills/{{skill.name}}/ADR.md` — strategy: `copy`
 - `agents/skills/{{skill.name}}/init-plan.ts` — strategy: `copy`
@@ -239,6 +264,14 @@ keep working unchanged. Update the module to install the refreshed `SKILL.md`,
 `PLANS.md`, `init-plan.ts`, and intention section. Plans created earlier do not carry the
 skeleton's new sentence about implementing without stopping between milestones; the skill
 applies that rule to them all the same.
+
+No migration is declared for `0.17.0` → `0.18.0`. The change is to the skill's
+instructions and one sentence of `PLANS.md`; existing plans, frontmatter, and scripts keep
+working unchanged. Updating leaves `discipline.enabled` off. To turn it on in a project,
+re-run with `seihou run exec-plan --var discipline.enabled=true`, adding
+`--var "discipline.budget=30 minutes"` to change the budget. Plans written before the
+section was enabled name no riskiest assumption; state one, or that there is none, when
+you next update such a plan.
 
 ## Removal
 

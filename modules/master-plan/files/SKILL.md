@@ -42,14 +42,27 @@ Use the scripts for these steps instead of picking numbers, writing skeletons, o
 
 A request to implement a MasterPlan covers the whole initiative: every child ExecPlan in dependency order, every integration gate, and the close-out. The MasterPlan is the approval, so no child plan needs a fresh go-ahead. Keep working until the initiative is complete, unless the user named a narrower scope such as one child plan or "stop after EP-2".
 
-Completing a child plan is not a stopping point. Update the registry, close out the child, and start the next eligible child in the same turn. The same holds between the milestones of a child. The exec-plan skill's Carrying a Plan Through applies to every child: the routine steps that need no approval, the ordinary obstacles to work through, and the short list of reasons to pause for the user.
+Completing a child plan is not a stopping point. Update the registry, close out the child, and start the next eligible child in the same turn. The same holds between the milestones of a child. The exec-plan skill's Carrying a Plan Through applies to every child: the routine steps that need no approval, the ordinary obstacles to work through, the short list of reasons to pause for the user, and what to do when the user questions the cost or direction of the work.
 
 Two things are specific to coordinating several plans:
 
 - Restructuring the decomposition is coordination work, not a reason to pause, as long as every acceptance obligation survives. When implementation shows that a child should be split, merged, or reordered, update the MasterPlan first, cascade the change to the affected children, record it in the Decision Log, and continue. Dropping a child's work without a replacement, or adding, dropping, or weakening an outcome of the initiative, changes its scope, and that is the user's decision.
-- A blocked child does not block the initiative. A child is blocked when a hard dependency is unmet or when it has reached one of the exec-plan skill's reasons to pause; difficulty alone is not a block. Continue with other work that is ready in dependency order. Pause only when nothing can proceed, and then name the concrete unmet prerequisite.
+- A blocked child does not block the initiative. A child is blocked when a hard dependency is unmet or when it has reached one of the exec-plan skill's reasons to pause; difficulty alone is not a block. Continue with other work that is ready in dependency order. The exception is a child that paused because evidence contradicts a premise other children also rest on: those children are blocked with it, whatever the registry says, so continue only with work that does not depend on that premise. Pause only when nothing can proceed, and then name the concrete unmet prerequisite.
 
 Before you pause for any reason, finish everything that does not depend on the answer, including other child plans, and record the open question in the MasterPlan so the state survives. Then ask one specific question, give your recommendation, and end the turn on that question.
+{{#if Eq discipline.enabled true}}
+
+
+## Risk and Budget
+
+The exec-plan skill's Risk and Budget section applies to every child plan. An initiative adds one rule, because an unproven assumption shared by several children is the most expensive kind.
+
+**When creating a MasterPlan.** Name the assumption the decomposition most depends on that the repository does not already prove. State it in Decomposition Strategy, or state there that the initiative has none, and then the rest of this section does not apply. Otherwise make proving it the first work of the initiative: a first child plan, or the first milestone of the child that owns it, that is the smallest end-to-end slice able to prove or disprove the assumption, with a discard criterion. Give every child that rests on the assumption a hard dependency on that proof in the registry and the Dependency Graph, so that none of them starts before it is accepted.
+
+**When implementing.** If the proof meets its discard criterion, pause for the user with the evidence and a proposed new decomposition. Re-planning the children around a failed assumption changes the architecture of the initiative, so it is not the restructuring that Carrying an Initiative Through lets you do unasked. Children that do not rest on the assumption still proceed.
+
+**When reviewing a MasterPlan.** Check that it names its riskiest assumption or says it has none, and that every child resting on the assumption has a hard dependency on the proof.
+{{/if}}
 
 
 ## Modes of Operation

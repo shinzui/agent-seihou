@@ -42,11 +42,12 @@ A request to implement a plan covers the whole plan: every milestone, the valida
 
 None of the following is a reason to end your turn or to ask whether to continue: a milestone was accepted, a commit landed, the checks pass, the plan was updated, the session has run long, or you have a summary ready to give. Go straight on to the next milestone. A long run is expected, and the plan and the commits hold its state, so do not summarize and hand off, or suggest a new session, on account of context length. The routine steps of the work need no approval: editing code and tests within the plan's scope, running builds and checks, committing with the trailers below, updating the plan, recording provenance and friction, and creating or updating ADRs. Invoking this skill to implement a plan is the request to commit the work as it proceeds, following the repository's branch conventions. It does not extend to pushing or opening a pull request unless the user asked for that.
 
-Work through ordinary obstacles. A failing test, a build error, a timeout, a flaky command, a tool that behaves differently from what the plan describes, or a file that has moved is something to diagnose and fix, or to work around while recording the friction. Where the plan is silent or wrong about a detail, choose what best serves the plan's purpose and carry on, recording the choice in the Decision Log when a later contributor would need to know it. Notes that an earlier session left in the plan are context to check against the working tree, not instructions to stop.
+Work through ordinary obstacles. A failing test, a build error, a timeout, a flaky command, a tool that behaves differently from what the plan describes, or a file that has moved is something to diagnose and fix, or to work around while recording the friction. Diagnosis serves the next decision: once you know enough to choose the fix, stop investigating and make it. Where the plan is silent or wrong about a detail, choose what best serves the plan's purpose and carry on, recording the choice in the Decision Log when a later contributor would need to know it. Notes that an earlier session left in the plan are context to check against the working tree, not instructions to stop.
 
 Pause for the user only when the work needs their judgment or something only they can provide:
 
 - The plan cannot be followed as written, and the workable alternative is a material deviation: it would change the plan's scope, acceptance criteria, architecture, or public interfaces, or contradict a recorded decision or ADR.
+- Evidence from the work contradicts a premise the plan's design rests on: a prototype fails its criterion, a dependency cannot do what the plan assumes, or a measurement rules the approach out. The steps may still be followable, but working around a failed premise is how days go into a design that should have been reconsidered.
 - The plan leaves open a decision that changes what the user gets or commits the project to something durable, and nothing in the plan, the ADRs, or the repository settles it. A choice between implementations that deliver the same accepted outcome is yours to make.
 - The next step is destructive or hard to reverse, such as deleting data or files you did not create, rewriting published history, or changing a shared or production system, and the plan does not call for it.
 - Something is missing that only the user can supply, such as credentials or access they have not granted.
@@ -55,6 +56,29 @@ Pause for the user only when the work needs their judgment or something only the
 Anything short of these is a detail. A different file, name, library call, or order of steps that delivers the same accepted outcome is an adaptation to make and record, not a deviation to ask about.
 
 Before you pause, finish every part of the plan that does not depend on the answer, and record the open question in the plan so the state survives. Then ask one specific question, give your recommendation, and end the turn on that question, not on a promise or a list of next steps. These rules add to the confirmation your harness or the repository requires for risky actions; they do not replace it.
+
+When the user questions the cost, speed, complexity, or direction of the work, stop where you are and reassess. That is not a cue to try another approach or to start another experiment. Say what the work has cost and what it has established, name what in your process led there and not only the latest symptom, give your recommendation, and wait for their answer. An instruction to stop or to wrap up works the same way: commit what is complete, say what is left uncommitted and why, and start nothing new.
+{{#if Eq discipline.enabled true}}
+
+
+## Risk and Budget
+
+In this repository a wrong design bet or an unplanned experiment is expensive, so two things are added to Carrying a Plan Through: a plan proves its riskiest assumption first, and discretionary work above a budget needs the user's approval. The rest of that section stands, including carrying a plan through without stopping between milestones.
+
+**When creating a plan.** Name the assumption the design most depends on that the repository does not already prove: an interface nobody has exercised, a performance property, a library capability, an approach that is new here. State it in Context and Orientation, or state there that the plan has none, and then the rest of this paragraph does not apply. Otherwise make the first milestone the smallest implementation that proves or disproves the assumption, and give it a discard criterion: the observation that would mean the design should be reconsidered. Later milestones build on the proof and do not start before it is accepted. Keep feasibility, implementation, and final qualification apart: exhaustive benchmarks, full test matrices, and similar long runs belong in a final qualification milestone, and only when acceptance needs them. List each experiment, benchmark, or investigation expected to take more than {{discipline.budget}}, with the decision it informs. A run the plan lists is approved along with the plan.
+
+**When implementing.** These are reasons to pause for the user, in addition to the ones in Carrying a Plan Through:
+
+- The proving milestone met its discard criterion. Report the evidence and what you would change. Do not redesign around the failure and continue.
+- You are about to start an experiment, benchmark, or investigation that the plan does not list and that you expect to take more than {{discipline.budget}}. Estimate its cost first, then ask, saying what decision it informs and why a cheaper check will not do. Builds and checks that a milestone's acceptance requires are not experiments and need no approval, however long they take.
+- A third distinct approach to the same acceptance criterion has failed. Repeated failure is evidence about the design, so report it instead of trying a fourth.
+
+Before any experiment, say what decision it informs. Skip it when the answer is already known or would not change the decision, and stop it as soon as it has answered the question. Time spent establishing that a known problem exists buys nothing.
+
+The plan is the ledger of what is known: the paths, commands, facts, and decisions already established. Read it before searching again, above all after your context has been compacted, and add to it what the next session would otherwise have to rediscover.
+
+**When reviewing a plan.** Check that the plan names its riskiest assumption or says it has none, that the proving milestone comes first and has a discard criterion, and that long discretionary runs are listed with the decision each informs.
+{{/if}}
 
 
 ## Modes of Operation
@@ -100,7 +124,7 @@ Implement an existing ExecPlan through to completion. The argument is the plan f
 - Use focused checks while developing, and run the milestone's required checks at a coherent boundary. Where the plan depends on an uncertain interface between independently developed pieces, exercise a representative producer and consumer path early, as PLANS.md describes.
 - Mark a milestone complete only when every required acceptance criterion passed in a run you can point to. Record the result, the date, and concise evidence. If a check failed or was not run, say so in the plan instead of reporting the milestone done. Repeat checks when later changes, failures, or remaining risks invalidate the earlier evidence, and honor any final-candidate validation the plan requires.
 - When a criterion keeps failing after real diagnosis, continue with the milestones that do not depend on it and come back to it. Only if it still cannot be met without changing the plan is it the material deviation that Carrying a Plan Through describes.
-- Stay within the plan. A defect or missing piece that an existing criterion needs is part of the work, so fix it. A new capability or guarantee that no existing criterion requires is not part of the plan: do not build it, and do not stop for it. Record it as a proposal in Outcomes & Retrospective and carry on with the accepted scope. The same goes for features, refactors, and abstractions the plan does not call for.
+- Stay within the plan. A defect or missing piece that an existing criterion needs is part of the work, so fix it. A new capability or guarantee that no existing criterion requires is not part of the plan: do not build it, and do not stop for it. Record it as a proposal in Outcomes & Retrospective and carry on with the accepted scope. The same goes for features, refactors, and abstractions the plan does not call for, and for experiments, benchmarks, and investigations that no acceptance criterion or open decision needs.
 - Commit at meaningful working boundaries. Every commit carries an `ExecPlan:` git trailer linking to the plan file (see Git Trailers).
 - Update or create ADRs in the same change when the work alters durable project context.
 

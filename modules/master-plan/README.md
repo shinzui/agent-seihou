@@ -4,7 +4,7 @@
 > documents that decompose large initiatives into multiple ExecPlans with dependencies
 > and integration points.
 
-**Version:** `0.17.0`
+**Version:** `0.18.0`
 
 ## Overview
 
@@ -46,6 +46,21 @@ work needs the user: the reasons the exec-plan skill lists, a change to the init
 scope such as dropping a child's work, or no work that can proceed. `MASTERPLAN.md` now
 requires a MasterPlan to be executable without supervision, with its cross-plan decisions
 settled while planning.
+
+Since `0.18.0`, a child that pauses because evidence contradicts a premise other children
+also rest on blocks those children with it; only work that does not depend on the premise
+continues. The exec-plan skill's response to a user who questions the cost or direction of
+the work applies to the initiative as a whole.
+
+With `discipline.enabled` (off by default), the skill gains a Risk and Budget section for
+projects where a wrong design bet or a long experiment is expensive. A MasterPlan names
+the assumption its decomposition most depends on, or says it has none. Otherwise proving
+it is the first work of the initiative, as the smallest end-to-end slice with a discard
+criterion, and every child that rests on the assumption takes a hard dependency on that
+proof. When the proof meets its discard criterion the skill pauses with the evidence and a
+proposed new decomposition instead of re-planning the children unasked. The exec-plan
+dependency's section applies to every child plan, including the `discipline.budget`
+(`2 hours` by default) on experiments a plan does not list.
 
 With `intentions.rei` (off by default; `0.15.0` did this for every `intentions.enabled`
 project), closing out a MasterPlan completes its intention
@@ -93,6 +108,8 @@ Repeating it repairs deleted or wrongly targeted links without changing shared s
 | `exec-plan.skill.name` | `text` | `exec-plan` | yes | `[a-z][a-z0-9-]*` | Name of the exec-plan skill directory (for cross-references in templates) |
 | `intentions.enabled` | `bool` | `false` | no | — | Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an `Intention:` trailer to commits |
 | `intentions.rei` | `bool` | `false` | no | — | Complete the plan's intention in Rei at close-out — needs `intentions.enabled` and the `rei` CLI; leave off when you do not use Rei |
+| `discipline.enabled` | `bool` | `false` | no | — | Add the Risk and Budget section — a plan proves its riskiest assumption first, and an unplanned experiment above `discipline.budget` needs approval; for projects where a wrong design bet or a long experiment is expensive |
+| `discipline.budget` | `text` | `2 hours` | no | `[1-9][0-9]* (minute\|minutes\|hour\|hours)` | Duration above which an experiment, benchmark, or investigation the plan does not list needs the user's approval; builds and checks that acceptance requires are exempt |
 
 ## Prompts
 
@@ -100,6 +117,8 @@ The following values are asked interactively (unless supplied via `--var`):
 
 - **`intentions.enabled`** — Enable intention tracking for commits?
 - **`intentions.rei`** — Complete intentions in Rei at plan close-out? (asked when `Eq intentions.enabled true`)
+- **`discipline.enabled`** — Add risk and budget discipline? (for projects where a wrong design bet or a long experiment is expensive)
+- **`discipline.budget`** — Longest unplanned experiment allowed without approval (asked when `Eq discipline.enabled true`)
 
 ## Dependencies
 
@@ -123,6 +142,7 @@ Variables this module exposes to parent modules:
 When run, this module writes:
 
 - `agents/skills/{{mp.skill.name}}/SKILL.md` — strategy: `template`
+  - The Risk and Budget section is included only when `discipline.enabled` is `true`
 - `agents/skills/{{mp.skill.name}}/MASTERPLAN.md` — strategy: `template`
 - `agents/skills/{{mp.skill.name}}/init-masterplan.ts` — strategy: `template`
 - `agents/skills/{{mp.skill.name}}/SKILL.md` — strategy: `template`
@@ -195,6 +215,13 @@ instructions and the MasterPlan skeleton's guidance; existing MasterPlans, child
 and scripts keep working unchanged. Update `master-plan` together with its `exec-plan`
 dependency, because the MasterPlan skill extends the exec-plan skill's rules for carrying
 a plan through.
+
+No migration is declared for `0.17.0` → `0.18.0`. The change is to the skill's
+instructions; existing MasterPlans, child plans, and scripts keep working unchanged.
+Updating leaves `discipline.enabled` off. To turn it on in a project, re-run with
+`seihou run master-plan --var discipline.enabled=true`, adding
+`--var "discipline.budget=30 minutes"` to change the budget; the value reaches the
+exec-plan dependency in the same run.
 
 ## Removal
 

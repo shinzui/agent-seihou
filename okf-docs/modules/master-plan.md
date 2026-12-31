@@ -15,14 +15,14 @@ seihouMigrationEdges:
 - anchor: migration-0_2e_1_2e_0-0_2e_2_2e_0
   from: 0.1.0
   to: 0.2.0
-version: 0.17.0
+version: 0.18.0
 ---
 
 # master-plan
 
 Claude skill for creating and managing master plans (MasterPlans) — coordination documents that decompose large initiatives into multiple ExecPlans
 
-**Version:** 0.17.0
+**Version:** 0.18.0
 
 ## When to use
 
@@ -60,6 +60,8 @@ Review the planned files and commands in the preview. Applying the plan writes t
 - `exec-plan.skill.name` — text, required, default `exec-plan`, matching `[a-z][a-z0-9-]*`. Name of the exec-plan skill directory (for cross-references in templates)
 - `intentions.enabled` — boolean, optional, default `false`. Enable intention tracking — reuses an existing plan Intention ID or prompts when missing, and adds an Intention: trailer to commits
 - `intentions.rei` — boolean, optional, default `false`. Complete the plan's intention in Rei at close-out — needs intentions.enabled and the rei CLI; leave off when you do not use Rei
+- `discipline.enabled` — boolean, optional, default `false`. Add the Risk and Budget section — a plan proves its riskiest assumption first, and an unplanned experiment above discipline.budget needs approval; for projects where a wrong design bet or a long experiment is expensive
+- `discipline.budget` — text, optional, default `2 hours`, matching `[1-9][0-9]* (minute|minutes|hour|hours)`. Duration above which an experiment, benchmark, or investigation the plan does not list needs the user's approval; builds and checks that acceptance requires are exempt
 
 ## Exports
 
@@ -69,6 +71,8 @@ Review the planned files and commands in the preview. Applying the plan writes t
 
 - `intentions.enabled` — `Enable intention tracking for commits?`
 - `intentions.rei` — `Complete intentions in Rei at plan close-out? (requires the rei CLI)` — when `Eq intentions.enabled true`
+- `discipline.enabled` — `Add risk and budget discipline? (for projects where a wrong design bet or a long experiment is expensive)`
+- `discipline.budget` — `Longest unplanned experiment allowed without approval (for example: 2 hours, 30 minutes)` — when `Eq discipline.enabled true`
 
 ## Generation steps
 

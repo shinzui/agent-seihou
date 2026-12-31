@@ -4,7 +4,7 @@ let S =
 
 in  S.Module::{
     , name = "master-plan"
-    , version = Some "0.17.0"
+    , version = Some "0.18.0"
     , description = Some
         "Claude skill for creating and managing master plans (MasterPlans) — coordination documents that decompose large initiatives into multiple ExecPlans with dependencies and integration points."
     , vars =
@@ -41,6 +41,23 @@ in  S.Module::{
             "Complete the plan's intention in Rei at close-out — needs intentions.enabled and the rei CLI; leave off when you do not use Rei"
         , required = False
         }
+      , S.VarDecl::{
+        , name = "discipline.enabled"
+        , type = "bool"
+        , default = Some "false"
+        , description = Some
+            "Add the Risk and Budget section — a plan proves its riskiest assumption first, and an unplanned experiment above discipline.budget needs approval; for projects where a wrong design bet or a long experiment is expensive"
+        , required = False
+        }
+      , S.VarDecl::{
+        , name = "discipline.budget"
+        , type = "text"
+        , default = Some "2 hours"
+        , description = Some
+            "Duration above which an experiment, benchmark, or investigation the plan does not list needs the user's approval; builds and checks that acceptance requires are exempt"
+        , required = False
+        , validation = Some "[1-9][0-9]* (minute|minutes|hour|hours)"
+        }
       ]
     , exports = [ { var = "mp.skill.name", alias = None Text } ]
     , prompts =
@@ -52,6 +69,15 @@ in  S.Module::{
         , var = "intentions.rei"
         , text = "Complete intentions in Rei at plan close-out? (requires the rei CLI)"
         , when = Some "Eq intentions.enabled true"
+        }
+      , S.Prompt::{
+        , var = "discipline.enabled"
+        , text = "Add risk and budget discipline? (for projects where a wrong design bet or a long experiment is expensive)"
+        }
+      , S.Prompt::{
+        , var = "discipline.budget"
+        , text = "Longest unplanned experiment allowed without approval (for example: 2 hours, 30 minutes)"
+        , when = Some "Eq discipline.enabled true"
         }
       ]
     , steps =
